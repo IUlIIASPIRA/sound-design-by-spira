@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound Design by Spira · the calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e3121b; --blue:#3d9ce8; --lime:#c8fa7c; --cream:#f1eee6; --black:#111012; --orange:#ff6a1a;
+  --wall:#d8d3ca; --paper:#f3efe6; --ink:#111012; --grey:#6d675e;
+  --display:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--wall)}
+body{font-family:var(--display);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:var(--grain);opacity:.35;pointer-events:none;mix-blend-mode:multiply;z-index:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+.grainy{position:relative}
+.grainy::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.28;mix-blend-mode:multiply;pointer-events:none;border-radius:inherit}
+
+/* ---------- header ---------- */
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;background:var(--red);color:var(--cream);padding:22px 28px;box-shadow:0 14px 30px -14px rgba(0,0,0,.4)}
+.hero .kick{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--lime)}
+.hero h1{font-weight:900;text-transform:uppercase;color:var(--lime);font-size:clamp(40px,7vw,86px);line-height:.84;letter-spacing:-.045em;margin-top:10px}
+.hero h1 em{font-style:normal;text-transform:lowercase;color:var(--blue)}
+.hero .right{text-align:right}
+.count{line-height:.8}
+.count b{font-size:clamp(54px,8vw,96px);font-weight:900;letter-spacing:-.05em}
+.count span{font-size:clamp(24px,3vw,38px);font-weight:800;color:var(--lime)}
+.count small{display:block;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+.dots{display:flex;gap:4px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
+.dot{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--cream)}
+.dot.done{background:var(--lime);border-color:var(--lime)}
+.dot.now{border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,250,124,.35)}
+.dot.gap{margin-left:7px}
+.strip{grid-column:1/-1;margin:0 -28px -22px;background:var(--black);font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;padding:10px 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.strip b{color:var(--lime)}
+
+/* ---------- month tabs ---------- */
+.tabs{display:flex;gap:6px;margin:30px 0 0;flex-wrap:wrap}
+.tabs button{font-weight:900;font-size:15px;letter-spacing:-.01em;padding:8px 14px 7px;background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.1);position:relative}
+.tabs button small{font-family:var(--mono);font-size:10px;font-weight:400;margin-left:6px;color:var(--grey)}
+.tabs button[aria-selected=true]{background:var(--red);color:var(--lime)}
+.tabs button[aria-selected=true] small{color:var(--cream)}
+.tabs button .ok{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-left:6px;vertical-align:1px;box-shadow:0 0 0 1.5px var(--ink)}
+
+/* ---------- desk: calendar + side ---------- */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px;margin-top:26px;align-items:start}
+.cal{position:relative;padding-top:22px}
+.rings{position:absolute;top:0;left:0;right:0;height:46px;z-index:6;pointer-events:none;display:flex;justify-content:space-around;padding:0 18%}
+.rings svg{width:34px;height:46px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.stack{position:relative}
+.stack i{position:absolute;left:var(--x);right:var(--x);bottom:calc(var(--k) * -5px);height:40px;background:#e9e4d9;box-shadow:0 1px 2px rgba(0,0,0,.18);z-index:0}
+.page{position:relative;z-index:2;background:var(--paper);padding:30px 26px 0;container-type:inline-size;box-shadow:0 1px 1px rgba(0,0,0,.08),0 18px 34px -14px rgba(0,0,0,.4);transform-origin:50% 0;will-change:transform}
+.page::before{content:"";position:absolute;top:10px;left:0;right:0;height:14px;background:radial-gradient(circle,var(--wall) 0 5px,transparent 5.5px) 0 0/40px 14px repeat-x;opacity:.9;pointer-events:none}
+.page.out-up{animation:outUp .34s ease-in forwards}
+.page.in-up{animation:inUp .34s ease-out}
+.page.out-down{animation:outDown .2s ease-in forwards}
+.page.in-down{animation:inDown .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes outUp{to{transform:perspective(1800px) rotateX(-100deg);opacity:.15}}
+@keyframes inUp{from{transform:scale(.985);filter:brightness(.92)}}
+@keyframes outDown{to{transform:scale(.985);opacity:.6}}
+@keyframes inDown{from{transform:perspective(1800px) rotateX(-100deg);opacity:.15}}
+.page .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.page .lbl{font-weight:800;font-size:13px;text-transform:uppercase;color:var(--blue);line-height:1.15}
+.page .lbl span{display:block;color:var(--red)}
+.pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.pills b{font-family:var(--mono);font-size:10.5px;font-weight:700;text-transform:uppercase;background:var(--c);color:var(--on);padding:3px 8px;border-radius:20px}
+.big{position:relative;height:21cqw;margin:2px 0 4px}
+.big .m{position:absolute;left:-.03em;bottom:-.07em;font-weight:900;font-size:27cqw;line-height:.8;letter-spacing:-.06em;color:var(--red);mix-blend-mode:multiply}
+.big .num{position:absolute;right:0;bottom:0;font-weight:900;font-size:13cqw;line-height:.8;letter-spacing:-.05em;color:var(--blue);mix-blend-mode:multiply}
+.big .say{position:absolute;right:16cqw;top:1cqw;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--blue);text-align:right;line-height:1.3}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);background:var(--blue);border-radius:14px;padding:4px}
+.wk span{font-weight:800;font-size:clamp(11px,2.3cqw,15px);text-align:center;color:var(--cream);text-transform:uppercase}
+.wk span.f{background:var(--red);border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);margin-top:6px;border-top:1.5px solid var(--blue);
+  background-image:linear-gradient(rgba(61,156,232,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(61,156,232,.17) 1px,transparent 1px);background-size:8px 8px}
+.d{position:relative;aspect-ratio:1/.84;border-bottom:1.5px solid var(--blue);border-right:1.5px dashed rgba(227,18,27,.5)}
+.d:nth-child(7n){border-right:0}
+.d .n{position:absolute;left:7%;top:6%;z-index:4;font-weight:800;font-size:clamp(14px,3.9cqw,28px);letter-spacing:-.03em;color:var(--red);line-height:1}
+.d.we .n{color:var(--blue)}
+.d.out .n{color:rgba(61,156,232,.42);font-weight:500}
+.d.past .n{opacity:.55}
+.d.today::after{content:"";position:absolute;left:1%;top:-2%;width:38%;aspect-ratio:1;border:2.5px solid var(--blue);border-radius:47% 53% 49% 51%/52% 46% 54% 48%;transform:rotate(-8deg);z-index:5}
+/* the lesson sticker */
+.d.les{cursor:pointer}
+.d.les .n{background:var(--paper);padding:1px 4px 2px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.25);transform:rotate(-3deg)}
+.stk{position:absolute;z-index:2;left:9%;right:5%;top:20%;bottom:9%;background:#fff;padding:3px 3px 0;box-shadow:0 3px 6px rgba(0,0,0,.3);transform:rotate(var(--r));transition:transform .18s;display:flex;flex-direction:column}
+.stk .im{flex:1;background-size:250% auto;background-position:var(--pos,6% 30%);background-color:#c4c4c4;min-height:0}
+.stk .cap{font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.55cqw,10.5px);text-transform:uppercase;line-height:1;padding:3px 1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.stk .tape{position:absolute;left:28%;right:28%;top:-6px;height:12px;background:var(--c);opacity:.82;transform:rotate(calc(var(--r) * -1.5));mix-blend-mode:multiply}
+.d.les:hover .stk,.d.les.sel .stk{transform:rotate(0) scale(1.07)}
+.stamp{position:absolute;z-index:5;right:2%;bottom:4%;width:clamp(22px,7.6cqw,54px);aspect-ratio:1;border-radius:50%;border:2.5px solid var(--red);color:var(--red);font-family:var(--mono);font-weight:700;font-size:clamp(7px,2cqw,13px);display:grid;place-items:center;transform:rotate(-16deg);background:rgba(243,239,230,.85);letter-spacing:0;font-weight:700}
+.snow{position:absolute;z-index:5;right:5%;top:4%;font-size:clamp(11px,2.8cqw,20px);color:var(--blue)}
+.badge{position:absolute;z-index:6;left:-4%;bottom:-10%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--lime);color:var(--ink);padding:2px 5px;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -26px;padding:10px 26px;margin-top:14px;border-top:1.5px solid var(--ink);font-family:var(--mono);font-size:11px;text-transform:uppercase}
+.pfoot b{color:var(--red)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px}
+.nav button{font-weight:900;text-transform:uppercase;font-size:15px;padding:11px 16px;background:var(--paper);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.nav button:hover:not(:disabled){background:var(--lime)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav span{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;color:var(--grey);text-align:center}
+
+/* ---------- side: the month's flow ---------- */
+.side{position:sticky;top:18px}
+.flow{background:var(--paper);padding:16px 16px 18px;box-shadow:0 12px 26px -14px rgba(0,0,0,.4);transform:rotate(.6deg)}
+.flow h2{font-weight:900;text-transform:uppercase;font-size:28px;letter-spacing:-.035em;line-height:.9;color:var(--red)}
+.flow h2 em{font-style:normal;text-transform:lowercase;color:var(--blue)}
+.flow p.s{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--grey);margin-top:6px}
+.chain{margin-top:14px;display:flex;flex-direction:column}
+.card{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;text-align:left;padding:4px 0}
+.card .sk{position:relative;height:60px;background:#fff;padding:3px;box-shadow:0 2px 5px rgba(0,0,0,.28);transform:rotate(var(--r))}
+.card .sk i{display:block;height:100%;background-size:250% auto;background-position:var(--pos,6% 30%);background-color:#c4c4c4}
+.card .sk .tape{position:absolute;left:30%;right:30%;top:-5px;height:10px;background:var(--c);opacity:.82;mix-blend-mode:multiply}
+.card .sk .stamp{width:30px;font-size:6.5px;right:-8px;bottom:-8px;border-width:2px}
+.card b{display:block;font-weight:800;font-size:15px;line-height:1.1}
+.card small{display:block;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--grey);margin-top:3px}
+.card .k{font-family:var(--mono);font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--red)}
+.card:hover b{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--lime)}
+.arrow{height:22px;margin-left:30px;width:30px}
+.arrow svg{width:30px;height:22px}
+.goal{margin-top:14px;border:1.5px solid var(--ink);display:grid;grid-template-columns:1fr auto}
+.goal div{padding:9px 11px;font-weight:800;font-size:13px;text-transform:uppercase;line-height:1.25}
+.goal div small{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;color:var(--grey);margin-top:3px;text-transform:uppercase}
+.goal b{background:var(--c0);color:var(--on0);font-size:30px;font-weight:900;letter-spacing:-.05em;padding:8px 12px;display:grid;place-items:center;min-width:84px}
+
+/* ---------- toolbox ---------- */
+.tbx{margin-top:60px;background:var(--paper);padding:24px 24px 28px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.tbx h2{font-weight:900;text-transform:uppercase;font-size:clamp(36px,5.5vw,64px);letter-spacing:-.045em;line-height:.85;color:var(--red)}
+.tbx h2 em{font-style:normal;text-transform:lowercase;color:var(--blue)}
+.tbx p{font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-top:10px;max-width:640px;line-height:1.45}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px 20px;margin-top:22px}
+.tool{text-align:left;transition:transform .15s}
+.tool:nth-child(3n+1){transform:rotate(-1.5deg)}.tool:nth-child(3n+2){transform:rotate(1.1deg)}.tool:nth-child(3n){transform:rotate(-.5deg)}
+.tool:hover{transform:rotate(0) scale(1.04)}
+.tool .im{aspect-ratio:16/10;background-size:cover;background-position:left top;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.28)}
+.tool b{display:block;font-weight:800;font-size:15px;text-transform:uppercase;margin-top:8px}
+.tool span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--grey);text-transform:uppercase;margin-top:4px}
+.tool span.l{font-family:var(--display);font-size:13.5px;line-height:1.35;color:var(--ink);text-transform:none;font-weight:500}
+
+/* ---------- lesson sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(17,16,18,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.sheet{position:fixed;top:14px;right:14px;bottom:14px;width:min(470px,calc(100% - 28px));background:var(--paper);z-index:21;overflow:auto;transform:translateX(calc(100% + 30px));transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .sheet{transform:none}
+.sheet header{background:var(--c);color:var(--on);padding:18px 20px 16px;position:relative;container-type:inline-size}
+.sheet .tag{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.sheet .ln{font-weight:900;font-size:28cqw;line-height:.78;letter-spacing:-.06em;margin-top:8px}
+.sheet h3{font-weight:900;text-transform:uppercase;font-size:clamp(24px,8cqw,36px);line-height:.92;letter-spacing:-.03em;margin-top:8px}
+.sheet .meta{font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hol{background:var(--cream);color:var(--blue);padding:2px 7px;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase}
+.sheet .x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink);font-size:22px;line-height:1;font-weight:700;display:grid;place-items:center}
+.sheet .body{padding:18px 20px 26px}
+.shot{border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25);margin-bottom:12px;background:#222;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot:nth-of-type(1){transform:rotate(-.8deg)}.shot:nth-of-type(2){transform:rotate(.7deg)}
+.capt{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--grey);margin:-2px 0 16px}
+.knobbox{display:flex;gap:14px;align-items:center;border:1.5px solid var(--ink);padding:12px 14px;margin-bottom:14px}
+.knobbox svg{width:56px;height:56px;flex:none}
+.knobbox b{display:block;font-weight:900;text-transform:uppercase;font-size:20px;letter-spacing:-.02em}
+.knobbox small{display:block;font-size:14px;line-height:1.35;margin-top:3px;font-weight:500}
+.knobbox .k{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--red)}
+.steps{border:1.5px solid var(--ink);margin-bottom:16px}
+.steps h4{font-weight:800;font-size:13px;text-transform:uppercase;padding:7px 12px;border-bottom:1.5px solid var(--ink)}
+.steps label{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px dashed rgba(17,16,18,.35);cursor:pointer}
+.steps label:last-child{border-bottom:0}
+.steps input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--red);flex:none;display:grid;place-items:center;cursor:pointer}
+.steps input:checked{background:var(--red)}
+.steps input:checked::after{content:"✓";color:var(--lime);font-weight:900;font-size:14px}
+.steps input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.steps div{font-weight:700;font-size:15px}
+.steps small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;color:var(--grey);margin-top:2px}
+.cta{display:flex;justify-content:space-between;align-items:center;width:100%;padding:15px 16px;font-weight:900;text-transform:uppercase;font-size:16px;text-decoration:none;background:var(--red);color:var(--lime);margin-bottom:10px}
+.cta:hover{background:var(--black)}
+.cta.sec2{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.cta.sec2:hover{background:var(--lime)}
+.note{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;line-height:1.5;margin-top:10px;color:#4f4a43}
+.zoom{position:fixed;inset:0;background:rgba(17,16,18,.85);display:none;place-items:center;z-index:30;padding:20px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom img{display:block;max-width:100%;max-height:80vh;border:5px solid #fff}
+.zoom p{color:var(--lime);font-weight:900;text-transform:uppercase;font-size:22px;margin-top:10px}
+
+/* ---------- phone ---------- */
+@media (max-width:900px){
+  .desk{grid-template-columns:1fr;gap:26px}
+  .side{position:static}
+  .flow{transform:none}
+}
+@media (max-width:600px){
+  .wrap{padding:14px 10px 60px}
+  .hero{grid-template-columns:1fr;padding:18px 16px;gap:14px}
+  .hero .right{text-align:left}
+  .dots{justify-content:flex-start}
+  .strip{margin:0 -16px -18px;padding:9px 16px;font-size:11px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-top:22px;padding-bottom:4px}
+  .tabs button{flex:none;font-size:14px;padding:7px 11px}
+  .page{padding:26px 10px 0}
+  .pfoot{margin:14px -10px 0;padding:9px 10px;font-size:10px}
+  .stk{left:4%;right:3%;top:28%;bottom:5%;padding:2px}
+  .stk .cap{display:none}
+  .stk .tape{height:8px;top:-4px}
+  .badge{display:none}
+  .d .n{left:4%;top:3%}
+  .tools{grid-template-columns:repeat(2,1fr);gap:18px 12px}
+  .tbx{padding:18px 14px 22px}
+  .sheet{top:auto;left:0;right:0;bottom:0;width:100%;height:90vh;transform:translateY(105%)}
+  .sheet .shot{overflow-x:auto}
+  .sheet .shot img{width:auto;height:160px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero grainy">
+    <div>
+      <div class="kick">Ableton Live 12 Suite · Stage 1 · Foundations</div>
+      <h1>Sound design <em>by spira</em></h1>
+    </div>
+    <div class="right">
+      <div class="count" aria-live="polite"><b id="cnt">00</b><span>/25</span><small id="cnts">lessons done</small></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="strip"><span id="nowtxt"></span><span id="nexttxt"></span><span>Plan 1+ hour a week (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Months"></div>
+
+  <div class="desk">
+    <div>
+      <div class="cal">
+        <div class="rings" aria-hidden="true">
+          <svg viewBox="0 0 34 46"><path d="M17 4 C6 4 6 26 17 26 C28 26 28 4 17 4" fill="none" stroke="#9a9a9a" stroke-width="4"/><path d="M17 4 C6 4 6 26 17 26" fill="none" stroke="#e6e6e6" stroke-width="1.5"/></svg>
+          <svg viewBox="0 0 34 46"><path d="M17 4 C6 4 6 26 17 26 C28 26 28 4 17 4" fill="none" stroke="#9a9a9a" stroke-width="4"/><path d="M17 4 C6 4 6 26 17 26" fill="none" stroke="#e6e6e6" stroke-width="1.5"/></svg>
+        </div>
+        <div class="stack" id="stack">
+          <div class="page grainy" id="page" role="tabpanel"></div>
+        </div>
+      </div>
+      <div class="nav">
+        <button id="prev">← <span id="pl"></span></button>
+        <span>Flip the page · swipe on a phone</span>
+        <button id="next"><span id="nl"></span> →</button>
+      </div>
+    </div>
+    <aside class="side"><div class="flow grainy" id="flow"></div></aside>
+  </div>
+
+  <section class="tbx grainy">
+    <h2>Your <em>toolbox</em></h2>
+    <p>Real Ableton Live 12 devices. Stage 1 lessons use the main synths. Stage 2 opens every instrument, Stage 3 every effect. Tap a sticker to see it bigger.</p>
+    <div class="tools" id="tools"></div>
+  </section>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-modal="true" role="dialog" aria-labelledby="sh-title"></aside>
+<div class="zoom" id="zoom"><div><img alt=""><p></p></div></div>
+
+<script>
+/* ---------- data (same lessons as v1/v2 and course-roadmap-v3) ---------- */
+const START = new Date(2026,11,4);           // Friday, Dec 4, 2026
+const REVIEW_URL = 'https://t.me/spira_synth_bot'; // TODO: the Homework topic link of the course Telegram group (the group is created on Dec 3)
+const SHOT = s => `assets/devices/shots/${s}.webp`;
+// where the sticker crops each screenshot (background-position at 250% zoom): the first knobs of the device
+const POS = {analog:'4% 32%',operator:'4% 40%',drift:'6% 40%',wavetable:'8% 40%',meld:'5% 40%',simpler:'30% 70%',
+  reverb:'10% 40%','chorus-ensemble':'10% 30%',saturator:'10% 30%','phaser-flanger':'10% 40%'};
+const BLOCKS = [
+  {name:'The basics', c:'var(--red)', on:'var(--cream)', res:'You build a bass, a lead, a pluck and a pad from zero.'},
+  {name:'Space and character', c:'var(--blue)', on:'var(--black)', res:'Thick stabs, wide pads and gliding leads, with space around them.'},
+  {name:'New sources', c:'var(--orange)', on:'var(--black)', res:'Pitch-drop hits, sync leads, FM bells, and noise for hats and risers.'},
+  {name:'Texture', c:'var(--black)', on:'var(--lime)', res:'Moving, gritty and metallic sounds: the texture of techno.'},
+  {name:'Playing the sound', c:'var(--lime)', on:'var(--black)', res:'Sounds that react to how you play, and a full sound rebuilt from a real track.'}
+];
+// [title, devices(shot slugs), device label, knob, knob value 0..1, what you learn, sticker device]
+const L = [
+ ['Basic sound',['analog'],'Analog','Wave',.35,'Hear saw, square and sine, and pick the right wave for a bass or a lead.'],
+ ['Sound over time',['analog','delay'],'Analog + Delay','Envelope',.55,'Shape attack, decay, sustain and release: one wave becomes a pluck, a pad or a stab. Then add echoes with Delay.'],
+ ['Thickness and low end',['analog'],'Analog','Osc 2',.5,'Add a second oscillator for weight in the low end.'],
+ ['Movement and resonance',['analog'],'Analog','Resonance',.7,'Make the filter move and sing.'],
+ ['Voices: mono and poly',['analog'],'Analog','Voices',.25,'Know when a sound plays chords and when it plays one note at a time.'],
+ ['Unison',['analog'],'Analog','Unison',.6,'Stack detuned voices for wide, thick stabs.'],
+ ['Space and reverb',['analog','reverb'],'Analog + Reverb','Reverb',.62,'Put a sound in a room: size, decay and dry/wet.','reverb'],
+ ['Legato and glide',['analog'],'Analog','Glide',.45,'Slide from note to note.'],
+ ['Triangle wave',['operator'],'Operator','Triangle',.5,'Soft, round tones from a triangle wave.'],
+ ['Chorus and pulse width',['analog','chorus-ensemble'],'Analog + Chorus-Ensemble','Pulse width',.4,'Move the pulse width and add chorus for motion.','chorus-ensemble'],
+ ['Pitch envelope',['operator'],'Operator','Pitch env',.75,'Pitch drops for hits and zaps.'],
+ ['Oscillator sync',['analog'],'Analog','Sync',.58,'Hard, cutting sync leads.'],
+ ['Filter types',['wavetable'],'Wavetable','Filter type',.33,'Low-pass, high-pass, band-pass, notch and Morph: what each one keeps.'],
+ ['FM with two operators',['operator','meld'],'Operator + Meld','FM',.66,'Bells and metallic tones from one wave shaping another.'],
+ ['Noise as a layer',['drift'],'Drift','Noise',.3,'Add noise for air, hats and risers.'],
+ ['Filter motion',['wavetable'],'Wavetable','Filter env',.72,'Envelopes that open and close the filter.'],
+ ['Saturation as tone',['analog','saturator'],'Analog + Saturator','Drive',.8,'Drive for warmth and grit.','saturator'],
+ ['Ring modulation',['analog'],'Analog','Ring mod',.52,'Metallic, clangy tones.'],
+ ['Phaser',['analog','phaser-flanger'],'Analog + Phaser-Flanger','Phaser',.48,'Sweeping, swirling movement.','phaser-flanger'],
+ ['LFO retrigger',['analog'],'Analog','LFO',.38,'An LFO that restarts on every note, or runs free.'],
+ ['Mod wheel',['drift'],'Drift','Mod wheel',.6,'Play the sound with the mod wheel.'],
+ ['Key tracking',['analog'],'Analog','Key track',.44,'A filter that follows the keyboard: brighter high notes.'],
+ ['Velocity',['simpler'],'Simpler','Velocity',.85,'Sounds that react to how hard you play.'],
+ ['Pitch bend',['operator'],'Operator','Pitch bend',.5,'Bend notes with the pitch wheel.'],
+ ['Final breakdown',['wavetable','drift','operator'],'Your choice','All of it',1,'Rebuild a full sound from a real track, on the instrument that fits.']
+];
+const HOLIDAY = {4:'Christmas', 5:'New Year'};
+// [slug, name, kind i/e, one line]
+const TOOLS = [
+ ['analog','Analog','i','Two oscillators, two filters. The classic analog synth sound.'],
+ ['operator','Operator','i','An FM synth: one wave shapes another for bells, bass and metal.'],
+ ['drift','Drift','i','A small, warm synth with a bit of analog drift in every note.'],
+ ['wavetable','Wavetable','i','Waves that morph as you move them. Modern, moving sounds.'],
+ ['meld','Meld','i','Two sound engines in one voice, made for texture and movement.'],
+ ['simpler','Simpler','i','Plays one sample: as a loop, a one-shot or chopped into slices.'],
+ ['sampler','Sampler','i','Many samples across the keys and velocities, with deep modulation.'],
+ ['drum-sampler','Drum Sampler','i','One drum hit, shaped fast, with built-in effects.'],
+ ['impulse','Impulse','i','Eight drum slots in one simple box.'],
+ ['collision','Collision','i','A modelled mallet hitting a beam or a membrane: bells, marimbas, metal.'],
+ ['tension','Tension','i','A modelled string you pluck, bow or hammer.'],
+ ['electric','Electric','i','A modelled electric piano: tines, pickups and the warm bark.'],
+ ['reverb','Reverb','e','Puts a sound in a room: size, decay and dry/wet.'],
+ ['hybrid-reverb','Hybrid Reverb','e','Real spaces and algorithm reverb together, from small rooms to huge tails.'],
+ ['echo','Echo','e','A delay with character: noise, wobble and a filter in the feedback.'],
+ ['delay','Delay','e','A clean stereo delay. Echoes in time with your track.'],
+ ['grain-delay','Grain Delay','e','Cuts the sound into tiny grains and shifts their pitch.'],
+ ['spectral-time','Spectral Time','e','Freezes a sound and delays it frequency by frequency.'],
+ ['chorus-ensemble','Chorus-Ensemble','e','Copies the sound and moves it a little: wide and thick.'],
+ ['phaser-flanger','Phaser-Flanger','e','Sweeping, swirling, jet-like movement.'],
+ ['auto-filter','Auto Filter','e','A filter that moves by itself, with an LFO or the sound\'s own level.'],
+ ['auto-pan','Auto Pan','e','Moves the sound left and right, or pulses its volume.'],
+ ['shifter','Shifter','e','Shifts pitch or frequency, and does ring modulation.'],
+ ['saturator','Saturator','e','Drive for warmth and grit.'],
+ ['roar','Roar','e','A deep distortion with several stages and its own modulation.'],
+ ['pedal','Pedal','e','Guitar pedal drive: overdrive, distortion and fuzz.'],
+ ['drum-buss','Drum Buss','e','Makes drums punchy: drive, transients and boom on the low end.'],
+ ['redux','Redux','e','Fewer bits, lower sample rate: lo-fi crunch.'],
+ ['erosion','Erosion','e','Wears the sound down with noise: airy, digital grit.'],
+ ['resonators','Resonators','e','Five tuned resonators that give any sound a pitch.'],
+ ['corpus','Corpus','e','A modelled body, like a pipe, a plate or a membrane, that rings with your sound.'],
+ ['spectral-resonator','Spectral Resonator','e','Turns any sound into pitched, shimmering tones.'],
+ ['vocoder','Vocoder','e','Lets one sound speak through another: robot voices and talking synths.'],
+ ['beat-repeat','Beat Repeat','e','Glitchy repeats and stutters.'],
+ ['eq-eight','EQ Eight','e','Eight bands to cut and boost: shape the tone.'],
+ ['compressor','Compressor','e','Controls the loud and quiet parts of a sound.'],
+ ['glue-compressor','Glue Compressor','e','Glues a group of sounds together.'],
+ ['utility','Utility','e','Gain, width, mono and phase: the small fixes.']
+];
+// where each device sits on the road (course-roadmap-v3): Stage 2 = every instrument, Stage 3 = every effect
+const S2=['drift','wavetable','operator','meld','simpler','sampler','drum-sampler','impulse','collision','tension','electric'];
+const S3=['roar','saturator','pedal','erosion','redux','drum-buss','auto-filter','phaser-flanger','chorus-ensemble','shifter','echo','delay','grain-delay','hybrid-reverb','spectral-time','beat-repeat','corpus','resonators','spectral-resonator','vocoder'];
+const road=(s,used)=>[used.length?'Stage 1 · Lesson'+(used.length>1?'s ':' ')+used.join(', '):'',S2.includes(s)?'Stage 2 · in depth':S3.includes(s)?'Stage 3 · in depth':used.length?'':'Later on the road'].filter(Boolean).join(' · ');
+const lessons = L.map(([t,shots,dev,k,v,learn,st],i)=>{
+  const date = new Date(START); date.setDate(date.getDate()+7*i);
+  return {n:i+1,t,shots,dev,k,v,learn,st:st||shots[0],date,block:Math.floor(i/5)};
+});
+const MONTHS=[...Array(6)].map((_,m)=>new Date(2026,11+m,1));
+
+/* ---------- progress (saved on this device; the same key as v1 and v2) ---------- */
+const KEY='sdbs-stage1-progress-v1';
+const STEPS=[['watch','Watch the lesson','about 15 min'],['targets','Rebuild 3 target sounds','by ear, one knob at a time'],['own','Make 2 sounds of your own','with the new knob'],['quiz','Take the quiz','in the group']];
+let P={}; try{P=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const isDone=n=>STEPS.every(([s])=>P[n]&&P[n][s]);
+const today=new Date(); today.setHours(0,0,0,0);
+const same=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();
+const fmt=(d,o)=>d.toLocaleDateString('en-GB',o);
+const B=l=>BLOCKS[l.block];
+const pad=n=>String(n).padStart(2,'0');
+const rot=n=>((n*37)%11)-5;
+const inMonthOf=m=>lessons.filter(l=>l.date.getMonth()==MONTHS[m].getMonth()&&l.date.getFullYear()==MONTHS[m].getFullYear());
+const nextLesson=()=>lessons.find(l=>l.date>=today&&!isDone(l.n))||lessons.find(l=>!isDone(l.n));
+let M=(()=>{const nx=nextLesson();return nx?MONTHS.findIndex(d=>d.getMonth()==nx.date.getMonth()&&d.getFullYear()==nx.date.getFullYear()):5})();
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+function knob(v){const r=22,c=2*Math.PI*r,a=c*.75;return `<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${r}" fill="none" stroke="rgba(17,16,18,.15)" stroke-width="6" stroke-dasharray="${a} ${c}" transform="rotate(135 30 30)"/><circle cx="30" cy="30" r="${r}" fill="none" stroke="var(--red)" stroke-width="6" stroke-dasharray="${a*v} ${c}" transform="rotate(135 30 30)"/><line x1="30" y1="30" x2="30" y2="11" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" transform="rotate(${-135+270*v} 30 30)"/></svg>`}
+const arrow=i=>`<div class="arrow" aria-hidden="true"><svg viewBox="0 0 30 22"><path d="M${i%2?8:20} 1 C ${i%2?22:6} 8, ${i%2?4:24} 13, 15 20 M9 15 L15 20 L20 14" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+
+function renderHead(){
+  const done=lessons.filter(l=>isDone(l.n)).length, nx=nextLesson();
+  $('cnt').textContent=pad(done); $('cnts').textContent=`lesson${done==1?'':'s'} done · ${Math.round(done/25*100)}%`;
+  $('dots').innerHTML=lessons.map(l=>`<i class="dot ${isDone(l.n)?'done':''} ${nx&&nx.n==l.n?'now':''} ${l.n>1&&l.n%5==1?'gap':''}"></i>`).join('');
+  const days=Math.round((START-today)/864e5);
+  $('nowtxt').innerHTML = days>0?`Starts in <b>${days} day${days==1?'':'s'}</b>`:`<b>Week ${Math.min(25,Math.floor(-days/7)+1)}</b> of 25`;
+  $('nexttxt').innerHTML = nx?`Next: <b>${pad(nx.n)} ${nx.t}</b> · ${fmt(nx.date,{weekday:'short',day:'numeric',month:'short'})}`:'<b>Stage 1 complete</b>';
+  $('tabs').innerHTML=MONTHS.map((d,i)=>{const ls=inMonthOf(i),all=ls.length&&ls.every(l=>isDone(l.n));
+    return `<button role="tab" aria-selected="${i==M}" data-m="${i}">${fmt(d,{month:'short'}).toUpperCase()}<small>${ls.length} lessons</small>${all?'<i class="ok" title="all done"></i>':''}</button>`}).join('');
+}
+
+function renderPage(){
+  const first=MONTHS[M], y=first.getFullYear(), mo=first.getMonth(), ls=inMonthOf(M);
+  const lead=(first.getDay()+6)%7, dim=new Date(y,mo+1,0).getDate(), prevDim=new Date(y,mo,0).getDate();
+  let cells='';
+  for(let i=0;i<lead;i++) cells+=`<div class="d out"><span class="n">${prevDim-lead+1+i}</span></div>`;
+  for(let d=1;d<=dim;d++){
+    const dt=new Date(y,mo,d), l=ls.find(x=>x.date.getDate()==d), wd=(dt.getDay()+6)%7;
+    const cls=['d']; if(wd>=5)cls.push('we'); if(dt<today)cls.push('past'); if(same(dt,today))cls.push('today');
+    if(l){
+      const b=B(l), ok=isDone(l.n), first5=(l.n-1)%5==0; cls.push('les'); if(cur&&cur.n==l.n)cls.push('sel');
+      cells+=`<button class="${cls.join(' ')}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n)}deg;--pos:${POS[l.st]||'6% 30%'}" data-n="${l.n}" aria-label="Lesson ${l.n}, ${l.t}, ${fmt(dt,{day:'numeric',month:'long'})}${ok?', done':''}">
+        <span class="n">${d}</span>
+        <span class="stk"><span class="tape"></span><span class="im" style="background-image:url(${SHOT(l.st)})"></span><span class="cap">L${pad(l.n)} · ${l.k}</span></span>
+        ${ok?'<span class="stamp">DONE</span>':''}${HOLIDAY[l.n]?'<span class="snow" aria-hidden="true">❄</span>':''}
+        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}</button>`;
+    } else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span></div>`;
+  }
+  const tail=(7-(lead+dim)%7)%7; for(let i=1;i<=tail;i++) cells+=`<div class="d out"><span class="n">${i}</span></div>`;
+  const blocks=[...new Set(ls.map(l=>l.block))];
+  const MON=fmt(first,{month:'short'}).slice(0,3).toUpperCase();
+
+  $('page').innerHTML=`<div class="top"><div class="lbl">${fmt(first,{month:'long'})} ${y}<span>${ls.length} lessons · Fridays</span></div>
+      <div class="pills">${blocks.map(i=>`<b style="--c:${BLOCKS[i].c};--on:${BLOCKS[i].on}">Block ${i+1} · ${BLOCKS[i].name}</b>`).join('')}</div></div>
+    <div class="big" aria-hidden="true"><span class="m">${MON}</span><span class="num">${pad(mo+1)}</span></div>
+    <div class="wk" aria-hidden="true">${'MTWTFSS'.split('').map((d,i)=>`<span class="${i==4?'f':''}">${d}</span>`).join('')}</div>
+    <div class="grid">${cells}</div>
+    <div class="pfoot"><span>Sound design by Spira</span><span>${M==0?'<b>Starts Fri 4 Dec</b>':M==5?'<b>Final breakdown Fri 21 May</b>':'Lesson every Friday'}</span><span>${pad(M+1)}/06</span></div>`;
+  // pages left under this one
+  const st=$('stack'); st.querySelectorAll('i').forEach(e=>e.remove());
+  for(let k=1;k<=5-M;k++){const e=document.createElement('i');e.style.setProperty('--k',k);e.style.setProperty('--x',(k*3)+'px');st.prepend(e)}
+  $('prev').disabled=M==0; $('next').disabled=M==5;
+  $('pl').textContent=M>0?fmt(MONTHS[M-1],{month:'short'}):''; $('nl').textContent=M<5?fmt(MONTHS[M+1],{month:'short'}):'';
+  renderFlow(ls);
+}
+
+function renderFlow(ls){
+  const done=ls.filter(l=>isDone(l.n)).length, b0=BLOCKS[ls[ls.length-1].block];
+  $('flow').innerHTML=`<h2>${fmt(MONTHS[M],{month:'long'})}'s <em>flow</em></h2>
+    <p class="s">One sticker a week. Tap it to open the lesson.</p>
+    <div class="chain">${ls.map((l,i)=>{const b=B(l),ok=isDone(l.n);return (i?arrow(i):'')+
+      `<button class="card" data-n="${l.n}" style="--c:${b.c};--r:${rot(l.n)}deg;--pos:${POS[l.st]||'6% 30%'}">
+        <span class="sk"><span class="tape"></span><i style="background-image:url(${SHOT(l.st)})"></i>${ok?'<span class="stamp">DONE</span>':''}</span>
+        <span><span class="k">${fmt(l.date,{day:'numeric',month:'short'})} · L${pad(l.n)}${HOLIDAY[l.n]?' · ❄':''}</span><b>${l.t}</b><small>${l.dev} · new knob: ${l.k}</small></span></button>`}).join('')}</div>
+    <div class="goal" style="--c0:${b0.c};--on0:${b0.on}"><div>My ${fmt(MONTHS[M],{month:'long'})} goal<small>${ls.length} lessons · ${ls.length*3} target sounds · ${ls.length*2} of your own</small></div><b>${done}/${ls.length}</b></div>`;
+}
+
+function renderTools(){
+  $('tools').innerHTML=TOOLS.map(([s,n,k,line])=>{
+    const used=lessons.filter(l=>l.shots.includes(s)).map(l=>l.n);
+    return `<button class="tool" data-shot="${s}" data-name="${n}"><div class="im" style="background-image:url(${SHOT(s)})"></div><b>${n}</b><span class="l">${line}</span><span>${k=='i'?'Instrument':'Effect'} · ${road(s,used)}</span></button>`}).join('');
+}
+function render(){renderHead();renderPage();}
+
+/* ---------- flipping ---------- */
+let busy=false;
+function go(m){
+  if(m<0||m>5||m==M||busy) return; busy=true;
+  const pg=$('page'), fwd=m>M;
+  pg.classList.add(fwd?'out-up':'out-down');
+  setTimeout(()=>{M=m; pg.classList.remove('out-up','out-down'); renderHead(); renderPage(); pg.classList.add(fwd?'in-up':'in-down');
+    setTimeout(()=>{pg.classList.remove('in-up','in-down');busy=false},400)}, fwd?330:190);
+}
+$('prev').onclick=()=>go(M-1); $('next').onclick=()=>go(M+1);
+let tx=null;
+$('page').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('page').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)go(M+(dx<0?1:-1))});
+
+/* ---------- lesson sheet ---------- */
+let cur=null;
+function open(n){
+  const l=lessons[n-1]; cur=l; const b=B(l), st=P[n]||{};
+  const sh=$('sheet'); sh.style.setProperty('--c',b.c); sh.style.setProperty('--on',b.on);
+  sh.innerHTML=`<header><div class="tag">Block ${l.block+1} · ${b.name}</div>
+    <div class="ln" aria-hidden="true">${pad(l.n)}</div>
+    <h3 id="sh-title">${l.t}</h3>
+    <div class="meta">${fmt(l.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${HOLIDAY[l.n]?`<span class="hol">❄ ${HOLIDAY[l.n]} week</span>`:''}</div>
+    <button class="x" id="close" aria-label="Close">×</button></header>
+    <div class="body">
+      ${l.shots.slice(0,2).map(s=>`<div class="shot"><img src="${SHOT(s)}" alt="${s} in Ableton Live 12" loading="lazy"></div>`).join('')}
+      <div class="capt">${l.dev} · real Ableton Live 12 screen</div>
+      <div class="knobbox">${knob(l.v)}<div><span class="k">The new knob</span><b>${l.k}</b><small>${l.learn}</small></div></div>
+      <div class="steps"><h4>This week</h4>${STEPS.map(([s,t,sub])=>`<label><input type="checkbox" data-s="${s}" ${st[s]?'checked':''}><div>${t}<small>${sub}</small></div></label>`).join('')}</div>
+      <a class="cta" href="${REVIEW_URL}" target="_blank" rel="noopener">Send project for review <span>→</span></a><p class="note" style="margin:-4px 0 12px">Post your Ableton project and a short audio clip in the <b>Homework</b> topic of our Telegram group. Spira listens and replies there.</p>
+      <button class="cta sec2" id="nextl">${l.n<25?`Next: lesson ${pad(l.n+1)}`:'Back to the start'} <span>→</span></button>
+      <p class="note">After this block: ${b.res}<br>Your ticks are saved on this device.</p>
+    </div>`;
+  document.body.classList.add('open');
+  $('close').onclick=close;
+  $('nextl').onclick=()=>{const nx=lessons[l.n<25?l.n:0], m=MONTHS.findIndex(d=>d.getMonth()==nx.date.getMonth()&&d.getFullYear()==nx.date.getFullYear()); if(m!=M){M=m;} open(nx.n)};
+  sh.querySelectorAll('input').forEach(i=>i.onchange=()=>{P[n]=P[n]||{};P[n][i.dataset.s]=i.checked;save();render();});
+  sh.scrollTop=0; render(); $('close').focus();
+}
+function close(){document.body.classList.remove('open');cur=null;render();}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('[data-m]'); if(tab){go(+tab.dataset.m);return}
+  const t=e.target.closest('[data-n]'); if(t&&!t.closest('.sheet')){open(+t.dataset.n);return}
+  const tool=e.target.closest('.tool'); if(tool){const z=$('zoom');z.querySelector('img').src=SHOT(tool.dataset.shot);z.querySelector('p').textContent=tool.dataset.name;z.classList.add('on');return}
+  if(e.target.closest('#zoom')) $('zoom').classList.remove('on');
+});
+$('scrim').onclick=close;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){$('zoom').classList.remove('on');close();return}
+  if(document.body.classList.contains('open'))return;
+  if(e.key==='ArrowRight')go(M+1); if(e.key==='ArrowLeft')go(M-1);
+});
+render(); renderTools();
+</script>
+</body>
+</html>

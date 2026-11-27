@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound Design by Spira · starts December 4</title>
+<meta name="description" content="Sound Design by Spira. 25 weekly lessons in Ableton Live 12 Suite, one knob at a time. Starts December 4, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e3121b; --blue:#3d9ce8; --lime:#c8fa7c; --cream:#f1eee6; --black:#111012; --orange:#ff6a1a;
+  --wall:#d8d3ca; --paper:#f3efe6; --ink:#111012; --grey:#6d675e;
+  --display:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+html,body{background:var(--wall)}
+body{font-family:var(--display);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:var(--grain);opacity:.35;pointer-events:none;mix-blend-mode:multiply;z-index:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px 80px}
+.grainy{position:relative}
+.grainy::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.28;mix-blend-mode:multiply;pointer-events:none;border-radius:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:900;text-transform:uppercase;text-decoration:none;font-size:16px;padding:14px 18px;background:var(--lime);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn:hover{background:var(--black);color:var(--lime);box-shadow:0 3px 0 var(--lime)}
+.btn.red{background:var(--red);color:var(--lime);box-shadow:0 3px 0 var(--ink)}
+.btn.red:hover{background:var(--black)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.ghost:hover{background:var(--lime);color:var(--ink)}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.h2{font-weight:900;text-transform:uppercase;font-size:clamp(38px,6vw,72px);letter-spacing:-.045em;line-height:.85;color:var(--red)}
+.h2 em{font-style:normal;text-transform:lowercase;color:var(--blue)}
+.lead{font-size:clamp(17px,1.8vw,20px);line-height:1.4;font-weight:500;max-width:640px;margin-top:14px}
+section{margin-top:72px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:15;background:var(--black);color:var(--cream)}
+.bar .in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.bar b{font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.bar b em{font-style:normal;text-transform:lowercase;color:var(--lime)}
+.bar nav{display:flex;gap:18px;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{color:var(--lime)}
+.bar .btn{font-size:13px;padding:8px 12px;box-shadow:none}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;background:var(--red);color:var(--cream);padding:26px 28px 22px;margin-top:28px;box-shadow:0 14px 30px -14px rgba(0,0,0,.4)}
+.hero .kick{color:var(--lime)}
+.hero h1{font-weight:900;text-transform:uppercase;color:var(--lime);font-size:clamp(46px,8.4vw,108px);line-height:.82;letter-spacing:-.05em;margin-top:12px}
+.hero h1 em{font-style:normal;text-transform:lowercase;color:var(--blue)}
+.hero .say{font-size:clamp(19px,2.2vw,26px);font-weight:800;line-height:1.15;margin-top:18px;max-width:620px;letter-spacing:-.015em}
+.hero .sub{font-size:16px;line-height:1.45;margin-top:10px;max-width:560px;font-weight:500}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .right{text-align:right;position:relative}
+.count{line-height:.8}
+.count b{font-size:clamp(64px,9vw,112px);font-weight:900;letter-spacing:-.05em}
+.count span{font-size:clamp(24px,3vw,38px);font-weight:800;color:var(--lime)}
+.count small{display:block;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:10px}
+.dots{display:flex;gap:3px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--cream)}
+.dot.c{background:var(--c);border-color:var(--c)}
+.dot.gap{margin-left:6px}
+.seat{position:absolute;right:-8px;top:-96px;width:118px;aspect-ratio:1;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;text-align:center;font-weight:900;text-transform:uppercase;font-size:15px;line-height:.95;letter-spacing:-.02em;transform:rotate(12deg);box-shadow:0 6px 14px rgba(0,0,0,.3);padding:12px}
+.seat small{display:block;font-family:var(--mono);font-weight:700;font-size:9px;margin-top:5px;letter-spacing:0}
+.strip{grid-column:1/-1;margin:6px -28px -22px;background:var(--black);font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;padding:10px 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.strip b{color:var(--lime)}
+
+/* ---------- calendar ---------- */
+.calsec{margin-top:56px}
+.calhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.calhead p{font-family:var(--mono);font-size:12px;text-transform:uppercase;line-height:1.5;max-width:420px}
+.tabs{display:flex;gap:6px;margin:24px 0 0;flex-wrap:wrap}
+.tabs button{font-weight:900;font-size:15px;letter-spacing:-.01em;padding:8px 14px 7px;background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.1)}
+.tabs button small{font-family:var(--mono);font-size:10px;font-weight:400;margin-left:6px;color:var(--grey)}
+.tabs button[aria-selected=true]{background:var(--red);color:var(--lime)}
+.tabs button[aria-selected=true] small{color:var(--cream)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px;margin-top:26px;align-items:start}
+.cal{position:relative;padding-top:22px}
+.rings{position:absolute;top:0;left:0;right:0;height:46px;z-index:6;pointer-events:none;display:flex;justify-content:space-around;padding:0 18%}
+.rings svg{width:34px;height:46px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.stack{position:relative}
+.stack i{position:absolute;left:var(--x);right:var(--x);bottom:calc(var(--k) * -5px);height:40px;background:#e9e4d9;box-shadow:0 1px 2px rgba(0,0,0,.18);z-index:0}
+.page{position:relative;z-index:2;background:var(--paper);padding:30px 26px 0;container-type:inline-size;box-shadow:0 1px 1px rgba(0,0,0,.08),0 18px 34px -14px rgba(0,0,0,.4);transform-origin:50% 0;will-change:transform}
+.page::before{content:"";position:absolute;top:10px;left:0;right:0;height:14px;background:radial-gradient(circle,var(--wall) 0 5px,transparent 5.5px) 0 0/40px 14px repeat-x;opacity:.9;pointer-events:none}
+.page.out-up{animation:outUp .34s ease-in forwards}
+.page.in-up{animation:inUp .34s ease-out}
+.page.out-down{animation:outDown .2s ease-in forwards}
+.page.in-down{animation:inDown .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes outUp{to{transform:perspective(1800px) rotateX(-100deg);opacity:.15}}
+@keyframes inUp{from{transform:scale(.985);filter:brightness(.92)}}
+@keyframes outDown{to{transform:scale(.985);opacity:.6}}
+@keyframes inDown{from{transform:perspective(1800px) rotateX(-100deg);opacity:.15}}
+.page .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.page .lbl{font-weight:800;font-size:13px;text-transform:uppercase;color:var(--blue);line-height:1.15}
+.page .lbl span{display:block;color:var(--red)}
+.pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.pills b{font-family:var(--mono);font-size:10.5px;font-weight:700;text-transform:uppercase;background:var(--c);color:var(--on);padding:3px 8px;border-radius:20px}
+.big{position:relative;height:21cqw;margin:2px 0 4px}
+.big .m{position:absolute;left:-.03em;bottom:-.07em;font-weight:900;font-size:27cqw;line-height:.8;letter-spacing:-.06em;color:var(--red);mix-blend-mode:multiply}
+.big .num{position:absolute;right:0;bottom:0;font-weight:900;font-size:13cqw;line-height:.8;letter-spacing:-.05em;color:var(--blue);mix-blend-mode:multiply}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);background:var(--blue);border-radius:14px;padding:4px}
+.wk span{font-weight:800;font-size:clamp(11px,2.3cqw,15px);text-align:center;color:var(--cream);text-transform:uppercase}
+.wk span.f{background:var(--red);border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);margin-top:6px;border-top:1.5px solid var(--blue);
+  background-image:linear-gradient(rgba(61,156,232,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(61,156,232,.17) 1px,transparent 1px);background-size:8px 8px}
+.d{position:relative;aspect-ratio:1/.84;border-bottom:1.5px solid var(--blue);border-right:1.5px dashed rgba(227,18,27,.5)}
+.d:nth-child(7n){border-right:0}
+.d .n{position:absolute;left:7%;top:6%;z-index:4;font-weight:800;font-size:clamp(14px,3.9cqw,28px);letter-spacing:-.03em;color:var(--red);line-height:1}
+.d.we .n{color:var(--blue)}
+.d.out .n{color:rgba(61,156,232,.42);font-weight:500}
+.d.today::after{content:"";position:absolute;left:1%;top:-2%;width:38%;aspect-ratio:1;border:2.5px solid var(--blue);border-radius:47% 53% 49% 51%/52% 46% 54% 48%;transform:rotate(-8deg);z-index:5}
+.d.les{cursor:pointer}
+.d.les .n{background:var(--paper);padding:1px 4px 2px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.25);transform:rotate(-3deg)}
+.stk{position:absolute;z-index:2;left:9%;right:5%;top:20%;bottom:9%;background:#fff;padding:3px 3px 0;box-shadow:0 3px 6px rgba(0,0,0,.3);transform:rotate(var(--r));transition:transform .18s;display:flex;flex-direction:column}
+.stk .im{flex:1;background-size:250% auto;background-position:var(--pos,6% 30%);background-color:#c4c4c4;min-height:0}
+.stk .cap{font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.55cqw,10.5px);text-transform:uppercase;line-height:1;padding:3px 1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.stk .tape{position:absolute;left:28%;right:28%;top:-6px;height:12px;background:var(--c);opacity:.82;transform:rotate(calc(var(--r) * -1.5));mix-blend-mode:multiply}
+.d.les:hover .stk,.d.les.sel .stk{transform:rotate(0) scale(1.07)}
+.snow{position:absolute;z-index:5;right:5%;top:4%;font-size:clamp(11px,2.8cqw,20px);color:var(--blue)}
+.badge{position:absolute;z-index:6;left:-4%;bottom:-10%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--lime);color:var(--ink);padding:2px 5px;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
+.start{position:absolute;z-index:6;right:-6%;top:-14%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--red);color:var(--lime);padding:2px 5px;transform:rotate(8deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -26px;padding:10px 26px;margin-top:14px;border-top:1.5px solid var(--ink);font-family:var(--mono);font-size:11px;text-transform:uppercase}
+.pfoot b{color:var(--red)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px}
+.nav button{font-weight:900;text-transform:uppercase;font-size:15px;padding:11px 16px;background:var(--paper);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.nav button:hover:not(:disabled){background:var(--lime)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav span{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;color:var(--grey);text-align:center}
+.side{position:sticky;top:70px}
+.flow{background:var(--paper);padding:16px 16px 18px;box-shadow:0 12px 26px -14px rgba(0,0,0,.4);transform:rotate(.6deg)}
+.flow h3{font-weight:900;text-transform:uppercase;font-size:28px;letter-spacing:-.035em;line-height:.9;color:var(--red)}
+.flow h3 em{font-style:normal;text-transform:lowercase;color:var(--blue)}
+.flow p.s{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--grey);margin-top:6px}
+.chain{margin-top:14px;display:flex;flex-direction:column}
+.card{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;text-align:left;padding:4px 0}
+.card .sk{position:relative;height:60px;background:#fff;padding:3px;box-shadow:0 2px 5px rgba(0,0,0,.28);transform:rotate(var(--r))}
+.card .sk i{display:block;height:100%;background-size:250% auto;background-position:var(--pos,6% 30%);background-color:#c4c4c4}
+.card .sk .tape{position:absolute;left:30%;right:30%;top:-5px;height:10px;background:var(--c);opacity:.82;mix-blend-mode:multiply}
+.card b{display:block;font-weight:800;font-size:15px;line-height:1.1}
+.card small{display:block;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--grey);margin-top:3px}
+.card .k{font-family:var(--mono);font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--red)}
+.card:hover b{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--lime)}
+.arrow{height:22px;margin-left:30px;width:30px}
+.arrow svg{width:30px;height:22px}
+.after{margin-top:14px;background:var(--c0);color:var(--on0);padding:11px 12px;font-weight:800;font-size:14px;line-height:1.3}
+.after small{display:block;font-family:var(--mono);font-weight:700;font-size:10.5px;text-transform:uppercase;margin-bottom:4px;opacity:.9}
+
+/* ---------- what you get ---------- */
+.gets{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.get{background:var(--paper);padding:18px 18px 20px;box-shadow:0 10px 22px -12px rgba(0,0,0,.4);position:relative}
+.get:nth-child(3n+1){transform:rotate(-1deg)}.get:nth-child(3n+2){transform:rotate(.8deg)}.get:nth-child(3n){transform:rotate(-.4deg)}
+.get .tape{position:absolute;left:38%;right:38%;top:-7px;height:14px;background:var(--c);opacity:.85;mix-blend-mode:multiply}
+.get .no{font-weight:900;font-size:48px;line-height:.8;letter-spacing:-.05em;color:var(--blue)}
+.get b{display:block;font-weight:900;text-transform:uppercase;font-size:20px;letter-spacing:-.02em;margin-top:10px}
+.get p{font-size:15px;line-height:1.4;margin-top:6px;font-weight:500}
+
+/* ---------- toolbox ---------- */
+.tbx{background:var(--paper);padding:26px 26px 30px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.tbtabs{display:flex;gap:6px;margin-top:22px;flex-wrap:wrap}
+.tbtabs button{font-weight:900;text-transform:uppercase;font-size:15px;padding:9px 14px;background:var(--cream);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tbtabs button small{font-family:var(--mono);font-weight:400;font-size:11px;margin-left:6px}
+.tbtabs button[aria-selected=true]{background:var(--ink);color:var(--lime)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 22px;margin-top:22px}
+.tool{text-align:left;transition:transform .15s;display:block}
+.tool:nth-child(3n+1){transform:rotate(-1.2deg)}.tool:nth-child(3n+2){transform:rotate(1deg)}.tool:nth-child(3n){transform:rotate(-.4deg)}
+.tool:hover{transform:rotate(0) scale(1.03)}
+.tool .im{aspect-ratio:16/9;background-size:cover;background-position:left top;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.28);position:relative}
+.tool .st{position:absolute;right:-8px;top:-9px;font-family:var(--mono);font-weight:700;font-size:10px;text-transform:uppercase;background:var(--lime);padding:2px 6px;transform:rotate(5deg);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.tool b{display:block;font-weight:900;font-size:17px;text-transform:uppercase;margin-top:10px;letter-spacing:-.01em}
+.tool span.l{display:block;font-size:14px;line-height:1.35;margin-top:3px;font-weight:500}
+.tool span.u{display:block;font-family:var(--mono);font-size:10.5px;color:var(--grey);text-transform:uppercase;margin-top:5px}
+
+/* ---------- midee ---------- */
+.midee{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:var(--black);color:var(--cream);box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+.midee .t{padding:28px 28px 30px}
+.midee .kick{color:var(--lime)}
+.midee h2{font-weight:900;text-transform:none;font-size:clamp(40px,6vw,76px);letter-spacing:-.05em;line-height:.84;margin-top:10px;color:var(--lime)}
+.midee h2 em{font-style:normal;text-transform:lowercase;color:var(--blue)}
+.midee p{font-size:17px;line-height:1.45;margin-top:14px;max-width:520px;font-weight:500}
+.midee ul{list-style:none;margin-top:16px;display:grid;gap:8px}
+.midee li{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;display:flex;gap:10px;align-items:baseline}
+.midee li::before{content:"◆";color:var(--lime)}
+.midee .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.midee .vid{position:relative;background:var(--blue);display:grid;place-items:center;padding:28px;text-decoration:none;color:var(--ink);min-height:300px;overflow:hidden}
+.midee .phone{width:min(210px,70%);aspect-ratio:9/16;background:var(--black);border-radius:22px;border:6px solid var(--ink);box-shadow:0 18px 30px -10px rgba(0,0,0,.5);transform:rotate(-4deg);display:grid;place-items:center;position:relative;overflow:hidden;background-image:url(assets/devices/shots/wavetable.webp);background-size:auto 100%;background-position:30% 0}
+.midee .phone::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,16,18,.15),rgba(17,16,18,.7))}
+.midee .play{position:relative;width:64px;height:64px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.midee .play::after{content:"";border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.midee .vid .lab{position:absolute;left:18px;bottom:16px;font-family:var(--mono);font-weight:700;font-size:12px;text-transform:uppercase;background:var(--paper);padding:3px 8px;transform:rotate(-3deg)}
+.midee .vid:hover .play{background:var(--red)}
+.midee .vid:hover .play::after{border-left-color:var(--lime)}
+
+/* ---------- price ---------- */
+.price{background:var(--red);color:var(--cream);padding:30px 28px 32px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45);position:relative}
+.price .h2{color:var(--lime)}
+.price .h2 em{color:var(--blue)}
+.price .lead{color:var(--cream)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.plan{background:var(--paper);color:var(--ink);padding:20px 20px 22px;position:relative;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.plan:nth-child(1){transform:rotate(-1deg)}.plan:nth-child(3){transform:rotate(1deg)}
+.plan .tag{font-family:var(--mono);font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--grey)}
+.plan .p{font-weight:900;font-size:clamp(48px,6vw,68px);letter-spacing:-.05em;line-height:.9;margin-top:10px}
+.plan .p small{font-size:18px;letter-spacing:-.01em;font-weight:800;margin-left:4px}
+.plan .per{font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-top:8px}
+.plan .per b{color:var(--red)}
+.plan.best{background:var(--lime)}
+.plan.best .tag{color:var(--ink)}
+.plan .ribbon{position:absolute;right:-10px;top:-12px;background:var(--ink);color:var(--lime);font-family:var(--mono);font-weight:700;font-size:11px;text-transform:uppercase;padding:4px 9px;transform:rotate(4deg)}
+.incl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 28px;margin-top:28px;max-width:860px}
+.incl li{list-style:none;font-weight:700;font-size:16px;display:flex;gap:10px;align-items:baseline}
+.incl li::before{content:"✓";color:var(--lime);font-weight:900}
+.buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.buy .btn{font-size:19px;padding:17px 22px}
+.buy p{font-family:var(--mono);font-size:12px;text-transform:uppercase;line-height:1.5;max-width:420px}
+.stampbig{position:absolute;z-index:2;right:28px;top:-34px;width:150px;aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);background:var(--cream);color:var(--red);display:grid;place-items:center;text-align:center;font-weight:900;text-transform:uppercase;font-size:20px;line-height:.92;letter-spacing:-.03em;transform:rotate(-14deg);padding:14px;box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.stampbig small{display:block;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink);margin-top:6px;letter-spacing:0}
+
+/* ---------- faq ---------- */
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 26px;margin-top:26px}
+.faq details{background:var(--paper);padding:14px 16px;box-shadow:0 6px 16px -10px rgba(0,0,0,.4)}
+.faq summary{font-weight:900;text-transform:uppercase;font-size:17px;letter-spacing:-.01em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red);font-size:22px;line-height:.8}
+.faq details[open] summary::after{content:"–"}
+.faq p{font-size:15.5px;line-height:1.45;margin-top:10px;font-weight:500}
+
+/* ---------- final ---------- */
+.final{background:var(--blue);color:var(--ink);padding:34px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+.final .kick{color:var(--cream)}
+.final h2{font-weight:900;text-transform:uppercase;font-size:clamp(40px,7vw,92px);letter-spacing:-.05em;line-height:.84;margin-top:10px}
+.final h2 em{font-style:normal;text-transform:lowercase;color:var(--cream)}
+.final .acts{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+footer{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;color:var(--grey)}
+
+/* ---------- lesson sheet + zoom ---------- */
+.scrim{position:fixed;inset:0;background:rgba(17,16,18,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.sheet{position:fixed;top:14px;right:14px;bottom:14px;width:min(470px,calc(100% - 28px));background:var(--paper);z-index:21;overflow:auto;transform:translateX(calc(100% + 30px));transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .sheet{transform:none}
+.sheet header{background:var(--c);color:var(--on);padding:18px 20px 16px;position:relative;container-type:inline-size}
+.sheet .tag{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.sheet .ln{font-weight:900;font-size:28cqw;line-height:.78;letter-spacing:-.06em;margin-top:8px}
+.sheet h3{font-weight:900;text-transform:uppercase;font-size:clamp(24px,8cqw,36px);line-height:.92;letter-spacing:-.03em;margin-top:8px}
+.sheet .meta{font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hol{background:var(--cream);color:var(--blue);padding:2px 7px;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase}
+.sheet .x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink);font-size:22px;line-height:1;font-weight:700;display:grid;place-items:center}
+.sheet .body{padding:18px 20px 26px}
+.shot{border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25);margin-bottom:12px;background:#222;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot:nth-of-type(1){transform:rotate(-.8deg)}.shot:nth-of-type(2){transform:rotate(.7deg)}
+.capt{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--grey);margin:-2px 0 16px}
+.knobbox{display:flex;gap:14px;align-items:center;border:1.5px solid var(--ink);padding:12px 14px;margin-bottom:14px}
+.knobbox svg{width:56px;height:56px;flex:none}
+.knobbox b{display:block;font-weight:900;text-transform:uppercase;font-size:20px;letter-spacing:-.02em}
+.knobbox small{display:block;font-size:14px;line-height:1.35;margin-top:3px;font-weight:500}
+.knobbox .k{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--red)}
+.steps{border:1.5px solid var(--ink);margin-bottom:16px}
+.steps h4{font-weight:800;font-size:13px;text-transform:uppercase;padding:7px 12px;border-bottom:1.5px solid var(--ink)}
+.steps div{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px dashed rgba(17,16,18,.35);font-weight:700;font-size:15px}
+.steps div:last-child{border-bottom:0}
+.steps i{width:26px;height:26px;border-radius:50%;border:2px solid var(--red);flex:none;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--red)}
+.steps small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;color:var(--grey);margin-top:2px}
+.cta{display:flex;justify-content:space-between;align-items:center;width:100%;padding:15px 16px;font-weight:900;text-transform:uppercase;font-size:16px;text-decoration:none;background:var(--red);color:var(--lime);margin-bottom:10px}
+.cta:hover{background:var(--black)}
+.cta.sec2{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.cta.sec2:hover{background:var(--lime)}
+.note{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;line-height:1.5;margin-top:10px;color:#4f4a43}
+.zoom{position:fixed;inset:0;background:rgba(17,16,18,.85);display:none;place-items:center;z-index:30;padding:20px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom img{display:block;max-width:100%;max-height:72vh;border:5px solid #fff}
+.zoom p{color:var(--lime);font-weight:900;text-transform:uppercase;font-size:22px;margin-top:10px}
+.zoom span{display:block;color:var(--cream);font-size:16px;margin-top:4px;max-width:640px}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:900px){
+  .desk{grid-template-columns:1fr;gap:26px}
+  .side{position:static}
+  .flow{transform:none}
+  .gets{grid-template-columns:repeat(2,1fr)}
+  .midee{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr;max-width:440px}
+  .plan{transform:none!important}
+  .faq{grid-template-columns:1fr}
+  .bar nav{display:none}
+}
+@media (max-width:600px){
+  .wrap{padding:0 10px 60px}
+  .bar .in{padding:8px 12px}
+  .bar b{font-size:14px}
+  .hero{grid-template-columns:1fr;padding:20px 16px 18px;gap:16px;margin-top:16px}
+  .hero .right{text-align:left}
+  .dots{justify-content:flex-start;gap:2px}
+  .dot{width:9px;height:9px}
+  .dot.gap{margin-left:4px}
+  .seat{right:4px;top:-8px;width:92px;font-size:12px;padding:8px}
+  .strip{margin:4px -16px -18px;padding:9px 16px;font-size:11px}
+  .hero .acts .btn{flex:1 1 100%;justify-content:center}
+  section{margin-top:56px}
+  .calsec{margin-top:40px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .tabs button{flex:none;font-size:14px;padding:7px 11px}
+  .page{padding:26px 10px 0}
+  .pfoot{margin:14px -10px 0;padding:9px 10px;font-size:10px}
+  .stk{left:4%;right:3%;top:28%;bottom:5%;padding:2px}
+  .stk .cap{display:none}
+  .stk .tape{height:8px;top:-4px}
+  .badge,.start{display:none}
+  .d .n{left:4%;top:3%}
+  .gets{grid-template-columns:1fr;gap:16px}
+  .get{transform:none!important}
+  .tbx{padding:20px 14px 24px}
+  .tools{grid-template-columns:repeat(2,1fr);gap:20px 12px}
+  .tool b{font-size:14px}
+  .tool span.l{font-size:12.5px}
+  .midee .t,.price,.final{padding-left:16px;padding-right:16px}
+  .midee .vid{min-height:260px}
+  .incl{grid-template-columns:1fr}
+  .stampbig{width:96px;font-size:13px;right:8px;top:-52px;padding:9px}
+  .price{margin-top:84px}
+  .stampbig small{font-size:8px}
+  .buy .btn{flex:1 1 100%;justify-content:center;font-size:16px;padding:16px 14px}
+  .final{grid-template-columns:1fr}
+  .final .acts{align-items:stretch}
+  .final .acts .btn{justify-content:center}
+  .sheet{top:auto;left:0;right:0;bottom:0;width:100%;height:90vh;transform:translateY(105%)}
+  .sheet .shot{overflow-x:auto}
+  .sheet .shot img{width:auto;height:160px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <b>Sound design <em>by spira</em></b>
+  <nav><a href="#calendar">Calendar</a><a href="#toolbox">Toolbox</a><a href="#midee">midee</a><a href="#price">Price</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#price">Grab a seat →</a>
+</div></div>
+
+<div class="wrap">
+  <header class="hero grainy">
+    <div>
+      <div class="kick">Ableton Live 12 Suite · Stage 1 · Foundations · vol.1</div>
+      <h1>Sound design <em>by spira</em></h1>
+      <p class="say">Make any sound by ear. With your own hands.</p>
+      <p class="sub">25 weekly lessons, one knob at a time. Learn Ableton's synths and effects, then take that skill to any synth you touch.</p>
+      <div class="acts"><a class="btn" href="#price">Grab a seat →</a><a class="btn ghost" href="#calendar">See the calendar</a></div>
+    </div>
+    <div class="right">
+      <div class="seat" aria-hidden="true">Seats are limited<small>first group</small></div>
+      <div class="count"><b>25</b><span>lessons</span><small>6 months · a lesson every Friday</small></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="strip"><span id="nowtxt">Starts <b>Friday, December 4</b></span><span>Plan about 1 hour a week</span><span>(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></div>
+  </header>
+
+  <section class="calsec" id="calendar">
+    <div class="calhead">
+      <h2 class="h2">The <em>calendar</em></h2>
+      <p>Six months on the wall. Every Friday a new sticker: a real Ableton device and one new knob. Tap a sticker to see the lesson.</p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Months"></div>
+    <div class="desk">
+      <div>
+        <div class="cal">
+          <div class="rings" aria-hidden="true">
+            <svg viewBox="0 0 34 46"><path d="M17 4 C6 4 6 26 17 26 C28 26 28 4 17 4" fill="none" stroke="#9a9a9a" stroke-width="4"/><path d="M17 4 C6 4 6 26 17 26" fill="none" stroke="#e6e6e6" stroke-width="1.5"/></svg>
+            <svg viewBox="0 0 34 46"><path d="M17 4 C6 4 6 26 17 26 C28 26 28 4 17 4" fill="none" stroke="#9a9a9a" stroke-width="4"/><path d="M17 4 C6 4 6 26 17 26" fill="none" stroke="#e6e6e6" stroke-width="1.5"/></svg>
+          </div>
+          <div class="stack" id="stack"><div class="page grainy" id="page" role="tabpanel"></div></div>
+        </div>
+        <div class="nav">
+          <button id="prev">← <span id="pl"></span></button>
+          <span>Flip the page · swipe on a phone</span>
+          <button id="next"><span id="nl"></span> →</button>
+        </div>
+      </div>
+      <aside class="side"><div class="flow grainy" id="flow"></div></aside>
+    </div>
+  </section>
+
+  <section id="get">
+    <h2 class="h2">Every <em>week</em></h2>
+    <p class="lead">About 15 minutes of theory in Ableton Live 12 Suite, then real practice with your ears and hands.</p>
+    <div class="gets" id="gets"></div>
+  </section>
+
+  <section class="tbx grainy" id="toolbox">
+    <h2 class="h2">Your <em>toolbox</em></h2>
+    <p class="lead">Real screens from Ableton Live 12 Suite. Stage 1 starts with the main synths. Stage 2 opens every instrument, Stage 3 every effect, one device at a time. Tap a screen to see it bigger.</p>
+    <div class="tbtabs" role="tablist" aria-label="Device type">
+      <button role="tab" aria-selected="true" data-kind="i">Instruments<small id="ni"></small></button>
+      <button role="tab" aria-selected="false" data-kind="e">Effects<small id="ne"></small></button>
+    </div>
+    <div class="tools" id="tools"></div>
+  </section>
+
+  <section class="midee grainy" id="midee">
+    <div class="t">
+      <div class="kick">Bonus · from Spira</div>
+      <h2>midee <em>plugin</em></h2>
+      <p>midee is a plugin inside Ableton. It holds full Racks and examples from tracks we love. Open one, take it apart, and build the same sound yourself, the way we do it in the course.</p>
+      <ul><li>Full Ableton Racks, ready to open</li><li>Examples from real tracks</li><li>Rebuild them by hand, knob by knob</li></ul>
+      <div class="acts"><a class="btn" href="https://midee.me" target="_blank" rel="noopener">What is midee →</a></div>
+    </div>
+    <!-- TODO: put the link of Julie's Instagram reel about midee here (she will choose the video) -->
+    <a class="vid" id="igvid" href="https://www.instagram.com/spiraaaaaa/" target="_blank" rel="noopener" aria-label="Watch Spira's video about midee on Instagram">
+      <span class="phone"><span class="play"></span></span>
+      <span class="lab">Watch on Instagram · @spiraaaaaa</span>
+    </a>
+  </section>
+
+  <section class="price grainy" id="price">
+    <div class="stampbig" aria-hidden="true">Seats are limited<small>first group · vol.1</small></div>
+    <div class="kick" style="color:var(--lime)">Join the first group</div>
+    <h2 class="h2" style="margin-top:10px">Grab <em>your seat</em></h2>
+    <p class="lead">Lessons start on Friday, December 4. It's not a quick 1-month thing: it's about a 6-month journey, 25 lessons, step by step, until your ears really hear what's going on inside a sound.</p>
+    <div class="plans">
+      <div class="plan"><div class="tag">1 month</div><div class="p">€99</div><div class="per">per month</div></div>
+      <div class="plan"><div class="tag">3 months</div><div class="p">€270</div><div class="per">€90 a month · <b>save €27</b></div></div>
+      <div class="plan best"><span class="ribbon">The whole road</span><div class="tag">6 months</div><div class="p">€480</div><div class="per">€80 a month · <b>save €114</b></div></div>
+    </div>
+    <ul class="incl">
+      <li>A video lesson every Friday</li>
+      <li>An Ableton project with 9 target sounds</li>
+      <li>Homework and a quiz</li>
+      <li>Group chat with Spira and other producers</li>
+      <li>Ask about your sounds and your gear</li>
+      <li>Send your project, Spira listens and replies</li>
+    </ul>
+    <div class="buy">
+      <a class="btn" href="https://t.me/tribute/app?startapp=s1eat" target="_blank" rel="noopener">Grab your seat in Telegram →</a>
+      <p>Payment in Telegram via Tribute. On December 3 Spira says hi to everyone in the group ✧</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="h2">Ques<em>tions</em></h2>
+    <div class="faq">
+      <details><summary>Who is it for?</summary><p>Producers who know the basics of Ableton and want to stop scrolling through presets.</p></details>
+      <details><summary>What do I need?</summary><p>Ableton Live 12 or newer, Suite edition. Some lessons use Operator, Wavetable and Meld, which come only with Suite. And headphones or monitors.</p></details>
+      <details><summary>How much time per week?</summary><p>Plan about 1 hour a week: one video and the homework.</p></details>
+      <details><summary>Do I need music theory?</summary><p>No. We work with your ears.</p></details>
+      <details><summary>Where do I send homework?</summary><p>Post your Ableton project and a short audio clip in the Homework topic of our Telegram group. Spira listens and replies there.</p></details>
+      <details><summary>How do I pay?</summary><p>In Telegram, via Tribute: €99 for a month, €270 for 3 months or €480 for 6 months.</p></details>
+      <details><summary>Will you use AI?</summary><p>As a helper, yes. The sound is built by you.</p></details>
+      <details><summary>Is it in English?</summary><p>Yes, lessons and feedback are in English.</p></details>
+    </div>
+  </section>
+
+  <section class="final grainy">
+    <div>
+      <div class="kick">December 4 · seats are limited</div>
+      <h2>The road starts <em>with one sound.</em></h2>
+    </div>
+    <div class="acts">
+      <a class="btn red" href="https://t.me/tribute/app?startapp=s1eat" target="_blank" rel="noopener">Grab your seat →</a>
+      <a class="btn ghost" href="https://www.instagram.com/spiraaaaaa/" target="_blank" rel="noopener">Ask me on Instagram</a>
+    </div>
+  </section>
+  <footer><span>Sound Design by Spira · 2026</span><span>Ableton and Live are trademarks of Ableton AG</span></footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-modal="true" role="dialog" aria-labelledby="sh-title"></aside>
+<div class="zoom" id="zoom"><div><img alt=""><p></p><span></span></div></div>
+
+<script>
+/* ---------- data (same lessons as calendar-v3 and course-roadmap-v3) ---------- */
+const START = new Date(2026,11,4);
+const TRIBUTE = 'https://t.me/tribute/app?startapp=s1eat';
+const SHOT = s => `assets/devices/shots/${s}.webp`;
+const POS = {analog:'4% 32%',operator:'4% 40%',drift:'6% 40%',wavetable:'8% 40%',meld:'5% 40%',simpler:'30% 70%',
+  reverb:'10% 40%','chorus-ensemble':'10% 30%',saturator:'10% 30%','phaser-flanger':'10% 40%'};
+const BLOCKS = [
+  {name:'The basics', c:'var(--red)', on:'var(--cream)', res:'You build a bass, a lead, a pluck and a pad from zero.'},
+  {name:'Space and character', c:'var(--blue)', on:'var(--black)', res:'Thick stabs, wide pads and gliding leads, with space around them.'},
+  {name:'New sources', c:'var(--orange)', on:'var(--black)', res:'Pitch-drop hits, sync leads, FM bells, and noise for hats and risers.'},
+  {name:'Texture', c:'var(--black)', on:'var(--lime)', res:'Moving, gritty and metallic sounds: the texture of techno.'},
+  {name:'Playing the sound', c:'var(--lime)', on:'var(--black)', res:'Sounds that react to how you play, and a full sound rebuilt from a real track.'}
+];
+const L = [
+ ['Basic sound',['analog'],'Analog','Wave',.35,'Hear saw, square and sine, and pick the right wave for a bass or a lead.'],
+ ['Sound over time',['analog','delay'],'Analog + Delay','Envelope',.55,'Shape attack, decay, sustain and release: one wave becomes a pluck, a pad or a stab. Then add echoes with Delay.'],
+ ['Thickness and low end',['analog'],'Analog','Osc 2',.5,'Add a second oscillator for weight in the low end.'],
+ ['Movement and resonance',['analog'],'Analog','Resonance',.7,'Make the filter move and sing.'],
+ ['Voices: mono and poly',['analog'],'Analog','Voices',.25,'Know when a sound plays chords and when it plays one note at a time.'],
+ ['Unison',['analog'],'Analog','Unison',.6,'Stack detuned voices for wide, thick stabs.'],
+ ['Space and reverb',['analog','reverb'],'Analog + Reverb','Reverb',.62,'Put a sound in a room: size, decay and dry/wet.','reverb'],
+ ['Legato and glide',['analog'],'Analog','Glide',.45,'Slide from note to note.'],
+ ['Triangle wave',['operator'],'Operator','Triangle',.5,'Soft, round tones from a triangle wave.'],
+ ['Chorus and pulse width',['analog','chorus-ensemble'],'Analog + Chorus-Ensemble','Pulse width',.4,'Move the pulse width and add chorus for motion.','chorus-ensemble'],
+ ['Pitch envelope',['operator'],'Operator','Pitch env',.75,'Pitch drops for hits and zaps.'],
+ ['Oscillator sync',['analog'],'Analog','Sync',.58,'Hard, cutting sync leads.'],
+ ['Filter types',['wavetable'],'Wavetable','Filter type',.33,'Low-pass, high-pass, band-pass, notch and Morph: what each one keeps.'],
+ ['FM with two operators',['operator','meld'],'Operator + Meld','FM',.66,'Bells and metallic tones from one wave shaping another.'],
+ ['Noise as a layer',['drift'],'Drift','Noise',.3,'Add noise for air, hats and risers.'],
+ ['Filter motion',['wavetable'],'Wavetable','Filter env',.72,'Envelopes that open and close the filter.'],
+ ['Saturation as tone',['analog','saturator'],'Analog + Saturator','Drive',.8,'Drive for warmth and grit.','saturator'],
+ ['Ring modulation',['analog'],'Analog','Ring mod',.52,'Metallic, clangy tones.'],
+ ['Phaser',['analog','phaser-flanger'],'Analog + Phaser-Flanger','Phaser',.48,'Sweeping, swirling movement.','phaser-flanger'],
+ ['LFO retrigger',['analog'],'Analog','LFO',.38,'An LFO that restarts on every note, or runs free.'],
+ ['Mod wheel',['drift'],'Drift','Mod wheel',.6,'Play the sound with the mod wheel.'],
+ ['Key tracking',['analog'],'Analog','Key track',.44,'A filter that follows the keyboard: brighter high notes.'],
+ ['Velocity',['simpler'],'Simpler','Velocity',.85,'Sounds that react to how hard you play.'],
+ ['Pitch bend',['operator'],'Operator','Pitch bend',.5,'Bend notes with the pitch wheel.'],
+ ['Final breakdown',['wavetable','drift','operator'],'Your choice','All of it',1,'Rebuild a full sound from a real track, on the instrument that fits.']
+];
+const HOLIDAY = {4:'Christmas', 5:'New Year'};
+const GETS = [
+ ['Video lesson','About 15 minutes of theory, listening to real knobs in Live 12 Suite.','var(--red)'],
+ ['Ableton project','A start sound, 5 examples and 9 target sounds to rebuild.','var(--blue)'],
+ ['Homework','Rebuild 3 targets by ear and make 2 sounds of your own.','var(--orange)'],
+ ['Review','Send your project to the Homework topic. Spira listens and replies.','var(--lime)'],
+ ['Quiz','A short quiz after every lesson to lock in what you heard.','var(--blue)'],
+ ['Group chat','Spira and other producers. Ask about your sounds and your gear.','var(--red)']
+];
+// [slug, name, kind i/e, one line]
+const TOOLS = [
+ ['analog','Analog','i','Two oscillators, two filters. The classic analog synth sound.'],
+ ['operator','Operator','i','An FM synth: one wave shapes another for bells, bass and metal.'],
+ ['drift','Drift','i','A small, warm synth with a bit of analog drift in every note.'],
+ ['wavetable','Wavetable','i','Waves that morph as you move them. Modern, moving sounds.'],
+ ['meld','Meld','i','Two sound engines in one voice, made for texture and movement.'],
+ ['simpler','Simpler','i','Plays one sample: as a loop, a one-shot or chopped into slices.'],
+ ['sampler','Sampler','i','Many samples across the keys and velocities, with deep modulation.'],
+ ['drum-sampler','Drum Sampler','i','One drum hit, shaped fast, with built-in effects.'],
+ ['impulse','Impulse','i','Eight drum slots in one simple box.'],
+ ['collision','Collision','i','A modelled mallet hitting a beam or a membrane: bells, marimbas, metal.'],
+ ['tension','Tension','i','A modelled string you pluck, bow or hammer.'],
+ ['electric','Electric','i','A modelled electric piano: tines, pickups and the warm bark.'],
+ ['reverb','Reverb','e','Puts a sound in a room: size, decay and dry/wet.'],
+ ['hybrid-reverb','Hybrid Reverb','e','Real spaces and algorithm reverb together, from small rooms to huge tails.'],
+ ['echo','Echo','e','A delay with character: noise, wobble and a filter in the feedback.'],
+ ['delay','Delay','e','A clean stereo delay. Echoes in time with your track.'],
+ ['grain-delay','Grain Delay','e','Cuts the sound into tiny grains and shifts their pitch.'],
+ ['spectral-time','Spectral Time','e','Freezes a sound and delays it frequency by frequency.'],
+ ['chorus-ensemble','Chorus-Ensemble','e','Copies the sound and moves it a little: wide and thick.'],
+ ['phaser-flanger','Phaser-Flanger','e','Sweeping, swirling, jet-like movement.'],
+ ['auto-filter','Auto Filter','e','A filter that moves by itself, with an LFO or the sound\'s own level.'],
+ ['auto-pan','Auto Pan','e','Moves the sound left and right, or pulses its volume.'],
+ ['shifter','Shifter','e','Shifts pitch or frequency, and does ring modulation.'],
+ ['saturator','Saturator','e','Drive for warmth and grit.'],
+ ['roar','Roar','e','A deep distortion with several stages and its own modulation.'],
+ ['pedal','Pedal','e','Guitar pedal drive: overdrive, distortion and fuzz.'],
+ ['drum-buss','Drum Buss','e','Makes drums punchy: drive, transients and boom on the low end.'],
+ ['redux','Redux','e','Fewer bits, lower sample rate: lo-fi crunch.'],
+ ['erosion','Erosion','e','Wears the sound down with noise: airy, digital grit.'],
+ ['resonators','Resonators','e','Five tuned resonators that give any sound a pitch.'],
+ ['corpus','Corpus','e','A modelled body, like a pipe, a plate or a membrane, that rings with your sound.'],
+ ['spectral-resonator','Spectral Resonator','e','Turns any sound into pitched, shimmering tones.'],
+ ['vocoder','Vocoder','e','Lets one sound speak through another: robot voices and talking synths.'],
+ ['beat-repeat','Beat Repeat','e','Glitchy repeats and stutters.'],
+ ['eq-eight','EQ Eight','e','Eight bands to cut and boost: shape the tone.'],
+ ['compressor','Compressor','e','Controls the loud and quiet parts of a sound.'],
+ ['glue-compressor','Glue Compressor','e','Glues a group of sounds together.'],
+ ['utility','Utility','e','Gain, width, mono and phase: the small fixes.']
+];
+// where each device sits on the road (course-roadmap-v3): Stage 2 = every instrument, Stage 3 = every effect
+const S2=['drift','wavetable','operator','meld','simpler','sampler','drum-sampler','impulse','collision','tension','electric'];
+const S3=['roar','saturator','pedal','erosion','redux','drum-buss','auto-filter','phaser-flanger','chorus-ensemble','shifter','echo','delay','grain-delay','hybrid-reverb','spectral-time','beat-repeat','corpus','resonators','spectral-resonator','vocoder'];
+const road=(s,used)=>[used.length?'Stage 1 · Lesson'+(used.length>1?'s ':' ')+used.join(', '):'',S2.includes(s)?'Stage 2 · in depth':S3.includes(s)?'Stage 3 · in depth':used.length?'':'Later on the road'].filter(Boolean).join(' · ');
+const lessons = L.map(([t,shots,dev,k,v,learn,st],i)=>{
+  const date = new Date(START); date.setDate(date.getDate()+7*i);
+  return {n:i+1,t,shots,dev,k,v,learn,st:st||shots[0],date,block:Math.floor(i/5)};
+});
+const MONTHS=[...Array(6)].map((_,m)=>new Date(2026,11+m,1));
+const today=new Date(); today.setHours(0,0,0,0);
+const same=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();
+const fmt=(d,o)=>d.toLocaleDateString('en-GB',o);
+const B=l=>BLOCKS[l.block];
+const pad=n=>String(n).padStart(2,'0');
+const rot=n=>((n*37)%11)-5;
+const inMonthOf=m=>lessons.filter(l=>l.date.getMonth()==MONTHS[m].getMonth()&&l.date.getFullYear()==MONTHS[m].getFullYear());
+let M=(()=>{const nx=lessons.find(l=>l.date>=today);return nx?MONTHS.findIndex(d=>d.getMonth()==nx.date.getMonth()&&d.getFullYear()==nx.date.getFullYear()):0})();
+const $=id=>document.getElementById(id);
+function knob(v){const r=22,c=2*Math.PI*r,a=c*.75;return `<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${r}" fill="none" stroke="rgba(17,16,18,.15)" stroke-width="6" stroke-dasharray="${a} ${c}" transform="rotate(135 30 30)"/><circle cx="30" cy="30" r="${r}" fill="none" stroke="var(--red)" stroke-width="6" stroke-dasharray="${a*v} ${c}" transform="rotate(135 30 30)"/><line x1="30" y1="30" x2="30" y2="11" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" transform="rotate(${-135+270*v} 30 30)"/></svg>`}
+const arrow=i=>`<div class="arrow" aria-hidden="true"><svg viewBox="0 0 30 22"><path d="M${i%2?8:20} 1 C ${i%2?22:6} 8, ${i%2?4:24} 13, 15 20 M9 15 L15 20 L20 14" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+
+/* ---------- hero ---------- */
+$('dots').innerHTML=lessons.map(l=>`<i class="dot c ${l.n>1&&l.n%5==1?'gap':''}" style="--c:${B(l).c=='var(--red)'?'var(--cream)':B(l).c}"></i>`).join('');
+const days=Math.round((START-today)/864e5);
+if(days>0) $('nowtxt').innerHTML=`Starts <b>Friday, December 4</b> · in ${days} day${days==1?'':'s'}`;
+
+/* ---------- calendar ---------- */
+function renderTabs(){
+  $('tabs').innerHTML=MONTHS.map((d,i)=>`<button role="tab" aria-selected="${i==M}" data-m="${i}">${fmt(d,{month:'short'}).toUpperCase()}<small>${inMonthOf(i).length} lessons</small></button>`).join('');
+}
+function renderPage(){
+  const first=MONTHS[M], y=first.getFullYear(), mo=first.getMonth(), ls=inMonthOf(M);
+  const lead=(first.getDay()+6)%7, dim=new Date(y,mo+1,0).getDate(), prevDim=new Date(y,mo,0).getDate();
+  let cells='';
+  for(let i=0;i<lead;i++) cells+=`<div class="d out"><span class="n">${prevDim-lead+1+i}</span></div>`;
+  for(let d=1;d<=dim;d++){
+    const dt=new Date(y,mo,d), l=ls.find(x=>x.date.getDate()==d), wd=(dt.getDay()+6)%7;
+    const cls=['d']; if(wd>=5)cls.push('we'); if(same(dt,today))cls.push('today');
+    if(l){
+      const b=B(l), first5=(l.n-1)%5==0; cls.push('les'); if(cur&&cur.n==l.n)cls.push('sel');
+      cells+=`<button class="${cls.join(' ')}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n)}deg;--pos:${POS[l.st]||'6% 30%'}" data-n="${l.n}" aria-label="Lesson ${l.n}, ${l.t}, ${fmt(dt,{day:'numeric',month:'long'})}">
+        <span class="n">${d}</span>
+        <span class="stk"><span class="tape"></span><span class="im" style="background-image:url(${SHOT(l.st)})"></span><span class="cap">L${pad(l.n)} · ${l.k}</span></span>
+        ${HOLIDAY[l.n]?'<span class="snow" aria-hidden="true">❄</span>':''}
+        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}${l.n==1?'<span class="start">Start ✦</span>':''}</button>`;
+    } else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span></div>`;
+  }
+  const tail=(7-(lead+dim)%7)%7; for(let i=1;i<=tail;i++) cells+=`<div class="d out"><span class="n">${i}</span></div>`;
+  const blocks=[...new Set(ls.map(l=>l.block))];
+  const MON=fmt(first,{month:'short'}).slice(0,3).toUpperCase();
+  $('page').innerHTML=`<div class="top"><div class="lbl">${fmt(first,{month:'long'})} ${y}<span>${ls.length} lessons · Fridays</span></div>
+      <div class="pills">${blocks.map(i=>`<b style="--c:${BLOCKS[i].c};--on:${BLOCKS[i].on}">Block ${i+1} · ${BLOCKS[i].name}</b>`).join('')}</div></div>
+    <div class="big" aria-hidden="true"><span class="m">${MON}</span><span class="num">${pad(mo+1)}</span></div>
+    <div class="wk" aria-hidden="true">${'MTWTFSS'.split('').map((d,i)=>`<span class="${i==4?'f':''}">${d}</span>`).join('')}</div>
+    <div class="grid">${cells}</div>
+    <div class="pfoot"><span>Sound design by Spira</span><span>${M==0?'<b>Starts Fri 4 Dec</b>':M==5?'<b>Final breakdown Fri 21 May</b>':'Lesson every Friday'}</span><span>${pad(M+1)}/06</span></div>`;
+  const st=$('stack'); st.querySelectorAll('i').forEach(e=>e.remove());
+  for(let k=1;k<=5-M;k++){const e=document.createElement('i');e.style.setProperty('--k',k);e.style.setProperty('--x',(k*3)+'px');st.prepend(e)}
+  $('prev').disabled=M==0; $('next').disabled=M==5;
+  $('pl').textContent=M>0?fmt(MONTHS[M-1],{month:'short'}):''; $('nl').textContent=M<5?fmt(MONTHS[M+1],{month:'short'}):'';
+  renderFlow(ls);
+}
+function renderFlow(ls){
+  const b0=BLOCKS[ls[ls.length-1].block];
+  $('flow').innerHTML=`<h3>${fmt(MONTHS[M],{month:'long'})}'s <em>flow</em></h3>
+    <p class="s">One sticker a week. Tap it to see the lesson.</p>
+    <div class="chain">${ls.map((l,i)=>{const b=B(l);return (i?arrow(i):'')+
+      `<button class="card" data-n="${l.n}" style="--c:${b.c};--r:${rot(l.n)}deg;--pos:${POS[l.st]||'6% 30%'}">
+        <span class="sk"><span class="tape"></span><i style="background-image:url(${SHOT(l.st)})"></i></span>
+        <span><span class="k">${fmt(l.date,{day:'numeric',month:'short'})} · L${pad(l.n)}${HOLIDAY[l.n]?' · ❄':''}</span><b>${l.t}</b><small>${l.dev} · new knob: ${l.k}</small></span></button>`}).join('')}</div>
+    <div class="after" style="--c0:${b0.c};--on0:${b0.on}"><small>After block ${ls[ls.length-1].block+1}</small>${b0.res}</div>`;
+}
+function renderCal(){renderTabs();renderPage();}
+let busy=false;
+function go(m){
+  if(m<0||m>5||m==M||busy) return; busy=true;
+  const pg=$('page'), fwd=m>M;
+  pg.classList.add(fwd?'out-up':'out-down');
+  setTimeout(()=>{M=m; pg.classList.remove('out-up','out-down'); renderCal(); pg.classList.add(fwd?'in-up':'in-down');
+    setTimeout(()=>{pg.classList.remove('in-up','in-down');busy=false},400)}, fwd?330:190);
+}
+$('prev').onclick=()=>go(M-1); $('next').onclick=()=>go(M+1);
+let tx=null;
+$('page').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('page').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)go(M+(dx<0?1:-1))});
+
+/* ---------- lesson sheet: a look inside, no ticks on the landing ---------- */
+let cur=null;
+function open(n){
+  const l=lessons[n-1]; cur=l; const b=B(l);
+  const m=MONTHS.findIndex(d=>d.getMonth()==l.date.getMonth()&&d.getFullYear()==l.date.getFullYear()); if(m!=M){M=m;}
+  const sh=$('sheet'); sh.style.setProperty('--c',b.c); sh.style.setProperty('--on',b.on);
+  sh.innerHTML=`<header><div class="tag">Block ${l.block+1} · ${b.name}</div>
+    <div class="ln" aria-hidden="true">${pad(l.n)}</div>
+    <h3 id="sh-title">${l.t}</h3>
+    <div class="meta">${fmt(l.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${HOLIDAY[l.n]?`<span class="hol">❄ ${HOLIDAY[l.n]} week</span>`:''}</div>
+    <button class="x" id="close" aria-label="Close">×</button></header>
+    <div class="body">
+      ${l.shots.slice(0,2).map(s=>`<div class="shot"><img src="${SHOT(s)}" alt="${s} in Ableton Live 12" loading="lazy"></div>`).join('')}
+      <div class="capt">${l.dev} · real Ableton Live 12 screen</div>
+      <div class="knobbox">${knob(l.v)}<div><span class="k">The new knob</span><b>${l.k}</b><small>${l.learn}</small></div></div>
+      <div class="steps"><h4>That week</h4>
+        <div><i>1</i><span>Watch the lesson<small>about 15 min</small></span></div>
+        <div><i>2</i><span>Rebuild 3 target sounds<small>by ear, one knob at a time</small></span></div>
+        <div><i>3</i><span>Make 2 sounds of your own<small>with the new knob</small></span></div>
+        <div><i>4</i><span>Quiz and review<small>in the group</small></span></div></div>
+      <a class="cta" href="${TRIBUTE}" target="_blank" rel="noopener">Grab your seat <span>→</span></a>
+      <button class="cta sec2" id="nextl">${l.n<25?`Next: lesson ${pad(l.n+1)}`:'Back to lesson 01'} <span>→</span></button>
+      <p class="note">After this block: ${b.res}</p>
+    </div>`;
+  document.body.classList.add('open');
+  $('close').onclick=close;
+  $('nextl').onclick=()=>open(l.n<25?l.n+1:1);
+  sh.scrollTop=0; renderCal(); $('close').focus();
+}
+function close(){document.body.classList.remove('open');cur=null;renderCal();}
+
+/* ---------- every week ---------- */
+$('gets').innerHTML=GETS.map(([t,p,c],i)=>`<div class="get grainy" style="--c:${c}"><span class="tape"></span><div class="no">${pad(i+1)}</div><b>${t}</b><p>${p}</p></div>`).join('');
+
+/* ---------- toolbox ---------- */
+let KIND='i';
+$('ni').textContent=TOOLS.filter(t=>t[2]=='i').length; $('ne').textContent=TOOLS.filter(t=>t[2]=='e').length;
+function renderTools(){
+  document.querySelectorAll('.tbtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.kind==KIND));
+  $('tools').innerHTML=TOOLS.filter(t=>t[2]==KIND).map(([s,n,k,line])=>{
+    const used=lessons.filter(l=>l.shots.includes(s)).map(l=>l.n);
+    return `<button class="tool" data-shot="${s}" data-name="${n}" data-line="${line.replace(/"/g,'&quot;')}"><div class="im" style="background-image:url(${SHOT(s)})">${used.length?'<span class="st">Stage 1</span>':''}</div><b>${n}</b><span class="l">${line}</span><span class="u">${road(s,used)}</span></button>`}).join('');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('[data-m]'); if(tab){go(+tab.dataset.m);return}
+  const kind=e.target.closest('[data-kind]'); if(kind){KIND=kind.dataset.kind;renderTools();return}
+  const t=e.target.closest('[data-n]'); if(t&&!t.closest('.sheet')){open(+t.dataset.n);return}
+  const tool=e.target.closest('.tool'); if(tool){const z=$('zoom');z.querySelector('img').src=SHOT(tool.dataset.shot);z.querySelector('img').alt=tool.dataset.name+' in Ableton Live 12';z.querySelector('p').textContent=tool.dataset.name;z.querySelector('span').textContent=tool.dataset.line;z.classList.add('on');return}
+  if(e.target.closest('#zoom')) $('zoom').classList.remove('on');
+});
+$('scrim').onclick=close;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){$('zoom').classList.remove('on');close();return}
+  if(document.body.classList.contains('open'))return;
+  const r=$('page').getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
+  if(e.key==='ArrowRight')go(M+1); if(e.key==='ArrowLeft')go(M-1);
+});
+renderCal(); renderTools();
+</script>
+</body>
+</html>
