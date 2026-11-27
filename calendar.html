@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sound Design by Spira · the calendar</title>
+<meta name="description" content="Six months on the wall: a lesson every Friday, a real Ableton device and new sounds each week. Starts December 4.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sound Design by Spira · the calendar">
+<meta property="og:description" content="Six months on the wall: a lesson every Friday, a real Ableton device and new sounds each week. Starts December 4.">
+<meta property="og:url" content="https://iuliiaspira.github.io/sound-design-by-spira/calendar.html">
+<meta property="og:image" content="https://iuliiaspira.github.io/sound-design-by-spira/assets/og-calendar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iuliiaspira.github.io/sound-design-by-spira/assets/og-calendar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -213,6 +223,24 @@ body.open .sheet{transform:none}
   .sheet .shot img{width:auto;height:160px;max-width:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- sounds you make ---------- */
+.snd{display:block;font-family:var(--display)!important;font-size:12.5px!important;font-weight:700;color:var(--ink)!important;text-transform:none!important;margin-top:4px}
+.snd i{font-style:normal;color:var(--red);margin-right:4px}
+.snds{border:1.5px solid var(--ink);padding:10px 12px 12px;margin-bottom:14px}
+.snds .k{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:5px 10px;margin:0 6px 6px 0;background:var(--c);color:var(--on);border-radius:20px;transform:rotate(var(--r,0deg))}
+.chip small{font-family:var(--mono);font-size:9.5px;font-weight:700;opacity:.8}
+.board{margin-top:60px;background:var(--paper);padding:24px 24px 26px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.board h2{font-weight:900;text-transform:uppercase;font-size:clamp(36px,5.5vw,64px);letter-spacing:-.045em;line-height:.85;color:var(--red)}
+.board h2 em{font-style:normal;text-transform:lowercase;color:var(--blue)}
+.board p.s{font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-top:10px;max-width:640px;line-height:1.45}
+.board .cnt{font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;margin-top:8px;color:var(--red)}
+.bgrid{display:flex;flex-wrap:wrap;margin-top:18px}
+.bgrid .chip{cursor:pointer;font-size:15px;padding:7px 12px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.bgrid .chip.todo{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c)}
+.bgrid .chip.todo small{color:var(--grey)}
+.bgrid .chip:hover{transform:rotate(0) scale(1.06)}
 </style>
 </head>
 <body>
@@ -251,6 +279,13 @@ body.open .sheet{transform:none}
     <aside class="side"><div class="flow grainy" id="flow"></div></aside>
   </div>
 
+
+  <section class="board grainy" id="sounds">
+    <h2>Sounds you'll <em>make</em></h2>
+    <p class="s">Every lesson adds new sounds to your collection. Finish a lesson and its sounds are yours. Tap a sound to open its lesson.</p>
+    <div class="cnt" id="bcnt"></div>
+    <div class="bgrid" id="board"></div>
+  </section>
   <section class="tbx grainy">
     <h2>Your <em>toolbox</em></h2>
     <p>Real Ableton Live 12 devices. Stage 1 lessons use the main synths. Stage 2 opens every instrument, Stage 3 every effect. Tap a sticker to see it bigger.</p>
@@ -304,6 +339,18 @@ const L = [
  ['Velocity',['simpler'],'Simpler','Velocity',.85,'Sounds that react to how hard you play.'],
  ['Pitch bend',['operator'],'Operator','Pitch bend',.5,'Bend notes with the pitch wheel.'],
  ['Final breakdown',['wavetable','drift','operator'],'Your choice','All of it',1,'Rebuild a full sound from a real track, on the instrument that fits.']
+];
+// the sounds you learn to make in each lesson. Lessons 1-9: from the lesson files (examples, targets, own sounds).
+// Lessons 10-25: from the lesson descriptions in course-roadmap-v3; rename once those projects are heard in Live.
+const SOUNDS = [
+ ['Saw bass','Square','Slow swell'], ['Pluck','Stab','Short bass','Echo pluck'], ['Sub bass','Detuned bass','Thick chord'],
+ ['Acid','Wobble','Resonant sweep'], ['Chords','Pad','Keys'], ['Wide stab','Big pad','Unison lead'],
+ ['Pluck in space','Far-away pad','Long hall'], ['Gliding lead','Glide bass'], ['Soft tone','Bright lead','Fat layer'],
+ ['Chorus pad','Moving pulse'], ['Donk','Pitch-drop hit','Zap'], ['Sync lead'],
+ ['Low-pass bass','High-pass top','Band-pass tone'], ['FM bell','Metallic tone'], ['Hats','Riser','Air layer'],
+ ['Filter sweep','Moving bass'], ['Gritty bass','Warm drive'], ['Metallic clang','Bell-like tone'],
+ ['Swirling pad','Phased lead'], ['Wobble on every note','Free-running pad'], ['Expressive lead'],
+ ['Even keys'], ['Velocity pluck','Dynamic keys'], ['Bending lead','Pitch-bend bass'], ['A sound from a real track']
 ];
 const HOLIDAY = {4:'Christmas', 5:'New Year'};
 // [slug, name, kind i/e, one line]
@@ -431,7 +478,7 @@ function renderFlow(ls){
     <div class="chain">${ls.map((l,i)=>{const b=B(l),ok=isDone(l.n);return (i?arrow(i):'')+
       `<button class="card" data-n="${l.n}" style="--c:${b.c};--r:${rot(l.n)}deg;--pos:${POS[l.st]||'6% 30%'}">
         <span class="sk"><span class="tape"></span><i style="background-image:url(${SHOT(l.st)})"></i>${ok?'<span class="stamp">DONE</span>':''}</span>
-        <span><span class="k">${fmt(l.date,{day:'numeric',month:'short'})} · L${pad(l.n)}${HOLIDAY[l.n]?' · ❄':''}</span><b>${l.t}</b><small>${l.dev} · new knob: ${l.k}</small></span></button>`}).join('')}</div>
+        <span><span class="k">${fmt(l.date,{day:'numeric',month:'short'})} · L${pad(l.n)}${HOLIDAY[l.n]?' · ❄':''}</span><b>${l.t}</b><small>${l.dev} · new knob: ${l.k}</small><small class="snd"><i>♪</i>${SOUNDS[l.n-1].join(' · ')}</small></span></button>`}).join('')}</div>
     <div class="goal" style="--c0:${b0.c};--on0:${b0.on}"><div>My ${fmt(MONTHS[M],{month:'long'})} goal<small>${ls.length} lessons · ${ls.length*3} target sounds · ${ls.length*2} of your own</small></div><b>${done}/${ls.length}</b></div>`;
 }
 
@@ -440,7 +487,14 @@ function renderTools(){
     const used=lessons.filter(l=>l.shots.includes(s)).map(l=>l.n);
     return `<button class="tool" data-shot="${s}" data-name="${n}"><div class="im" style="background-image:url(${SHOT(s)})"></div><b>${n}</b><span class="l">${line}</span><span>${k=='i'?'Instrument':'Effect'} · ${road(s,used)}</span></button>`}).join('');
 }
-function render(){renderHead();renderPage();}
+function renderBoard(){
+  const all=lessons.flatMap(l=>SOUNDS[l.n-1].map(s=>({s,l})));
+  const got=all.filter(x=>isDone(x.l.n)).length;
+  $('bcnt').textContent=`${got} of ${all.length} collected`;
+  $('board').innerHTML=all.map(({s,l})=>{const b=B(l),ok=isDone(l.n);
+    return `<button class="chip ${ok?'':'todo'}" data-n="${l.n}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg">${ok?'✓ ':''}${s}<small>L${pad(l.n)}</small></button>`}).join('');
+}
+function render(){renderHead();renderPage();renderBoard();}
 
 /* ---------- flipping ---------- */
 let busy=false;
@@ -470,6 +524,7 @@ function open(n){
       ${l.shots.slice(0,2).map(s=>`<div class="shot"><img src="${SHOT(s)}" alt="${s} in Ableton Live 12" loading="lazy"></div>`).join('')}
       <div class="capt">${l.dev} · real Ableton Live 12 screen</div>
       <div class="knobbox">${knob(l.v)}<div><span class="k">The new knob</span><b>${l.k}</b><small>${l.learn}</small></div></div>
+      <div class="snds"><span class="k">Sounds you make</span>${SOUNDS[l.n-1].map(s=>`<span class="chip" style="--c:${b.c};--on:${b.on}">${s}</span>`).join('')}</div>
       <div class="steps"><h4>This week</h4>${STEPS.map(([s,t,sub])=>`<label><input type="checkbox" data-s="${s}" ${st[s]?'checked':''}><div>${t}<small>${sub}</small></div></label>`).join('')}</div>
       <a class="cta" href="${REVIEW_URL}" target="_blank" rel="noopener">Send project for review <span>→</span></a><p class="note" style="margin:-4px 0 12px">Post your Ableton project and a short audio clip in the <b>Homework</b> topic of our Telegram group. Spira listens and replies there.</p>
       <button class="cta sec2" id="nextl">${l.n<25?`Next: lesson ${pad(l.n+1)}`:'Back to the start'} <span>→</span></button>
