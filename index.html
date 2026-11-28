@@ -376,12 +376,40 @@ body.open .sheet{transform:none}
 @media (max-width:900px){.wgrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.wgrid{grid-template-columns:1fr}.wcard{transform:none!important}}
 .buy .alt{margin-top:10px;font-weight:700}.buy .alt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- road map ---------- */
+#roadmap{margin-top:70px}
+.roadwrap{position:relative;margin-top:30px}
+.roadwrap::before{content:"";position:absolute;left:4%;right:4%;top:62px;border-top:3px dashed var(--ink);opacity:.55}
+.road{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative}
+.stage{background:var(--paper);text-align:left;padding:16px 14px 16px;position:relative;box-shadow:0 10px 20px -12px rgba(0,0,0,.45);transform:rotate(var(--r));transition:transform .15s,background .15s;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.stage .tape{position:absolute;left:32%;right:32%;top:-7px;height:13px;background:var(--c);opacity:.85;mix-blend-mode:multiply}
+.stage .n{width:34px;height:34px;border-radius:50%;background:var(--c);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--ink)}
+.stage .t{font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:-.01em;line-height:1.05;margin-top:6px}
+.stage .w{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--grey)}
+.stage .here{color:var(--ink);position:absolute;right:-8px;top:-14px;background:var(--lime);font-family:var(--mono);font-weight:700;font-size:10px;text-transform:uppercase;padding:3px 7px;transform:rotate(6deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.stage:hover{transform:rotate(0) translateY(-3px)}
+.stage[aria-selected="true"]{background:var(--ink);color:var(--paper);transform:rotate(0) translateY(-4px)}
+.stage[aria-selected="true"] .w{color:var(--lime)}
+.rdetail{margin-top:22px;background:var(--paper);display:grid;grid-template-columns:1.15fr 1fr;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.rdetail>div{padding:26px 28px}
+.rdetail>div+div{border-left:1.5px solid var(--ink)}
+.rdetail .k{font-family:var(--mono);font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--c)}
+.rdetail h3{font-weight:900;text-transform:uppercase;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;line-height:.9;margin:8px 0 12px}
+.rdetail p{font-size:16px;line-height:1.45}
+.rdetail ul{list-style:none}
+.rdetail li{padding:8px 0;border-bottom:1.5px solid rgba(17,16,18,.15);font-weight:700;font-size:15px}
+.rdetail li::before{content:"↳ ";color:var(--c)}
+.rdetail .res{margin-top:16px;background:var(--lime);padding:12px 14px;font-weight:700;font-size:15px;line-height:1.35}
+.rdetail .res b{display:block;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;margin-bottom:3px}
+@media (max-width:900px){.road{grid-template-columns:repeat(3,1fr)}.roadwrap::before{display:none}.rdetail{grid-template-columns:1fr}.rdetail>div+div{border-left:0;border-top:1.5px solid var(--ink)}}
+@media (max-width:520px){.road{grid-template-columns:repeat(2,1fr)}.stage{min-height:128px}}
 </style>
 </head>
 <body>
 <div class="bar"><div class="in">
   <b>Sound design <em>by spira</em></b>
-  <nav><a href="#calendar">Calendar</a><a href="#toolbox">Toolbox</a><a href="#midee">midee</a><a href="#price">Price</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#calendar">Calendar</a><a href="#roadmap">Map</a><a href="#toolbox">Toolbox</a><a href="#midee">midee</a><a href="#price">Price</a><a href="#faq">FAQ</a></nav>
   <a class="btn" href="#price">Grab a seat →</a>
 </div></div>
 
@@ -438,6 +466,13 @@ body.open .sheet{transform:none}
     <h2 class="h2">Every <em>week</em></h2>
     <p class="lead">About 15 minutes of theory in Ableton Live 12 Suite, then real practice with your ears and hands.</p>
     <div class="gets" id="gets"></div>
+  </section>
+
+  <section id="roadmap">
+    <h2 class="h2">A long road. <em>here is the map.</em></h2>
+    <p class="lead">It starts with synthesis basics, goes through every Ableton instrument and effect, and grows into a club of people who make sound by hand.</p>
+    <div class="roadwrap"><div class="road" role="tablist" aria-label="Road map stages" id="road"></div></div>
+    <div class="rdetail grainy" id="rdetail" role="tabpanel" aria-live="polite"></div>
   </section>
 
   <section class="tbx grainy" id="toolbox">
@@ -787,6 +822,52 @@ document.addEventListener('keydown',e=>{
 });
 renderCal(); renderTools(); renderBoard();
 $('yt').addEventListener('click',e=>{e.preventDefault();const a=$('yt');a.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/p1Ogt9wYXO8?autoplay=1&rel=0" title="How to use the midee plugin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';a.style.transform='none';});
+
+/* ---------- road map (course-roadmap-v3) ---------- */
+const STAGES=[
+ {t:"Foundations",w:"from Dec 4, 2026",tag:"Synthesis basics",c:'var(--red)',
+  p:"25 weekly lessons, about 6 months, in Analog, Operator, Drift, Wavetable and Simpler. Oscillators, filters, envelopes, LFO, unison, FM, noise, distortion and more. These blocks exist in every synth.",
+  l:["A video lesson and an Ableton project every week","9 target sounds per lesson","Homework and a feedback session every 2 weeks","Quiz and the course group"],
+  r:"You can hear any synth sound and break it into its parts. You have 50 sounds of your own, built from zero, two in every lesson."},
+ {t:"Ableton instruments",w:"2027",tag:"Inside out",c:'var(--blue)',
+  p:"Every instrument in Live, one by one, with the same ear-first method. You see the same blocks again in a new shape, so each new synth takes days, not months.",
+  l:["Drift and Wavetable in depth","Operator in depth, Meld","Simpler, Sampler, Drum Sampler","Collision, Tension, Electric"],
+  r:"You know every Ableton instrument and pick the right one for a sound in seconds."},
+ {t:"Ableton effects",w:"2027",tag:"Inside out",c:'var(--orange)',
+  p:"Effects as instruments. Drive, filters, space, resonance and spectral tools, then your own Racks with macros.",
+  l:["Roar, Saturator, Pedal, Erosion","Auto Filter, Phaser-Flanger, Chorus-Ensemble","Echo, Grain Delay, Hybrid Reverb, Spectral Time","Corpus, Resonators, Spectral Resonator, Vocoder"],
+  r:"You turn one plain sound into ten by hand, and you have your own Racks."},
+ {t:"Sounds from real tracks",w:"2027",tag:"Recreate + create",c:'var(--ink)',
+  p:"Rebuild signature techno sounds by ear with everything you know, then resample and process them into a palette that is only yours.",
+  l:["Rumble kick, dub chord, acid line","Reese bass, hoover, Detroit stab","Resampling and processing by hand","Your own sample and preset library"],
+  r:"Signature techno sounds rebuilt by ear, and a library of sounds that belong to you."},
+ {t:"The Sound Club",w:"ongoing",tag:"Community",c:'#7ab33a',
+  p:"A community with curators. Ask how to make any sound and get a real breakdown. Monthly breakdowns, challenges and feedback.",
+  l:["Ask the curators","Monthly sound breakdowns","Challenges","Club library of answers"],
+  r:"Answers to your own questions about how a sound is made, regular practice and people who work the same way."},
+ {t:"Sound designer",w:"the long goal",tag:"Result",c:'var(--red)',
+  p:"You know Ableton inside out, and the same knowledge works on a hardware analog synth, a drum machine or any plugin.",
+  l:["Build any sound by ear","Ableton inside out","Any synth: hardware or plugin","Your presets and portfolio"],
+  r:"A portfolio and your own preset pack. You can make sounds for your tracks and for other people, on any synth."}
+];
+(function(){
+  const road=$('road'),det=$('rdetail');
+  STAGES.forEach((s,i)=>{
+    const b=document.createElement('button');b.className='stage';b.setAttribute('role','tab');b.id='st'+i;
+    b.style.cssText=`--c:${s.c};--r:${[-1.2,.8,-.6,1,-.9,.7][i]}deg`;
+    b.innerHTML=`<span class="tape"></span>${i==0?'<span class="here">You start here</span>':''}<span class="n">${i+1}</span><span class="t">${s.t}</span><span class="w">${s.w}</span>`;
+    b.onclick=()=>pick(i);
+    b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();pick((i+1)%6,1)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();pick((i+5)%6,1)}};
+    road.appendChild(b);
+  });
+  function pick(i,focus){
+    road.querySelectorAll('.stage').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+    const s=STAGES[i];det.style.setProperty('--c',s.c);
+    det.innerHTML=`<div><div class="k">Stage ${i+1} · ${s.tag} · ${s.w}</div><h3>${s.t}</h3><p>${s.p}</p></div><div><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="res"><b>As a result</b>${s.r}</div></div>`;
+    if(focus)$('st'+i).focus();
+  }
+  pick(0);
+})();
 </script>
 </body>
 </html>
