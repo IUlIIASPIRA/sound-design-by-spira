@@ -274,7 +274,7 @@ function plug(){
     let t='';for(let i=0;i<n;i++){const a=A0+(A1-A0)*i/(n-1),r=(a-90)*Math.PI/180;t+=`<line x1="${cx+140*Math.cos(r)}" y1="${cy+140*Math.sin(r)}" x2="${cx+148*Math.cos(r)}" y2="${cy+148*Math.sin(r)}" stroke="${i%3?'#6d675e':'#f3efe6'}" stroke-width="3"/>`}
     P('ticks').innerHTML=t;
     let v=0;
-    function set(i){v=Math.max(0,Math.min(n-1,i));const a=A0+(A1-A0)*v/(n-1);P('kbody').style.transform=`rotate(${a}deg)`;P('kbody').style.transformOrigin='150px 150px';P('arc').setAttribute('d',v?arc(A0,a):'');P('kname').textContent=KT[v][0];P('kcount').textContent=`${KT[v][1].toLocaleString('en')} ${KT[v][0].toLowerCase()} sounds in midee`;k.setAttribute('aria-valuenow',v);k.setAttribute('aria-valuetext',KT[v][0])}
+    function set(i){v=Math.max(0,Math.min(n-1,i));const a=A0+(A1-A0)*v/(n-1);P('kbody').style.transform=`rotate(${a}deg)`;P('kbody').style.transformOrigin='150px 150px';P('arc').setAttribute('d',v?arc(A0,a):'');P('kname').textContent=KT[v][0];P('kcount').textContent=`${KT[v][1].toLocaleString('en')} ${KT[v][0].toLowerCase().replace(/^drums$/,"drum")} sounds in midee`;k.setAttribute('aria-valuenow',v);k.setAttribute('aria-valuetext',KT[v][0])}
     set(0);
     let y0=null,v0=0;
     k.addEventListener('pointerdown',e=>{y0=e.clientY;v0=v;k.setPointerCapture(e.pointerId)});
