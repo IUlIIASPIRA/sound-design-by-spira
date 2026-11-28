@@ -46,7 +46,9 @@ const CSS=`/* window */
 
 /* MIDI clip */
 .clip{margin-top:14px;border:1.5px solid var(--ink);background:#fff}
-.clip .ch{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:var(--paper);font-family:var(--mono);font-size:11px;text-transform:uppercase;padding:4px 8px}
+.clip .ch{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:var(--paper);font-family:var(--mono);font-size:11px;text-transform:uppercase;padding:4px 8px;gap:14px}
+.clip .ch span:first-child{flex:none}
+.clip .ch span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8}
 .roll{position:relative;height:210px;display:grid;grid-template-columns:34px 1fr}
 .keys{position:relative;border-right:1.5px solid var(--ink);background:var(--cream)}
 .keys span{position:absolute;right:3px;font-family:var(--mono);font-size:8.5px;transform:translateY(-50%)}
