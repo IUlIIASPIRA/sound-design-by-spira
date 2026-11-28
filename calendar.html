@@ -270,7 +270,7 @@ body.open .sheet{transform:none}
       <div class="count" aria-live="polite"><b id="cnt">00</b><span>/25</span><small id="cnts">lessons done</small></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
-    <div class="strip"><span id="nowtxt"></span><span id="nexttxt"></span><span>Plan 1+ hour a week (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></div>
+    <div class="strip"><span id="nowtxt"></span><span id="nexttxt"></span><span>Plan about 2 hours a week (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></div>
   </header>
 
   <div class="tabs" id="tabs" role="tablist" aria-label="Months"></div>
@@ -301,7 +301,7 @@ body.open .sheet{transform:none}
     <div class="wgrid">
       <div class="wcard grainy" style="--c:var(--red)"><span class="tape"></span><b>Video lesson</b><p>About 15 minutes: theory and listening on real knobs in Live 12 Suite.</p></div>
       <div class="wcard grainy" style="--c:var(--blue)"><span class="tape"></span><b>Ableton project</b><p>The homework project: a start sound, 5 examples and 9 target sounds you need to recreate by ear.</p></div>
-      <div class="wcard grainy" style="--c:var(--orange)"><span class="tape"></span><b>Homework</b><p>Rebuild 3 target sounds and make 2 sounds of your own. Post them in the Homework topic.</p></div>
+      <div class="wcard grainy" style="--c:var(--orange)"><span class="tape"></span><b>Homework</b><p>Rebuild all 9 target sounds and make 2 sounds of your own. Post them in the Inbox topic.</p></div>
       <div class="wcard grainy" style="--c:var(--blue)"><span class="tape"></span><b>Quiz</b><p>A short quiz after every lesson to lock in what you heard.</p></div>
       <div class="wcard grainy" style="--c:var(--lime)"><span class="tape"></span><b>Feedback session</b><p>Every 2 weeks Spira goes through your homework with you.</p><small>Groups of up to 10 people</small></div>
     </div>
@@ -327,7 +327,7 @@ body.open .sheet{transform:none}
 <script>
 /* ---------- data (same lessons as v1/v2 and course-roadmap-v3) ---------- */
 const START = new Date(2026,11,4);           // first lesson: Dec 4, 2026
-const REVIEW_URL = 'https://t.me/c/5906400635/12'; // the Homework topic of the course Telegram group (opens for group members only)
+const REVIEW_URL = 'https://t.me/c/5906400635/12'; // the Inbox topic of the course Telegram group (opens for group members only)
 const SHOT = s => `assets/devices/shots/${s}.webp`;
 // where the sticker crops each screenshot (background-position at 250% zoom): the first knobs of the device
 const POS = {analog:'4% 32%',operator:'4% 40%',drift:'6% 40%',wavetable:'8% 40%',meld:'5% 40%',simpler:'30% 70%',
@@ -440,7 +440,7 @@ const MONTHS=[...Array(6)].map((_,m)=>new Date(2026,11+m,1));
 
 /* ---------- progress (saved on this device; the same key as v1 and v2) ---------- */
 const KEY='sdbs-stage1-progress-v1';
-const STEPS=[['watch','Watch the lesson','about 15 min'],['targets','Rebuild 3 target sounds','by ear, one knob at a time'],['own','Make 2 sounds of your own','with the new knob'],['quiz','Take the quiz','in the group']];
+const STEPS=[['watch','Watch the lesson','about 15 min'],['targets','Rebuild 9 target sounds','by ear, one knob at a time'],['own','Make 2 sounds of your own','with the new knob'],['quiz','Take the quiz','in the group']];
 let P={}; try{P=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const isDone=n=>STEPS.every(([s])=>P[n]&&P[n][s]);
@@ -513,7 +513,7 @@ function renderFlow(ls){
       `<button class="card" data-n="${l.n}" style="--c:${b.c};--r:${rot(l.n)}deg;--pos:${POS[l.st]||'6% 30%'}">
         <span class="sk"><span class="tape"></span><i style="background-image:url(${SHOT(l.st)})"></i>${ok?'<span class="stamp">DONE</span>':''}</span>
         <span><span class="k">Week of ${fmt(l.date,{day:'numeric',month:'short'})} · L${pad(l.n)}${HOLIDAY[l.n]?' · ❄':''}</span><b>${l.t}</b><small>${l.dev} · new knob: ${l.k}</small><small class="snd"><i>♪</i>${isBuilt(l.n)?'':'Unlocks: '}${SOUNDS[l.n-1].join(' · ')}</small></span></button>`+(fbAfter(l.n)?fbBox(l.n):'')}).join('')}</div>
-    <div class="goal" style="--c0:${b0.c};--on0:${b0.on}"><div>My ${fmt(MONTHS[M],{month:'long'})} goal<small>${ls.length} lessons · ${ls.length*3} target sounds · ${ls.length*2} of your own</small></div><b>${done}/${ls.length}</b></div>`;
+    <div class="goal" style="--c0:${b0.c};--on0:${b0.on}"><div>My ${fmt(MONTHS[M],{month:'long'})} goal<small>${ls.length} lessons · ${ls.length*9} target sounds · ${ls.length*2} of your own</small></div><b>${done}/${ls.length}</b></div>`;
 }
 
 function renderTools(){
@@ -560,7 +560,7 @@ function open(n){
       <div class="knobbox">${knob(l.v)}<div><span class="k">The new knob</span><b>${l.k}</b><small>${l.learn}</small></div></div>
       <div class="snds"><span class="k">${isBuilt(l.n)?'Sounds you make':'Sounds you can make after this lesson'}</span>${SOUNDS[l.n-1].map(s=>`<span class="chip" style="--c:${b.c};--on:${b.on}">${s}</span>`).join('')}</div>
       <div class="steps"><h4>This week</h4>${STEPS.map(([s,t,sub])=>`<label><input type="checkbox" data-s="${s}" ${st[s]?'checked':''}><div>${t}<small>${sub}</small></div></label>`).join('')}</div>
-      <a class="cta" href="${REVIEW_URL}" target="_blank" rel="noopener">Send project for review <span>→</span></a><p class="note" style="margin:-4px 0 12px">Post your Ableton project and a short audio clip in the <b>Homework</b> topic of our Telegram group. Spira gives feedback in a session every 2 weeks, in groups of up to 10 people.</p>
+      <a class="cta" href="${REVIEW_URL}" target="_blank" rel="noopener">Send project for review <span>→</span></a><p class="note" style="margin:-4px 0 12px">Post your Ableton project and a short audio clip in the <b>Inbox</b> topic of our Telegram group. Spira gives feedback in a session every 2 weeks, in groups of up to 10 people.</p>
       ${fbAfter(l.n)?`<p class="note" style="margin:0 0 12px">🎧 After this lesson: feedback session on lessons ${l.n==25?"25":`${l.n-1}–${l.n}`}.</p>`:""}<button class="cta sec2" id="nextl">${l.n<25?`Next: lesson ${pad(l.n+1)}`:'Back to the start'} <span>→</span></button>
       <p class="note">After this block: ${b.res}<br>Your ticks are saved on this device.</p>
     </div>`;
