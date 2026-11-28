@@ -357,6 +357,22 @@ body.open .sheet{transform:none}
 .bgrid .chip.todo{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c)}
 .bgrid .chip.todo small{color:var(--grey)}
 .bgrid .chip:hover{transform:rotate(0) scale(1.06)}
+
+/* ---------- feedback sessions ---------- */
+.fbk{display:flex;gap:10px;align-items:center;margin:2px 0 2px 6px;padding:7px 10px;background:var(--lime);color:var(--ink);font-weight:800;font-size:13px;transform:rotate(-.8deg);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.fbk small{display:block;font-family:var(--mono);font-size:10px;font-weight:400;text-transform:uppercase}
+.weekly{margin-top:60px}
+.weekly h2{font-weight:900;text-transform:uppercase;font-size:clamp(36px,5.5vw,64px);letter-spacing:-.045em;line-height:.85;color:var(--red)}
+.weekly h2 em{font-style:normal;text-transform:lowercase;color:var(--blue)}
+.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:22px}
+.wcard{background:var(--paper);padding:14px 14px 16px;box-shadow:0 10px 20px -12px rgba(0,0,0,.4);position:relative}
+.wcard:nth-child(odd){transform:rotate(-.8deg)}.wcard:nth-child(even){transform:rotate(.6deg)}
+.wcard .tape{position:absolute;left:36%;right:36%;top:-6px;height:12px;background:var(--c);opacity:.85;mix-blend-mode:multiply}
+.wcard b{display:block;font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:-.01em}
+.wcard p{font-size:14px;line-height:1.35;margin-top:6px;font-weight:500}
+.wcard small{display:block;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--red);margin-top:6px}
+@media (max-width:900px){.wgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.wgrid{grid-template-columns:1fr}.wcard{transform:none!important}}
 </style>
 </head>
 <body>
@@ -377,16 +393,16 @@ body.open .sheet{transform:none}
     </div>
     <div class="right">
       <div class="seat" aria-hidden="true">Seats are limited<small>first group</small></div>
-      <div class="count"><b>25</b><span>lessons</span><small>6 months · a lesson every Friday</small></div>
+      <div class="count"><b>25</b><span>lessons</span><small>6 months · a new lesson every week</small></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
-    <div class="strip"><span id="nowtxt">Starts <b>Friday, December 4</b></span><span>Plan about 1 hour a week</span><span>(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></div>
+    <div class="strip"><span id="nowtxt">Starts <b>December 4</b></span><span>Plan about 1 hour a week</span><span>(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></div>
   </header>
 
   <section class="calsec" id="calendar">
     <div class="calhead">
       <h2 class="h2">The <em>calendar</em></h2>
-      <p>Six months on the wall. Every Friday a new sticker: a real Ableton device and one new knob. Tap a sticker to see the lesson.</p>
+      <p>Six months on the wall. Every week a new sticker: a real Ableton device and one new knob. Tap a sticker to see the lesson.</p>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="Months"></div>
     <div class="desk">
@@ -452,19 +468,19 @@ body.open .sheet{transform:none}
     <div class="stampbig" aria-hidden="true">Seats are limited<small>first group · vol.1</small></div>
     <div class="kick" style="color:var(--lime)">Join the first group</div>
     <h2 class="h2" style="margin-top:10px">Grab <em>your seat</em></h2>
-    <p class="lead">Lessons start on Friday, December 4. It's not a quick 1-month thing: it's about a 6-month journey, 25 lessons, step by step, until your ears really hear what's going on inside a sound.</p>
+    <p class="lead">Lessons start on December 4. It's not a quick 1-month thing: it's about a 6-month journey, 25 lessons, step by step, until your ears really hear what's going on inside a sound.</p>
     <div class="plans">
       <div class="plan"><div class="tag">1 month</div><div class="p">€99</div><div class="per">per month</div></div>
       <div class="plan"><div class="tag">3 months</div><div class="p">€270</div><div class="per">€90 a month · <b>save €27</b></div></div>
       <div class="plan best"><span class="ribbon">The whole road</span><div class="tag">6 months</div><div class="p">€480</div><div class="per">€80 a month · <b>save €114</b></div></div>
     </div>
     <ul class="incl">
-      <li>A video lesson every Friday</li>
-      <li>An Ableton project with 9 target sounds</li>
+      <li>A new video lesson every week</li>
+      <li>An Ableton project with the sounds to recreate</li>
       <li>Homework and a quiz</li>
       <li>Group chat with Spira and other producers</li>
       <li>Ask about your sounds and your gear</li>
-      <li>Send your project, Spira listens and replies</li>
+      <li>A feedback session every 2 weeks, up to 10 people</li>
     </ul>
     <div class="buy">
       <a class="btn" href="https://t.me/tribute/app?startapp=s1eat" target="_blank" rel="noopener">Grab your seat in Telegram →</a>
@@ -479,7 +495,7 @@ body.open .sheet{transform:none}
       <details><summary>What do I need?</summary><p>Ableton Live 12 or newer, Suite edition. Some lessons use Operator, Wavetable and Meld, which come only with Suite. And headphones or monitors.</p></details>
       <details><summary>How much time per week?</summary><p>Plan about 1 hour a week: one video and the homework.</p></details>
       <details><summary>Do I need music theory?</summary><p>No. We work with your ears.</p></details>
-      <details><summary>Where do I send homework?</summary><p>Post your Ableton project and a short audio clip in the Homework topic of our Telegram group. Spira listens and replies there.</p></details>
+      <details><summary>Where do I send homework?</summary><p>Post your Ableton project and a short audio clip in the Homework topic of our Telegram group. Every 2 weeks Spira goes through your homework in a feedback session, in groups of up to 10 people.</p></details>
       <details><summary>How do I pay?</summary><p>In Telegram, via Tribute: €99 for a month, €270 for 3 months or €480 for 6 months.</p></details>
       <details><summary>Is it in English?</summary><p>Yes, lessons and feedback are in English.</p></details>
     </div>
@@ -559,12 +575,15 @@ const SOUNDS = [
  ['Keys that open up high'], ['Velocity pluck','Dynamic keys'], ['Bending lead','Pitch-bend bass'], ['A sound from a real track']
 ];
 const tagOf = n => isBuilt(n) ? `L${pad(n)}` : `after L${pad(n)}`;
+// feedback: a session every 2 weeks, in groups of up to 10 people; one session for every two lessons
+const fbAfter = n => n%2==0 || n==25;
+const fbBox = n => `<div class="fbk" aria-label="Feedback session">🎧<span>Feedback session<small>Lessons ${n==25?'25':`${n-1}–${n}`} · groups of up to 10</small></span></div>`;
 const HOLIDAY = {4:'Christmas', 5:'New Year'};
 const GETS = [
  ['Video lesson','About 15 minutes of theory, listening to real knobs in Live 12 Suite.','var(--red)'],
- ['Ableton project','A start sound, 5 examples and 9 target sounds to rebuild.','var(--blue)'],
+ ['Ableton project','Your homework project: a start sound, 5 examples and 9 target sounds you need to recreate by ear.','var(--blue)'],
  ['Homework','Rebuild 3 targets by ear and make 2 sounds of your own.','var(--orange)'],
- ['Review','Send your project to the Homework topic. Spira listens and replies.','var(--lime)'],
+ ['Feedback session','Every 2 weeks Spira goes through your homework with you, in groups of up to 10 people.','var(--lime)'],
  ['Quiz','A short quiz after every lesson to lock in what you heard.','var(--blue)'],
  ['Group chat','Spira and other producers. Ask about your sounds and your gear.','var(--red)']
 ];
@@ -633,7 +652,7 @@ const arrow=i=>`<div class="arrow" aria-hidden="true"><svg viewBox="0 0 30 22"><
 /* ---------- hero ---------- */
 $('dots').innerHTML=lessons.map(l=>`<i class="dot c ${l.n>1&&l.n%5==1?'gap':''}" style="--c:${B(l).c=='var(--red)'?'var(--cream)':B(l).c}"></i>`).join('');
 const days=Math.round((START-today)/864e5);
-if(days>0) $('nowtxt').innerHTML=`Starts <b>Friday, December 4</b> · in ${days} day${days==1?'':'s'}`;
+if(days>0) $('nowtxt').innerHTML=`Starts <b>December 4</b> · in ${days} day${days==1?'':'s'}`;
 
 /* ---------- calendar ---------- */
 function renderTabs(){
@@ -659,12 +678,12 @@ function renderPage(){
   const tail=(7-(lead+dim)%7)%7; for(let i=1;i<=tail;i++) cells+=`<div class="d out"><span class="n">${i}</span></div>`;
   const blocks=[...new Set(ls.map(l=>l.block))];
   const MON=fmt(first,{month:'short'}).slice(0,3).toUpperCase();
-  $('page').innerHTML=`<div class="top"><div class="lbl">${fmt(first,{month:'long'})} ${y}<span>${ls.length} lessons · Fridays</span></div>
+  $('page').innerHTML=`<div class="top"><div class="lbl">${fmt(first,{month:'long'})} ${y}<span>${ls.length} lessons · one a week</span></div>
       <div class="pills">${blocks.map(i=>`<b style="--c:${BLOCKS[i].c};--on:${BLOCKS[i].on}">Block ${i+1} · ${BLOCKS[i].name}</b>`).join('')}</div></div>
     <div class="big" aria-hidden="true"><span class="m">${MON}</span><span class="num">${pad(mo+1)}</span></div>
-    <div class="wk" aria-hidden="true">${'MTWTFSS'.split('').map((d,i)=>`<span class="${i==4?'f':''}">${d}</span>`).join('')}</div>
+    <div class="wk" aria-hidden="true">${'MTWTFSS'.split('').map((d,i)=>`<span>${d}</span>`).join('')}</div>
     <div class="grid">${cells}</div>
-    <div class="pfoot"><span>Sound design by Spira</span><span>${M==0?'<b>Starts Fri 4 Dec</b>':M==5?'<b>Final breakdown Fri 21 May</b>':'Lesson every Friday'}</span><span>${pad(M+1)}/06</span></div>`;
+    <div class="pfoot"><span>Sound design by Spira</span><span>${M==0?'<b>Starts 4 Dec</b>':M==5?'<b>Final breakdown · week of 21 May</b>':'A new lesson every week'}</span><span>${pad(M+1)}/06</span></div>`;
   const st=$('stack'); st.querySelectorAll('i').forEach(e=>e.remove());
   for(let k=1;k<=5-M;k++){const e=document.createElement('i');e.style.setProperty('--k',k);e.style.setProperty('--x',(k*3)+'px');st.prepend(e)}
   $('prev').disabled=M==0; $('next').disabled=M==5;
@@ -678,7 +697,7 @@ function renderFlow(ls){
     <div class="chain">${ls.map((l,i)=>{const b=B(l);return (i?arrow(i):'')+
       `<button class="card" data-n="${l.n}" style="--c:${b.c};--r:${rot(l.n)}deg;--pos:${POS[l.st]||'6% 30%'}">
         <span class="sk"><span class="tape"></span><i style="background-image:url(${SHOT(l.st)})"></i></span>
-        <span><span class="k">${fmt(l.date,{day:'numeric',month:'short'})} · L${pad(l.n)}${HOLIDAY[l.n]?' · ❄':''}</span><b>${l.t}</b><small>${l.dev} · new knob: ${l.k}</small><small class="snd"><i>♪</i>${isBuilt(l.n)?'':'Unlocks: '}${SOUNDS[l.n-1].join(' · ')}</small></span></button>`}).join('')}</div>
+        <span><span class="k">Week of ${fmt(l.date,{day:'numeric',month:'short'})} · L${pad(l.n)}${HOLIDAY[l.n]?' · ❄':''}</span><b>${l.t}</b><small>${l.dev} · new knob: ${l.k}</small><small class="snd"><i>♪</i>${isBuilt(l.n)?'':'Unlocks: '}${SOUNDS[l.n-1].join(' · ')}</small></span></button>`+(fbAfter(l.n)?fbBox(l.n):'')}).join('')}</div>
     <div class="after" style="--c0:${b0.c};--on0:${b0.on}"><small>After block ${ls[ls.length-1].block+1}</small>${b0.res}</div>`;
 }
 function renderBoard(){
@@ -711,7 +730,7 @@ function open(n){
   sh.innerHTML=`<header><div class="tag">Block ${l.block+1} · ${b.name}</div>
     <div class="ln" aria-hidden="true">${pad(l.n)}</div>
     <h3 id="sh-title">${l.t}</h3>
-    <div class="meta">${fmt(l.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${HOLIDAY[l.n]?`<span class="hol">❄ ${HOLIDAY[l.n]} week</span>`:''}</div>
+    <div class="meta">Week ${l.n} · from ${fmt(l.date,{day:'numeric',month:'long',year:'numeric'})}${HOLIDAY[l.n]?`<span class="hol">❄ ${HOLIDAY[l.n]} week</span>`:''}</div>
     <button class="x" id="close" aria-label="Close">×</button></header>
     <div class="body">
       ${l.shots.slice(0,2).map(s=>`<div class="shot"><img src="${SHOT(s)}" alt="${s} in Ableton Live 12" loading="lazy"></div>`).join('')}
@@ -722,7 +741,7 @@ function open(n){
         <div><i>1</i><span>Watch the lesson<small>about 15 min</small></span></div>
         <div><i>2</i><span>Rebuild 3 target sounds<small>by ear, one knob at a time</small></span></div>
         <div><i>3</i><span>Make 2 sounds of your own<small>with the new knob</small></span></div>
-        <div><i>4</i><span>Quiz and review<small>in the group</small></span></div></div>
+        <div><i>4</i><span>Quiz<small>in the group</small></span></div>${fbAfter(l.n)?`<div><i>🎧</i><span>Feedback session<small>lessons ${l.n==25?'25':`${l.n-1}–${l.n}`} · groups of up to 10</small></span></div>`:''}</div>
       <a class="cta" href="${TRIBUTE}" target="_blank" rel="noopener">Grab your seat <span>→</span></a>
       <button class="cta sec2" id="nextl">${l.n<25?`Next: lesson ${pad(l.n+1)}`:'Back to lesson 01'} <span>→</span></button>
       <p class="note">After this block: ${b.res}</p>
