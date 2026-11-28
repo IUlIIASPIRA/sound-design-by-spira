@@ -216,6 +216,8 @@ section{margin-top:72px}
 .plan .per{font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-top:8px}
 .plan .per b{color:var(--red)}
 .plan.best{background:var(--lime)}
+.plan .go{display:inline-block;margin-top:14px;font-weight:900;text-transform:uppercase;font-size:14px;padding:9px 12px;background:var(--ink);color:var(--paper);text-decoration:none}
+.plan .go:hover{background:var(--red)}
 .plan.best .tag{color:var(--ink)}
 .plan .ribbon{position:absolute;right:-10px;top:-12px;background:var(--ink);color:var(--lime);font-family:var(--mono);font-weight:700;font-size:11px;text-transform:uppercase;padding:4px 9px;transform:rotate(4deg)}
 .incl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 28px;margin-top:28px;max-width:860px}
@@ -471,9 +473,9 @@ body.open .sheet{transform:none}
     <h2 class="h2" style="margin-top:10px">Grab <em>your seat</em></h2>
     <p class="lead">Lessons start on December 4. It's not a quick 1-month thing: it's about a 6-month journey, 25 lessons, step by step, until your ears really hear what's going on inside a sound.</p>
     <div class="plans">
-      <div class="plan"><div class="tag">1 month</div><div class="p">€99</div><div class="per">per month</div></div>
-      <div class="plan"><div class="tag">3 months</div><div class="p">€270</div><div class="per">€90 a month · <b>save €27</b></div></div>
-      <div class="plan best"><span class="ribbon">The whole road</span><div class="tag">6 months</div><div class="p">€480</div><div class="per">€80 a month · <b>save €114</b></div></div>
+      <div class="plan"><div class="tag">1 month</div><div class="p">€99</div><div class="per">per month</div><a class="go" href="https://t.me/tribute/app?startapp=pM3t" target="_blank" rel="noopener">Pay in Telegram →</a></div>
+      <div class="plan"><div class="tag">3 months</div><div class="p">€270</div><div class="per">€90 a month · <b>save €27</b></div><a class="go" href="https://ig.me/m/spiraaaaaa" target="_blank" rel="noopener">Write to me →</a></div>
+      <div class="plan best"><span class="ribbon">The whole road</span><div class="tag">6 months</div><div class="p">€480</div><div class="per">€80 a month · <b>save €114</b></div><a class="go" href="https://ig.me/m/spiraaaaaa" target="_blank" rel="noopener">Write to me →</a></div>
     </div>
     <ul class="incl">
       <li>A new video lesson every week</li>
@@ -484,9 +486,9 @@ body.open .sheet{transform:none}
       <li>A feedback session every 2 weeks, up to 10 people</li>
     </ul>
     <div class="buy">
-      <a class="btn" href="https://t.me/tribute/app?startapp=s1eat" target="_blank" rel="noopener">Grab your seat in Telegram →</a>
+      <a class="btn" href="https://t.me/tribute/app?startapp=pM3t" target="_blank" rel="noopener">Grab your seat in Telegram →</a>
       <p>Payment in Telegram via Tribute. On December 3 Spira says hi to everyone in the group ✧</p>
-      <p class="alt">Tribute not working for you? <a href="https://www.instagram.com/spiraaaaaa/" target="_blank" rel="noopener">Write to me on Instagram</a> and I'll send you another way to pay.</p>
+      <p class="alt">3 or 6 months, or Tribute not working for you? <a href="https://ig.me/m/spiraaaaaa" target="_blank" rel="noopener">Write to me on Instagram</a> and I'll send you a way to pay.</p>
     </div>
   </section>
 
@@ -498,7 +500,7 @@ body.open .sheet{transform:none}
       <details><summary>How much time per week?</summary><p>Plan about 1 hour a week: one video and the homework.</p></details>
       <details><summary>Do I need music theory?</summary><p>No. We work with your ears.</p></details>
       <details><summary>Where do I send homework?</summary><p>Post your Ableton project and a short audio clip in the Homework topic of our Telegram group. Every 2 weeks Spira goes through your homework in a feedback session, in groups of up to 10 people.</p></details>
-      <details><summary>How do I pay?</summary><p>In Telegram, via Tribute: €99 for a month, €270 for 3 months or €480 for 6 months.</p></details>
+      <details><summary>How do I pay?</summary><p>For 1 month (€99): in Telegram, via Tribute. For 3 months (€270) or 6 months (€480): write to me on Instagram and I'll send you a way to pay.</p></details>
       <details><summary>Is it in English?</summary><p>Yes, lessons and feedback are in English.</p></details>
     </div>
   </section>
@@ -509,7 +511,7 @@ body.open .sheet{transform:none}
       <h2>The road starts <em>with one sound.</em></h2>
     </div>
     <div class="acts">
-      <a class="btn red" href="https://t.me/tribute/app?startapp=s1eat" target="_blank" rel="noopener">Grab your seat →</a>
+      <a class="btn red" href="https://t.me/tribute/app?startapp=pM3t" target="_blank" rel="noopener">Grab your seat →</a>
       <a class="btn ghost" href="https://www.instagram.com/spiraaaaaa/" target="_blank" rel="noopener">Ask me on Instagram</a>
     </div>
   </section>
@@ -523,7 +525,7 @@ body.open .sheet{transform:none}
 <script>
 /* ---------- data (same lessons as calendar-v3 and course-roadmap-v3) ---------- */
 const START = new Date(2026,11,4);
-const TRIBUTE = 'https://t.me/tribute/app?startapp=s1eat';
+const TRIBUTE = 'https://t.me/tribute/app?startapp=pM3t';
 const SHOT = s => `assets/devices/shots/${s}.webp`;
 const POS = {analog:'4% 32%',operator:'4% 40%',drift:'6% 40%',wavetable:'8% 40%',meld:'5% 40%',simpler:'30% 70%',
   reverb:'10% 40%','chorus-ensemble':'10% 30%',saturator:'10% 30%','phaser-flanger':'10% 40%'};
