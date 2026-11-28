@@ -465,7 +465,7 @@ body.open .sheet{transform:none}
 
   <section class="board grainy" id="sounds">
     <h2>Sounds you'll <em>make</em></h2>
-    <p class="s">Sub, stab, pluck, acid, pad, donk and more. Press ▶ to hear a real example from the midee library. Tap the name to see its notes and what's inside.</p>
+    <p class="s">Sub, stab, pluck, acid, pad, donk and more. Press ▶︎ to hear a real example from the midee library. Tap the name to see its notes and what's inside.</p>
     <div class="cnt" id="bcnt"></div>
     <div class="bgrid" id="board"></div>
   </section>
@@ -752,7 +752,7 @@ function renderBoard(){
   const got=all.filter(x=>false).length;
   $('bcnt').textContent=`${all.length} sounds in 25 lessons`;
   $('board').innerHTML=all.map(({s,l})=>{const b=B(l),ok=false;
-    return `<span class="chipw" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg"><button class="cplay" data-play="${s}" aria-label="Play a ${s} example">▶</button><button class="chip todo" data-n="${l.n}" data-snd="${s}">${s}</button></span>`}).join('');
+    return `<span class="chipw" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg"><button class="cplay" data-play="${s}" aria-label="Play a ${s} example"><svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg></button><button class="chip todo" data-n="${l.n}" data-snd="${s}">${s}</button></span>`}).join('');
 }
 function renderCal(){renderTabs();renderPage();}
 let busy=false;

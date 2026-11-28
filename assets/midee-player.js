@@ -160,7 +160,7 @@ const PLUG=`<section class="plug grainy" id="midee-plugin">
         <div class="steps3"><div><i>1 · find</i>Search a sound in the midee plugin</div><div><i>2 · drag</i>Drop it on an empty MIDI track</div><div><i>3 · look inside</i>Notes, instrument, FX: all open</div></div>
       </div>
       <p class="say">midee is a plugin that lives inside Ableton, with 7,000 sounds made from Ableton's own devices. Most sounds from this course have dozens or hundreds of examples there. Drag one in, open it, and see how it's made.</p>
-      <div class="btns"><a class="btn" href="https://midee.me/" target="_blank" rel="noopener">Get the midee plugin →</a><a class="btn sec" href="https://youtu.be/p1Ogt9wYXO8" target="_blank" rel="noopener">▶ How to install</a></div>
+      <div class="btns"><a class="btn" href="https://midee.me/" target="_blank" rel="noopener">Get the midee plugin →</a><a class="btn sec" href="https://youtu.be/p1Ogt9wYXO8" target="_blank" rel="noopener"><svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:inline-block;vertical-align:-.12em"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg> How to install</a></div>
     </div>
   </section>`;
 
@@ -216,7 +216,7 @@ function pick(j){
   const sum=[insts.length==1?'1 instrument':`${insts.length} instruments layered`, nmidi?`${nmidi} MIDI FX`:'', nfx?`${nfx} FX`:''].filter(Boolean).join(' + ');
   $('main').innerHTML=`
     <div class="head">
-      <button class="play" id="pl" aria-label="Play">▶</button>
+      <button class="play" id="pl" aria-label="Play"><svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg></button>
       <div><h3>${ex.title}</h3><div class="tags">${inst?`<span class="tag inst">${inst[0]}</span>`:''}<span class="tag">${ex.key||'no key'}</span><span class="tag">${ex.bpm} BPM</span><span class="tag">${L/4} bars</span>${ex.free?'<span class="tag free">Free on midee</span>':''}</div></div>
       <div class="lsn">${isBuilt(cur.lesson)?'You build a '+cur.sound.toLowerCase()+' in':'Unlocks after'}<br><b>Lesson ${pad(cur.lesson)}</b><br><button id="tolsn">Open the lesson →</button></div>
     </div>
@@ -230,8 +230,8 @@ function pick(j){
   $('tolsn').onclick=()=>{const n=cur.lesson;close();document.dispatchEvent(new CustomEvent('midee-lesson',{detail:n}))};
 }
 function toggle(){ if(au.paused){ if(au.dataset.src!==ex.id){au.src=url(ex);au.dataset.src=ex.id} au.play(); } else stop(); }
-function stop(){ au.pause(); cancelAnimationFrame(raf); const p=$('pl'); if(p){p.textContent='▶';p.classList.remove('on')} const ph=$('ph'); if(ph) ph.classList.remove('on'); wr.querySelectorAll('.n.hit').forEach(n=>n.classList.remove('hit')); }
-au.onplay=()=>{ $('pl').textContent='■'; $('pl').classList.add('on'); $('ph').classList.add('on'); tick(); };
+function stop(){ au.pause(); cancelAnimationFrame(raf); const p=$('pl'); if(p){p.innerHTML='<svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg>';p.classList.remove('on')} const ph=$('ph'); if(ph) ph.classList.remove('on'); wr.querySelectorAll('.n.hit').forEach(n=>n.classList.remove('hit')); }
+au.onplay=()=>{ $('pl').innerHTML='<svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><rect x="1.8" y="1.8" width="6.4" height="6.4" fill="currentColor"/></svg>'; $('pl').classList.add('on'); $('ph').classList.add('on'); tick(); };
 function tick(){
   if(!au.duration){raf=requestAnimationFrame(tick);return}
   const L=ex.len, beat=(au.currentTime/au.duration*L)%L;
@@ -247,14 +247,14 @@ $('toplug').onclick=e=>{e.preventDefault();close();const h=document.getElementBy
 
 // ---------- quick play from the board ----------
 const qa=new Audio(); let qbtn=null;
-function qreset(){ if(qbtn){qbtn.textContent='▶';qbtn.classList.remove('on');qbtn.parentElement&&qbtn.parentElement.classList.remove('playing')} qbtn=null; }
+function qreset(){ if(qbtn){qbtn.innerHTML='<svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg>';qbtn.classList.remove('on');qbtn.parentElement&&qbtn.parentElement.classList.remove('playing')} qbtn=null; }
 qa.onended=qreset; qa.onpause=()=>{ if(qa.currentTime<qa.duration) qreset() };
 window.mideePlay=async(name,btn)=>{
   await load();
   if(qbtn===btn){ qa.pause(); qreset(); return; }
   const s=D.sounds.find(x=>x.sound===name); if(!s||!s.ex.length) return;
   qa.pause(); qreset(); stop();
-  qbtn=btn; btn.textContent='■'; btn.classList.add('on'); btn.parentElement.classList.add('playing');
+  qbtn=btn; btn.innerHTML='<svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><rect x="1.8" y="1.8" width="6.4" height="6.4" fill="currentColor"/></svg>'; btn.classList.add('on'); btn.parentElement.classList.add('playing');
   qa.src=url(s.ex[0]); qa.play().catch(qreset);
 };
 window.mideeOpen=async n=>{qa.pause();qreset();return open(n)};
