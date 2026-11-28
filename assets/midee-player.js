@@ -244,7 +244,20 @@ $('lib').onclick=e=>{const b=e.target.closest('.item'); if(b) pick(+b.dataset.j)
 $('wx').onclick=close; $('scrim').onclick=close;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('w').classList.contains('open'))close()});
 $('toplug').onclick=e=>{e.preventDefault();close();const h=document.getElementById('midee-plug-host');if(h)h.scrollIntoView({behavior:'smooth'})};
-window.mideeOpen=open;
+
+// ---------- quick play from the board ----------
+const qa=new Audio(); let qbtn=null;
+function qreset(){ if(qbtn){qbtn.textContent='▶';qbtn.classList.remove('on');qbtn.parentElement&&qbtn.parentElement.classList.remove('playing')} qbtn=null; }
+qa.onended=qreset; qa.onpause=()=>{ if(qa.currentTime<qa.duration) qreset() };
+window.mideePlay=async(name,btn)=>{
+  await load();
+  if(qbtn===btn){ qa.pause(); qreset(); return; }
+  const s=D.sounds.find(x=>x.sound===name); if(!s||!s.ex.length) return;
+  qa.pause(); qreset(); stop();
+  qbtn=btn; btn.textContent='■'; btn.classList.add('on'); btn.parentElement.classList.add('playing');
+  qa.src=url(s.ex[0]); qa.play().catch(qreset);
+};
+window.mideeOpen=async n=>{qa.pause();qreset();return open(n)};
 window.mideeHas=async name=>{await load();const s=D.sounds.find(x=>x.sound===name);return !!(s&&s.ex.length)};
 
 // ---------- knob + drag video block ----------

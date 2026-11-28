@@ -359,6 +359,13 @@ body.open .sheet{transform:none}
 .bgrid .chip.todo{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c)}
 .bgrid .chip.todo small{color:var(--grey)}
 .bgrid .chip:hover{transform:rotate(0) scale(1.06)}
+.chipw{display:inline-flex;align-items:stretch;margin:0 8px 9px 0;transform:rotate(var(--r));border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--c),0 2px 0 rgba(0,0,0,.18);background:var(--paper);transition:transform .15s}
+.chipw:hover{transform:rotate(0) scale(1.05)}
+.chipw .chip{margin:0!important;transform:none!important;box-shadow:none!important;background:transparent!important;padding-left:8px!important}
+.chipw .cplay{width:30px;margin:4px 0 4px 5px;border-radius:50%;background:var(--c);color:var(--on);font-size:11px;display:grid;place-items:center;padding-left:2px;flex:none;cursor:pointer}
+.chipw .cplay.on{background:var(--ink);color:var(--paper)}
+.chipw.playing{background:#fff}
+
 
 /* ---------- feedback sessions ---------- */
 .fbk{display:flex;gap:10px;align-items:center;margin:2px 0 2px 6px;padding:7px 10px;background:var(--lime);color:var(--ink);font-weight:800;font-size:13px;transform:rotate(-.8deg);box-shadow:0 2px 4px rgba(0,0,0,.2)}
@@ -458,7 +465,7 @@ body.open .sheet{transform:none}
 
   <section class="board grainy" id="sounds">
     <h2>Sounds you'll <em>make</em></h2>
-    <p class="s">Sub, stab, pluck, acid, pad, donk and more. Marked L01: you build it in that lesson. Marked after L11: it unlocks then, because you know every knob it needs. Tap a sound: hear a real example from the midee library, see its notes and what's inside.</p>
+    <p class="s">Sub, stab, pluck, acid, pad, donk and more. Press ▶ to hear a real example from the midee library. Tap the name to see its notes and what's inside.</p>
     <div class="cnt" id="bcnt"></div>
     <div class="bgrid" id="board"></div>
   </section>
@@ -745,7 +752,7 @@ function renderBoard(){
   const got=all.filter(x=>false).length;
   $('bcnt').textContent=`${all.length} sounds in 25 lessons`;
   $('board').innerHTML=all.map(({s,l})=>{const b=B(l),ok=false;
-    return `<button class="chip ${ok?'':'todo'}" data-n="${l.n}" data-snd="${s}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg">${ok?'✓ ':''}${s}<small>${tagOf(l.n)}</small></button>`}).join('');
+    return `<span class="chipw" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg"><button class="cplay" data-play="${s}" aria-label="Play a ${s} example">▶</button><button class="chip todo" data-n="${l.n}" data-snd="${s}">${s}</button></span>`}).join('');
 }
 function renderCal(){renderTabs();renderPage();}
 let busy=false;
@@ -810,6 +817,7 @@ function renderTools(){
 document.addEventListener('click',e=>{
   const tab=e.target.closest('[data-m]'); if(tab){go(+tab.dataset.m);return}
   const kind=e.target.closest('[data-kind]'); if(kind){KIND=kind.dataset.kind;renderTools();return}
+  const pb=e.target.closest('[data-play]'); if(pb&&window.mideePlay){mideePlay(pb.dataset.play,pb);return}
   const sc=e.target.closest('[data-snd]'); if(sc&&window.mideeOpen){mideeOpen(sc.dataset.snd).then(ok=>{if(!ok)open(+sc.dataset.n)});return}
   const t=e.target.closest('[data-n]'); if(t&&!t.closest('.sheet')){open(+t.dataset.n);return}
   const tool=e.target.closest('.tool'); if(tool){const z=$('zoom');z.querySelector('img').src=SHOT(tool.dataset.shot);z.querySelector('img').alt=tool.dataset.name+' in Ableton Live 12';z.querySelector('p').textContent=tool.dataset.name;z.querySelector('span').textContent=tool.dataset.line;z.classList.add('on');return}
