@@ -113,6 +113,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .d.bon b{font-size:clamp(22px,6cqw,46px);font-weight:900;line-height:.8;color:var(--lime)}
 .d.bon small{font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.4cqw,10px);text-transform:uppercase;text-align:center;line-height:1.1}
 .fbt.up{bottom:auto;top:-12%}
+.ev{position:absolute;left:5%;right:5%;bottom:9%;z-index:5;background:#fff;color:var(--ink);border-left:5px solid var(--c);padding:3px 4px;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.35cqw,10px);text-transform:uppercase;line-height:1.1;box-shadow:0 1px 3px rgba(0,0,0,.28);transform:rotate(var(--r));overflow:hidden}
+.ev i{font-style:normal;margin-right:3px}
+.ev.fb{background:var(--lime);border-left-color:var(--ink)}
+.ev.fb + .ev{bottom:auto;top:34%}
+.ev b{font-weight:700}
+@media (max-width:600px){.ev{left:4%;right:4%;bottom:6%;padding:1px 2px;border-left-width:3px;font-size:6px;letter-spacing:-.02em}.ev span,.ev i{display:none}}
+.ev.demo{background:var(--red);color:var(--lime);border-left-color:var(--ink);bottom:auto;top:38%}
 .badge{position:absolute;z-index:6;left:-4%;bottom:-10%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--lime);color:var(--ink);padding:2px 5px;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -26px;padding:10px 26px;margin-top:14px;border-top:1.5px solid var(--ink);font-family:var(--mono);font-size:11px;text-transform:uppercase}
 .pfoot b{color:var(--red)}
@@ -332,7 +339,8 @@ body.open .sheet{transform:none}
 
 <script>
 /* ---------- data (same lessons as v1/v2 and course-roadmap-v3) ---------- */
-const START = new Date(2026,11,4);           // first lesson: Dec 4, 2026
+const START = new Date(2026,11,4);           // start: the free demo lesson, Dec 4, 2026
+const FIRST = new Date(2026,11,8);           // lessons come out every Tuesday, from Dec 8 (send by Friday, feedback on Monday every 2 weeks)
 const REVIEW_URL = 'https://t.me/c/5906400635/12'; // the Inbox topic of the course Telegram group (opens for group members only)
 const SHOT = s => `assets/devices/shots/${s}.webp`;
 // where the sticker crops each screenshot (background-position at 250% zoom): the first knobs of the device
@@ -392,7 +400,7 @@ const tagOf = n => isBuilt(n) ? `L${pad(n)}` : `after L${pad(n)}`;
 // feedback: a session every 2 weeks, in groups of up to 10 people; one session for every two lessons
 const fbAfter = n => n%2==0 || n==25;
 const fbBox = n => `<div class="fbk" aria-label="Feedback session">🎧<span>Feedback session<small>${n==25?'Lesson 25':`Lessons ${n-1}–${n}`} · groups of up to 10</small></span></div>`;
-const HOLIDAY = {4:'Christmas', 5:'New Year'};
+const HOLIDAY = {3:'Christmas', 4:'New Year'};
 // [slug, name, kind i/e, one line]
 const TOOLS = [
  ['analog','Analog','i','Two oscillators, two filters. The classic analog synth sound.'],
@@ -439,7 +447,7 @@ const S2=['drift','wavetable','operator','meld','simpler','sampler','drum-sample
 const S3=['roar','saturator','pedal','erosion','redux','drum-buss','auto-filter','phaser-flanger','chorus-ensemble','shifter','echo','delay','grain-delay','hybrid-reverb','spectral-time','beat-repeat','corpus','resonators','spectral-resonator','vocoder'];
 const road=(s,used)=>[used.length?'Stage 1 · Lesson'+(used.length>1?'s ':' ')+used.join(', '):'',S2.includes(s)?'Stage 2 · in depth':S3.includes(s)?'Stage 3 · in depth':used.length?'':'Later on the road'].filter(Boolean).join(' · ');
 const lessons = L.map(([t,shots,dev,k,v,learn,st],i)=>{
-  const date = new Date(START); date.setDate(date.getDate()+7*i);
+  const date = new Date(FIRST); date.setDate(date.getDate()+7*i);
   return {n:i+1,t,shots,dev,k,v,learn,st:st||shots[0],date,block:Math.floor(i/5)};
 });
 const MONTHS=[...Array(6)].map((_,m)=>new Date(2026,11+m,1));
@@ -470,13 +478,19 @@ function renderHead(){
   $('cnt').textContent=pad(done); $('cnts').textContent=`lesson${done==1?'':'s'} done · ${Math.round(done/25*100)}%`;
   $('dots').innerHTML=lessons.map(l=>`<i class="dot ${isDone(l.n)?'done':''} ${nx&&nx.n==l.n?'now':''} ${l.n>1&&l.n%5==1?'gap':''}"></i>`).join('');
   const days=Math.round((START-today)/864e5);
-  $('nowtxt').innerHTML = days>0?`Starts in <b>${days} day${days==1?'':'s'}</b>`:`<b>Week ${Math.min(25,Math.floor(-days/7)+1)}</b> of 25`;
+  $('nowtxt').innerHTML = days>0?`Starts in <b>${days} day${days==1?'':'s'}</b>`:(today<FIRST?'<b>Free demo week</b>':`<b>Week ${Math.min(25,Math.floor((today-FIRST)/864e5/7)+1)}</b> of 25`);
   $('nexttxt').innerHTML = nx?`Next: <b>${pad(nx.n)} ${nx.t}</b> · ${fmt(nx.date,{weekday:'short',day:'numeric',month:'short'})}`:'<b>Stage 1 complete</b>';
   $('tabs').innerHTML=MONTHS.map((d,i)=>{const ls=inMonthOf(i),all=ls.length&&ls.every(l=>isDone(l.n));
     return `<button role="tab" aria-selected="${i==M}" data-m="${i}">${fmt(d,{month:'short'}).toUpperCase()}<small>${ls.length} lessons</small>${all?'<i class="ok" title="all done"></i>':''}</button>`}).join('');
 }
 
-const BONUS=(()=>{const d=new Date(lessons[24].date);d.setDate(d.getDate()+7);return d})(); // the secret bonus: one week after lesson 25
+const plus=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
+const BONUS=plus(lessons[24].date,5); // the secret bonus: the Sunday after lesson 25
+// the week flow as small stickers: send the project on Friday, feedback on Monday after every 2nd lesson
+function evs(dt){let o=same(dt,START)?'<span class="start">Start ✦</span><span class="ev demo" style="--r:-3deg"><i>🎁</i><b>Free demo</b><span> lesson</span></span>':'';lessons.forEach(l=>{const b=B(l);
+  if(same(dt,plus(l.date,3))) o+=`<span class="ev" style="--c:${b.c};--r:${rot(l.n)/3}deg"><i>📤</i><b>Send</b><span> L${pad(l.n)}</span></span>`;
+  if(fbAfter(l.n)&&same(dt,plus(l.date,6))) o+=`<span class="ev fb" style="--r:${-rot(l.n)/3}deg"><i>🎧</i><b>Feedback</b><span> ${l.n==25?'L25':`L${pad(l.n-1)}–${pad(l.n)}`}</span></span>`;});
+  return o}
 function renderPage(){
   const first=MONTHS[M], y=first.getFullYear(), mo=first.getMonth(), ls=inMonthOf(M);
   const lead=(first.getDay()+6)%7, dim=new Date(y,mo+1,0).getDate(), prevDim=new Date(y,mo,0).getDate();
@@ -491,9 +505,9 @@ function renderPage(){
         <span class="n">${d}</span>
         <span class="stk"><span class="tape"></span><span class="im" style="background-image:url(${SHOT(l.st)})"></span><span class="cap">L${pad(l.n)} · ${l.k}</span></span>
         ${ok?'<span class="stamp">DONE</span>':''}${HOLIDAY[l.n]?'<span class="snow" aria-hidden="true">❄</span>':''}
-        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}${fbAfter(l.n)?`<span class="fbt${first5?' up':''}">🎧 Feedback</span>`:''}</button>`;
+        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}</button>`;
     } else if(same(dt,BONUS)) cells+=`<div class="${cls.join(' ')} bon" aria-label="Secret bonus lesson after lesson 25"><span class="n">${d}</span><b>?</b><small>Secret bonus</small></div>`;
-    else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span></div>`;
+    else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span>${evs(dt)}</div>`;
   }
   const tail=(7-(lead+dim)%7)%7; for(let i=1;i<=tail;i++) cells+=`<div class="d out"><span class="n">${i}</span></div>`;
   const blocks=[...new Set(ls.map(l=>l.block))];
@@ -504,7 +518,7 @@ function renderPage(){
     <div class="big" aria-hidden="true"><span class="m">${MON}</span><span class="num">${pad(mo+1)}</span></div>
     <div class="wk" aria-hidden="true">${'MTWTFSS'.split('').map((d,i)=>`<span>${d}</span>`).join('')}</div>
     <div class="grid">${cells}</div>
-    <div class="pfoot"><span>Sound design by Spira</span><span>${M==0?'<b>Starts 4 Dec</b>':M==5?'<b>Final breakdown · week of 21 May</b>':'A new lesson every week'}</span><span>${pad(M+1)}/06</span></div>`;
+    <div class="pfoot"><span>Sound design by Spira</span><span>${M==0?'<b>Starts 4 Dec</b>':M==5?`<b>Final breakdown · ${fmt(lessons[24].date,{day:'numeric',month:'short'})}</b>`:'A new lesson every week'}</span><span>${pad(M+1)}/06</span></div>`;
   // pages left under this one
   const st=$('stack'); st.querySelectorAll('i').forEach(e=>e.remove());
   for(let k=1;k<=5-M;k++){const e=document.createElement('i');e.style.setProperty('--k',k);e.style.setProperty('--x',(k*3)+'px');st.prepend(e)}

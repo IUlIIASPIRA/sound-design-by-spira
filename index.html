@@ -136,6 +136,13 @@ section{margin-top:72px}
 .d.bon b{font-size:clamp(22px,6cqw,46px);font-weight:900;line-height:.8;color:var(--lime)}
 .d.bon small{font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.4cqw,10px);text-transform:uppercase;text-align:center;line-height:1.1}
 .fbt.up{bottom:auto;top:-12%}
+.ev{position:absolute;left:5%;right:5%;bottom:9%;z-index:5;background:#fff;color:var(--ink);border-left:5px solid var(--c);padding:3px 4px;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.35cqw,10px);text-transform:uppercase;line-height:1.1;box-shadow:0 1px 3px rgba(0,0,0,.28);transform:rotate(var(--r));overflow:hidden}
+.ev i{font-style:normal;margin-right:3px}
+.ev.fb{background:var(--lime);border-left-color:var(--ink)}
+.ev.fb + .ev{bottom:auto;top:34%}
+.ev b{font-weight:700}
+@media (max-width:600px){.ev{left:4%;right:4%;bottom:6%;padding:1px 2px;border-left-width:3px;font-size:6px;letter-spacing:-.02em}.ev span,.ev i{display:none}}
+.ev.demo{background:var(--red);color:var(--lime);border-left-color:var(--ink);bottom:auto;top:38%}
 .badge{position:absolute;z-index:6;left:-4%;bottom:-10%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--lime);color:var(--ink);padding:2px 5px;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
 .start{position:absolute;z-index:6;right:-6%;top:-14%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--red);color:var(--lime);padding:2px 5px;transform:rotate(8deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -26px;padding:10px 26px;margin-top:14px;border-top:1.5px solid var(--ink);font-family:var(--mono);font-size:11px;text-transform:uppercase}
@@ -443,7 +450,7 @@ body.open .sheet{transform:none}
       <div class="count"><b>25</b><span>lessons</span><small>6 months · a new lesson every week</small></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
-    <div class="strip"><span id="nowtxt">Starts <b>December 4</b></span><span>Plan about 2 hours a week</span><span>(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></div>
+    <div class="strip"><span id="nowtxt">Starts <b>December 4</b> with a free demo lesson</span><span>Plan about 2 hours a week</span><span>(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></div>
   </header>
 
   <section class="calsec" id="calendar">
@@ -525,7 +532,7 @@ body.open .sheet{transform:none}
     <div class="stampbig" aria-hidden="true">Seats are limited<small>first group · vol.1</small></div>
     <div class="kick" style="color:var(--lime)">Join the first group</div>
     <h2 class="h2" style="margin-top:10px">Grab <em>your seat</em></h2>
-    <p class="lead">Lessons start on December 4. It's not a quick 1-month thing: it's about a 6-month journey, 25 lessons, step by step, until your ears really hear what's going on inside a sound.</p>
+    <p class="lead">It starts on December 4 with a free demo lesson, then a new lesson every Tuesday from December 8. It's not a quick 1-month thing: it's about a 6-month journey, 25 lessons, step by step, until your ears really hear what's going on inside a sound.</p>
     <div class="plans">
       <div class="plan"><div class="tag">1 month</div><div class="p">€99</div><div class="per">per month</div><a class="go" href="https://t.me/tribute/app?startapp=pM3t" target="_blank" rel="noopener">Pay in Telegram →</a></div>
       <div class="plan"><div class="tag">3 months</div><div class="p">€270</div><div class="per">€90 a month · <b>save €27</b></div><a class="go" href="https://t.me/julie_spira?text=Hi%20Julie%21%20I%20want%20to%20book%20Sound%20Design%20by%20Spira%20for%203%20months%20%28%E2%82%AC270%29%20%E2%9C%A7" target="_blank" rel="noopener">Write to me →</a></div>
@@ -579,6 +586,7 @@ body.open .sheet{transform:none}
 <script>
 /* ---------- data (same lessons as calendar-v3 and course-roadmap-v3) ---------- */
 const START = new Date(2026,11,4);
+const FIRST = new Date(2026,11,8);           // lessons come out every Tuesday, from Dec 8 (send by Friday, feedback on Monday every 2 weeks)
 const TRIBUTE = 'https://t.me/tribute/app?startapp=pM3t';
 const SHOT = s => `assets/devices/shots/${s}.webp`;
 const POS = {analog:'4% 32%',operator:'4% 40%',drift:'6% 40%',wavetable:'8% 40%',meld:'5% 40%',simpler:'30% 70%',
@@ -636,7 +644,7 @@ const tagOf = n => isBuilt(n) ? `L${pad(n)}` : `after L${pad(n)}`;
 // feedback: a session every 2 weeks, in groups of up to 10 people; one session for every two lessons
 const fbAfter = n => n%2==0 || n==25;
 const fbBox = n => `<div class="fbk" aria-label="Feedback session">🎧<span>Feedback session<small>${n==25?'Lesson 25':`Lessons ${n-1}–${n}`} · groups of up to 10</small></span></div>`;
-const HOLIDAY = {4:'Christmas', 5:'New Year'};
+const HOLIDAY = {3:'Christmas', 4:'New Year'};
 const GETS = [
  ['Video lesson','About 15 minutes of theory, listening to real knobs in Live 12 Suite.','var(--red)'],
  ['Ableton project','Your homework project: a start sound, 5 examples and 9 target sounds you need to recreate by ear.','var(--blue)'],
@@ -691,7 +699,7 @@ const S2=['drift','wavetable','operator','meld','simpler','sampler','drum-sample
 const S3=['roar','saturator','pedal','erosion','redux','drum-buss','auto-filter','phaser-flanger','chorus-ensemble','shifter','echo','delay','grain-delay','hybrid-reverb','spectral-time','beat-repeat','corpus','resonators','spectral-resonator','vocoder'];
 const road=(s,used)=>[used.length?'Stage 1 · Lesson'+(used.length>1?'s ':' ')+used.join(', '):'',S2.includes(s)?'Stage 2 · in depth':S3.includes(s)?'Stage 3 · in depth':used.length?'':'Later on the road'].filter(Boolean).join(' · ');
 const lessons = L.map(([t,shots,dev,k,v,learn,st],i)=>{
-  const date = new Date(START); date.setDate(date.getDate()+7*i);
+  const date = new Date(FIRST); date.setDate(date.getDate()+7*i);
   return {n:i+1,t,shots,dev,k,v,learn,st:st||shots[0],date,block:Math.floor(i/5)};
 });
 const MONTHS=[...Array(6)].map((_,m)=>new Date(2026,11+m,1));
@@ -710,13 +718,19 @@ const arrow=i=>`<div class="arrow" aria-hidden="true"><svg viewBox="0 0 30 22"><
 /* ---------- hero ---------- */
 $('dots').innerHTML=lessons.map(l=>`<i class="dot c ${l.n>1&&l.n%5==1?'gap':''}" style="--c:${B(l).c=='var(--red)'?'var(--cream)':B(l).c}"></i>`).join('');
 const days=Math.round((START-today)/864e5);
-if(days>0) $('nowtxt').innerHTML=`Starts <b>December 4</b> · in ${days} day${days==1?'':'s'}`;
+if(days>0) $('nowtxt').innerHTML=`Starts <b>December 4</b> with a free demo lesson · in ${days} day${days==1?'':'s'}`;
 
 /* ---------- calendar ---------- */
 function renderTabs(){
   $('tabs').innerHTML=MONTHS.map((d,i)=>`<button role="tab" aria-selected="${i==M}" data-m="${i}">${fmt(d,{month:'short'}).toUpperCase()}<small>${inMonthOf(i).length} lessons</small></button>`).join('');
 }
-const BONUS=(()=>{const d=new Date(lessons[24].date);d.setDate(d.getDate()+7);return d})(); // the secret bonus: one week after lesson 25
+const plus=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
+const BONUS=plus(lessons[24].date,5); // the secret bonus: the Sunday after lesson 25
+// the week flow as small stickers: send the project on Friday, feedback on Monday after every 2nd lesson
+function evs(dt){let o=same(dt,START)?'<span class="start">Start ✦</span><span class="ev demo" style="--r:-3deg"><i>🎁</i><b>Free demo</b><span> lesson</span></span>':'';lessons.forEach(l=>{const b=B(l);
+  if(same(dt,plus(l.date,3))) o+=`<span class="ev" style="--c:${b.c};--r:${rot(l.n)/3}deg"><i>📤</i><b>Send</b><span> L${pad(l.n)}</span></span>`;
+  if(fbAfter(l.n)&&same(dt,plus(l.date,6))) o+=`<span class="ev fb" style="--r:${-rot(l.n)/3}deg"><i>🎧</i><b>Feedback</b><span> ${l.n==25?'L25':`L${pad(l.n-1)}–${pad(l.n)}`}</span></span>`;});
+  return o}
 function renderPage(){
   const first=MONTHS[M], y=first.getFullYear(), mo=first.getMonth(), ls=inMonthOf(M);
   const lead=(first.getDay()+6)%7, dim=new Date(y,mo+1,0).getDate(), prevDim=new Date(y,mo,0).getDate();
@@ -731,9 +745,9 @@ function renderPage(){
         <span class="n">${d}</span>
         <span class="stk"><span class="tape"></span><span class="im" style="background-image:url(${SHOT(l.st)})"></span><span class="cap">L${pad(l.n)} · ${l.k}</span></span>
         ${HOLIDAY[l.n]?'<span class="snow" aria-hidden="true">❄</span>':''}
-        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}${fbAfter(l.n)?`<span class="fbt${first5?' up':''}">🎧 Feedback</span>`:''}${l.n==1?'<span class="start">Start ✦</span>':''}</button>`;
+        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}</button>`;
     } else if(same(dt,BONUS)) cells+=`<div class="${cls.join(' ')} bon" aria-label="Secret bonus lesson after lesson 25"><span class="n">${d}</span><b>?</b><small>Secret bonus</small></div>`;
-    else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span></div>`;
+    else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span>${evs(dt)}</div>`;
   }
   const tail=(7-(lead+dim)%7)%7; for(let i=1;i<=tail;i++) cells+=`<div class="d out"><span class="n">${i}</span></div>`;
   const blocks=[...new Set(ls.map(l=>l.block))];
@@ -743,7 +757,7 @@ function renderPage(){
     <div class="big" aria-hidden="true"><span class="m">${MON}</span><span class="num">${pad(mo+1)}</span></div>
     <div class="wk" aria-hidden="true">${'MTWTFSS'.split('').map((d,i)=>`<span>${d}</span>`).join('')}</div>
     <div class="grid">${cells}</div>
-    <div class="pfoot"><span>Sound design by Spira</span><span>${M==0?'<b>Starts 4 Dec</b>':M==5?'<b>Final breakdown · week of 21 May</b>':'A new lesson every week'}</span><span>${pad(M+1)}/06</span></div>`;
+    <div class="pfoot"><span>Sound design by Spira</span><span>${M==0?'<b>Starts 4 Dec</b>':M==5?`<b>Final breakdown · ${fmt(lessons[24].date,{day:'numeric',month:'short'})}</b>`:'A new lesson every week'}</span><span>${pad(M+1)}/06</span></div>`;
   const st=$('stack'); st.querySelectorAll('i').forEach(e=>e.remove());
   for(let k=1;k<=5-M;k++){const e=document.createElement('i');e.style.setProperty('--k',k);e.style.setProperty('--x',(k*3)+'px');st.prepend(e)}
   $('prev').disabled=M==0; $('next').disabled=M==5;
