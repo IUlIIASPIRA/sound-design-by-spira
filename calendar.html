@@ -263,6 +263,21 @@ body.open .sheet{transform:none}
 .chipw .cplay{width:30px;margin:4px 0 4px 5px;border-radius:50%;background:var(--c);color:var(--on);font-size:11px;display:grid;place-items:center;padding-left:2px;flex:none;cursor:pointer}
 .chipw .cplay.on{background:var(--ink);color:var(--paper)}
 .chipw.playing{background:#fff}
+.board .hl{display:inline-block;font-family:var(--mono);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;background:var(--lime);color:var(--ink);padding:4px 9px;transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink);margin-bottom:10px}
+.board .hl{border:0;cursor:pointer}
+.board .hl .sw{display:inline-block;position:relative;width:24px;height:13px;border-radius:9px;background:var(--ink);margin-left:9px;vertical-align:-2px;transition:background .2s}
+.board .hl .sw::after{content:"";position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:50%;background:var(--paper);transition:left .2s}
+.board .hl.on .sw{background:var(--red)}
+.board .hl.on .sw::after{left:13px}
+.chipw{transition:transform .15s,opacity .3s,box-shadow .3s}
+.bgrid.tech .chipw.t{box-shadow:inset 0 0 0 1.5px var(--c),0 0 0 3px var(--lime),0 0 16px 2px rgba(200,250,124,.95)}
+.bgrid.tech .chipw:not(.t){opacity:.35}
+.board .hl b{display:inline-block;min-width:2ch;text-align:right;color:var(--red)}
+.board .hl.done{animation:hlpop .5s ease}
+@keyframes hlpop{40%{transform:rotate(1.5deg) scale(1.15)}100%{transform:rotate(-1.5deg) scale(1)}}
+.chipw.pop{animation:chpop .55s ease}
+@keyframes chpop{0%{transform:rotate(var(--r))}35%{transform:rotate(0) scale(1.14);box-shadow:inset 0 0 0 2px var(--c),0 0 0 4px var(--lime),0 6px 14px rgba(0,0,0,.2)}100%{transform:rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.chipw.pop,.board .hl.done{animation:none}}
 .board p.s a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- feedback sessions ---------- */
@@ -331,6 +346,7 @@ body.open .sheet{transform:none}
   </section>
 
   <section class="board grainy" id="sounds">
+    <button class="hl" id="thl" type="button" aria-pressed="false" title="Show only the techno timbres"><b id="tcount">44</b> timbres for techno<i class="sw" aria-hidden="true"></i></button>
     <h2>Sounds you'll <em>make</em></h2>
     <p class="s">Every lesson adds sounds to your collection. Marked L01: you build it in that lesson. Marked after L11: it unlocks then, because you know every knob it needs. Finish a lesson and its sounds are yours. Press ▶︎ to hear a real example from the <a href="https://midee.me/" target="_blank" rel="noopener">midee library</a>, tap the name to see what's inside.</p>
     <div class="cnt" id="bcnt"></div>
@@ -559,7 +575,23 @@ function renderBoard(){
   const got=all.filter(x=>isDone(x.l.n)).length;
   $('bcnt').textContent=`${got} of ${all.length} collected`;
   $('board').innerHTML=all.map(({s,l})=>{const b=B(l),ok=isDone(l.n);
-    return `<span class="chipw" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg"><button class="cplay" data-play="${s}" aria-label="Play a ${s} example"><svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg></button><button class="chip ${ok?'':'todo'}" data-n="${l.n}" data-snd="${s}">${ok?'✓ ':''}${s}<small>${tagOf(l.n)}</small></button></span>`}).join('');
+    return `<span class="chipw${GENERAL.has(s)?'':' t'}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg"><button class="cplay" data-play="${s}" aria-label="Play a ${s} example"><svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg></button><button class="chip ${ok?'':'todo'}" data-n="${l.n}" data-snd="${s}">${ok?'✓ ':''}${s}<small>${tagOf(l.n)}</small></button></span>`}).join('');
+}
+// the sounds that are not techno timbres (general synth sounds); the rest are counted in the "timbres for techno" label
+const GENERAL=new Set(['Square','Unison lead','Gliding lead','Soft tone','Bright lead','Phased lead','Expressive lead','Keys','Keys that open up high','Velocity pluck','Dynamic keys','Bending lead','Pitch-bend bass']);
+function animTechno(){
+  const ch=()=>[...document.querySelectorAll('#board .chipw.t')]; let chips=ch();
+  const num=$('tcount'), hl=$('thl'), grid=$('board'); num.textContent=chips.length;
+  // the label is a switch: on = the techno timbres stay lit (neon), the other sounds fade; off = the normal board
+  const set=on=>{grid.classList.toggle('tech',on);hl.classList.toggle('on',on);hl.setAttribute('aria-pressed',on);hl.title=on?'Show all sounds':'Show only the techno timbres'};
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let run=false, off=false;
+  const go=()=>{if(run)return; if(calm){set(true);return} run=true; chips=ch(); let i=0; num.textContent=0; hl.classList.remove('done');
+    const t=setInterval(()=>{chips[i].classList.remove('pop');void chips[i].offsetWidth;chips[i].classList.add('pop');num.textContent=++i;
+      if(i>=chips.length){clearInterval(t);void hl.offsetWidth;hl.classList.add('done');set(true);run=false}},45)};
+  hl.onclick=()=>{if(run)return; if(hl.classList.contains('on')){off=true;set(false)}else{off=false;go()}};
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!off&&!hl.classList.contains('on'))go()},{threshold:.35});
+  io.observe($('board'));
 }
 function render(){renderHead();renderPage();renderBoard();}
 
@@ -620,7 +652,7 @@ document.addEventListener('keydown',e=>{
   if(document.body.classList.contains('open'))return;
   if(e.key==='ArrowRight')go(M+1); if(e.key==='ArrowLeft')go(M-1);
 });
-render(); renderTools();
+render(); renderTools(); animTechno();
 document.addEventListener('midee-lesson',e=>open(e.detail));
 </script>
 <script src="assets/midee-player.js?v=20261128c" defer></script>
