@@ -282,7 +282,7 @@ body.open .sheet{transform:none}
 
   <section class="board grainy" id="sounds">
     <h2>Sounds you'll <em>make</em></h2>
-    <p class="s">Every lesson adds new sounds to your collection. Finish a lesson and its sounds are yours. Tap a sound to open its lesson.</p>
+    <p class="s">Every lesson adds sounds to your collection. Marked L01: you build it in that lesson. Marked after L11: it unlocks then, because you know every knob it needs. Finish a lesson and its sounds are yours.</p>
     <div class="cnt" id="bcnt"></div>
     <div class="bgrid" id="board"></div>
   </section>
@@ -340,18 +340,22 @@ const L = [
  ['Pitch bend',['operator'],'Operator','Pitch bend',.5,'Bend notes with the pitch wheel.'],
  ['Final breakdown',['wavetable','drift','operator'],'Your choice','All of it',1,'Rebuild a full sound from a real track, on the instrument that fits.']
 ];
-// the sounds you learn to make in each lesson. Lessons 1-9: from the lesson files (examples, targets, own sounds).
-// Lessons 10-25: from the lesson descriptions in course-roadmap-v3; rename once those projects are heard in Live.
+// the sounds of each lesson. BUILT lessons (1-9 and the final breakdown) have these sounds as examples or targets in the project.
+// Lessons 10-24: the sound unlocks after the lesson, because by then the student knows every knob it needs.
+// When a lesson project gets that sound as a real target (heard in Live), add its number to BUILT.
+const BUILT = [1,2,3,4,5,6,7,8,9,25];
+const isBuilt = n => BUILT.includes(n);
 const SOUNDS = [
  ['Saw bass','Square','Slow swell'], ['Pluck','Stab','Short bass','Echo pluck'], ['Sub bass','Detuned bass','Thick chord'],
  ['Acid','Wobble','Resonant sweep'], ['Chords','Pad','Keys'], ['Wide stab','Big pad','Unison lead'],
  ['Pluck in space','Far-away pad','Long hall'], ['Gliding lead','Glide bass'], ['Soft tone','Bright lead','Fat layer'],
  ['Chorus pad','Moving pulse'], ['Donk','Pitch-drop hit','Zap'], ['Sync lead'],
- ['Low-pass bass','High-pass top','Band-pass tone'], ['FM bell','Metallic tone'], ['Hats','Riser','Air layer'],
- ['Filter sweep','Moving bass'], ['Gritty bass','Warm drive'], ['Metallic clang','Bell-like tone'],
+ ['High-pass top','Band-pass tone'], ['FM bell','Metallic tone'], ['Hats','Riser','Air layer'],
+ ['Evolving pad','Moving bass'], ['Gritty bass','Warm drive'], ['Metallic clang','Bell-like tone'],
  ['Swirling pad','Phased lead'], ['Wobble on every note','Free-running pad'], ['Expressive lead'],
- ['Even keys'], ['Velocity pluck','Dynamic keys'], ['Bending lead','Pitch-bend bass'], ['A sound from a real track']
+ ['Keys that open up high'], ['Velocity pluck','Dynamic keys'], ['Bending lead','Pitch-bend bass'], ['A sound from a real track']
 ];
+const tagOf = n => isBuilt(n) ? `L${pad(n)}` : `after L${pad(n)}`;
 const HOLIDAY = {4:'Christmas', 5:'New Year'};
 // [slug, name, kind i/e, one line]
 const TOOLS = [
@@ -478,7 +482,7 @@ function renderFlow(ls){
     <div class="chain">${ls.map((l,i)=>{const b=B(l),ok=isDone(l.n);return (i?arrow(i):'')+
       `<button class="card" data-n="${l.n}" style="--c:${b.c};--r:${rot(l.n)}deg;--pos:${POS[l.st]||'6% 30%'}">
         <span class="sk"><span class="tape"></span><i style="background-image:url(${SHOT(l.st)})"></i>${ok?'<span class="stamp">DONE</span>':''}</span>
-        <span><span class="k">${fmt(l.date,{day:'numeric',month:'short'})} · L${pad(l.n)}${HOLIDAY[l.n]?' · ❄':''}</span><b>${l.t}</b><small>${l.dev} · new knob: ${l.k}</small><small class="snd"><i>♪</i>${SOUNDS[l.n-1].join(' · ')}</small></span></button>`}).join('')}</div>
+        <span><span class="k">${fmt(l.date,{day:'numeric',month:'short'})} · L${pad(l.n)}${HOLIDAY[l.n]?' · ❄':''}</span><b>${l.t}</b><small>${l.dev} · new knob: ${l.k}</small><small class="snd"><i>♪</i>${isBuilt(l.n)?'':'Unlocks: '}${SOUNDS[l.n-1].join(' · ')}</small></span></button>`}).join('')}</div>
     <div class="goal" style="--c0:${b0.c};--on0:${b0.on}"><div>My ${fmt(MONTHS[M],{month:'long'})} goal<small>${ls.length} lessons · ${ls.length*3} target sounds · ${ls.length*2} of your own</small></div><b>${done}/${ls.length}</b></div>`;
 }
 
@@ -492,7 +496,7 @@ function renderBoard(){
   const got=all.filter(x=>isDone(x.l.n)).length;
   $('bcnt').textContent=`${got} of ${all.length} collected`;
   $('board').innerHTML=all.map(({s,l})=>{const b=B(l),ok=isDone(l.n);
-    return `<button class="chip ${ok?'':'todo'}" data-n="${l.n}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg">${ok?'✓ ':''}${s}<small>L${pad(l.n)}</small></button>`}).join('');
+    return `<button class="chip ${ok?'':'todo'}" data-n="${l.n}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg">${ok?'✓ ':''}${s}<small>${tagOf(l.n)}</small></button>`}).join('');
 }
 function render(){renderHead();renderPage();renderBoard();}
 
@@ -524,7 +528,7 @@ function open(n){
       ${l.shots.slice(0,2).map(s=>`<div class="shot"><img src="${SHOT(s)}" alt="${s} in Ableton Live 12" loading="lazy"></div>`).join('')}
       <div class="capt">${l.dev} · real Ableton Live 12 screen</div>
       <div class="knobbox">${knob(l.v)}<div><span class="k">The new knob</span><b>${l.k}</b><small>${l.learn}</small></div></div>
-      <div class="snds"><span class="k">Sounds you make</span>${SOUNDS[l.n-1].map(s=>`<span class="chip" style="--c:${b.c};--on:${b.on}">${s}</span>`).join('')}</div>
+      <div class="snds"><span class="k">${isBuilt(l.n)?'Sounds you make':'Sounds you can make after this lesson'}</span>${SOUNDS[l.n-1].map(s=>`<span class="chip" style="--c:${b.c};--on:${b.on}">${s}</span>`).join('')}</div>
       <div class="steps"><h4>This week</h4>${STEPS.map(([s,t,sub])=>`<label><input type="checkbox" data-s="${s}" ${st[s]?'checked':''}><div>${t}<small>${sub}</small></div></label>`).join('')}</div>
       <a class="cta" href="${REVIEW_URL}" target="_blank" rel="noopener">Send project for review <span>→</span></a><p class="note" style="margin:-4px 0 12px">Post your Ableton project and a short audio clip in the <b>Homework</b> topic of our Telegram group. Spira listens and replies there.</p>
       <button class="cta sec2" id="nextl">${l.n<25?`Next: lesson ${pad(l.n+1)}`:'Back to the start'} <span>→</span></button>
