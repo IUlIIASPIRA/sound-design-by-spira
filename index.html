@@ -458,10 +458,11 @@ body.open .sheet{transform:none}
 
   <section class="board grainy" id="sounds">
     <h2>Sounds you'll <em>make</em></h2>
-    <p class="s">Sub, stab, pluck, acid, pad, donk and more. Marked L01: you build it in that lesson. Marked after L11: it unlocks then, because you know every knob it needs. Tap a sound to see its lesson.</p>
+    <p class="s">Sub, stab, pluck, acid, pad, donk and more. Marked L01: you build it in that lesson. Marked after L11: it unlocks then, because you know every knob it needs. Tap a sound: hear a real example from the midee library, see its notes and what's inside.</p>
     <div class="cnt" id="bcnt"></div>
     <div class="bgrid" id="board"></div>
   </section>
+  <div id="midee-plug-host"></div>
   <section id="get">
     <h2 class="h2">Every <em>week</em></h2>
     <p class="lead">About 15 minutes of theory in Ableton Live 12 Suite, then real practice with your ears and hands.</p>
@@ -744,7 +745,7 @@ function renderBoard(){
   const got=all.filter(x=>false).length;
   $('bcnt').textContent=`${all.length} sounds in 25 lessons`;
   $('board').innerHTML=all.map(({s,l})=>{const b=B(l),ok=false;
-    return `<button class="chip ${ok?'':'todo'}" data-n="${l.n}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg">${ok?'✓ ':''}${s}<small>${tagOf(l.n)}</small></button>`}).join('');
+    return `<button class="chip ${ok?'':'todo'}" data-n="${l.n}" data-snd="${s}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg">${ok?'✓ ':''}${s}<small>${tagOf(l.n)}</small></button>`}).join('');
 }
 function renderCal(){renderTabs();renderPage();}
 let busy=false;
@@ -809,6 +810,7 @@ function renderTools(){
 document.addEventListener('click',e=>{
   const tab=e.target.closest('[data-m]'); if(tab){go(+tab.dataset.m);return}
   const kind=e.target.closest('[data-kind]'); if(kind){KIND=kind.dataset.kind;renderTools();return}
+  const sc=e.target.closest('[data-snd]'); if(sc&&window.mideeOpen){mideeOpen(sc.dataset.snd).then(ok=>{if(!ok)open(+sc.dataset.n)});return}
   const t=e.target.closest('[data-n]'); if(t&&!t.closest('.sheet')){open(+t.dataset.n);return}
   const tool=e.target.closest('.tool'); if(tool){const z=$('zoom');z.querySelector('img').src=SHOT(tool.dataset.shot);z.querySelector('img').alt=tool.dataset.name+' in Ableton Live 12';z.querySelector('p').textContent=tool.dataset.name;z.querySelector('span').textContent=tool.dataset.line;z.classList.add('on');return}
   if(e.target.closest('#zoom')) $('zoom').classList.remove('on');
@@ -868,6 +870,9 @@ const STAGES=[
   }
   pick(0);
 })();
+
+document.addEventListener('midee-lesson',e=>open(e.detail));
 </script>
+<script src="assets/midee-player.js" defer></script>
 </body>
 </html>
