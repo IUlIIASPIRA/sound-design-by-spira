@@ -107,6 +107,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .d.les:hover .stk,.d.les.sel .stk{transform:rotate(0) scale(1.07)}
 .stamp{position:absolute;z-index:5;right:2%;bottom:4%;width:clamp(22px,7.6cqw,54px);aspect-ratio:1;border-radius:50%;border:2.5px solid var(--red);color:var(--red);font-family:var(--mono);font-weight:700;font-size:clamp(7px,2cqw,13px);display:grid;place-items:center;transform:rotate(-16deg);background:rgba(243,239,230,.85);letter-spacing:0;font-weight:700}
 .snow{position:absolute;z-index:5;right:5%;top:4%;font-size:clamp(11px,2.8cqw,20px);color:var(--blue)}
+.fbt{position:absolute;z-index:7;right:-10%;bottom:-9%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--lime);color:var(--ink);padding:2px 5px;transform:rotate(7deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
+.d.bon{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:rotate(-3deg);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.d.bon .n{color:var(--grey)}
+.d.bon b{font-size:clamp(22px,6cqw,46px);font-weight:900;line-height:.8;color:var(--lime)}
+.d.bon small{font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.4cqw,10px);text-transform:uppercase;text-align:center;line-height:1.1}
+.fbt.up{bottom:auto;top:-12%}
 .badge{position:absolute;z-index:6;left:-4%;bottom:-10%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--lime);color:var(--ink);padding:2px 5px;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -26px;padding:10px 26px;margin-top:14px;border-top:1.5px solid var(--ink);font-family:var(--mono);font-size:11px;text-transform:uppercase}
 .pfoot b{color:var(--red)}
@@ -385,7 +391,7 @@ const SOUNDS = [
 const tagOf = n => isBuilt(n) ? `L${pad(n)}` : `after L${pad(n)}`;
 // feedback: a session every 2 weeks, in groups of up to 10 people; one session for every two lessons
 const fbAfter = n => n%2==0 || n==25;
-const fbBox = n => `<div class="fbk" aria-label="Feedback session">🎧<span>Feedback session<small>Lessons ${n==25?'25':`${n-1}–${n}`} · groups of up to 10</small></span></div>`;
+const fbBox = n => `<div class="fbk" aria-label="Feedback session">🎧<span>Feedback session<small>${n==25?'Lesson 25':`Lessons ${n-1}–${n}`} · groups of up to 10</small></span></div>`;
 const HOLIDAY = {4:'Christmas', 5:'New Year'};
 // [slug, name, kind i/e, one line]
 const TOOLS = [
@@ -470,6 +476,7 @@ function renderHead(){
     return `<button role="tab" aria-selected="${i==M}" data-m="${i}">${fmt(d,{month:'short'}).toUpperCase()}<small>${ls.length} lessons</small>${all?'<i class="ok" title="all done"></i>':''}</button>`}).join('');
 }
 
+const BONUS=(()=>{const d=new Date(lessons[24].date);d.setDate(d.getDate()+7);return d})(); // the secret bonus: one week after lesson 25
 function renderPage(){
   const first=MONTHS[M], y=first.getFullYear(), mo=first.getMonth(), ls=inMonthOf(M);
   const lead=(first.getDay()+6)%7, dim=new Date(y,mo+1,0).getDate(), prevDim=new Date(y,mo,0).getDate();
@@ -484,8 +491,9 @@ function renderPage(){
         <span class="n">${d}</span>
         <span class="stk"><span class="tape"></span><span class="im" style="background-image:url(${SHOT(l.st)})"></span><span class="cap">L${pad(l.n)} · ${l.k}</span></span>
         ${ok?'<span class="stamp">DONE</span>':''}${HOLIDAY[l.n]?'<span class="snow" aria-hidden="true">❄</span>':''}
-        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}</button>`;
-    } else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span></div>`;
+        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}${fbAfter(l.n)?`<span class="fbt${first5?' up':''}">🎧 Feedback</span>`:''}</button>`;
+    } else if(same(dt,BONUS)) cells+=`<div class="${cls.join(' ')} bon" aria-label="Secret bonus lesson after lesson 25"><span class="n">${d}</span><b>?</b><small>Secret bonus</small></div>`;
+    else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span></div>`;
   }
   const tail=(7-(lead+dim)%7)%7; for(let i=1;i<=tail;i++) cells+=`<div class="d out"><span class="n">${i}</span></div>`;
   const blocks=[...new Set(ls.map(l=>l.block))];
@@ -561,7 +569,7 @@ function open(n){
       <div class="snds"><span class="k">${isBuilt(l.n)?'Sounds you make':'Sounds you can make after this lesson'}</span>${SOUNDS[l.n-1].map(s=>`<span class="chip" style="--c:${b.c};--on:${b.on}">${s}</span>`).join('')}</div>
       <div class="steps"><h4>This week</h4>${STEPS.map(([s,t,sub])=>`<label><input type="checkbox" data-s="${s}" ${st[s]?'checked':''}><div>${t}<small>${sub}</small></div></label>`).join('')}</div>
       <a class="cta" href="${REVIEW_URL}" target="_blank" rel="noopener">Send project for review <span>→</span></a><p class="note" style="margin:-4px 0 12px">Post your Ableton project and a short audio clip in the <b>Inbox</b> topic of our Telegram group. Spira gives feedback in a session every 2 weeks, in groups of up to 10 people.</p>
-      ${fbAfter(l.n)?`<p class="note" style="margin:0 0 12px">🎧 After this lesson: feedback session on lessons ${l.n==25?"25":`${l.n-1}–${l.n}`}.</p>`:""}<button class="cta sec2" id="nextl">${l.n<25?`Next: lesson ${pad(l.n+1)}`:'Back to the start'} <span>→</span></button>
+      ${fbAfter(l.n)?`<p class="note" style="margin:0 0 12px">🎧 After this lesson: feedback session on ${l.n==25?"lesson 25":`lessons ${l.n-1}–${l.n}`}.</p>`:""}<button class="cta sec2" id="nextl">${l.n<25?`Next: lesson ${pad(l.n+1)}`:'Back to the start'} <span>→</span></button>
       <p class="note">After this block: ${b.res}<br>Your ticks are saved on this device.</p>
     </div>`;
   document.body.classList.add('open');
