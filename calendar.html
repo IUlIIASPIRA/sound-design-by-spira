@@ -116,10 +116,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ev{position:absolute;left:5%;right:5%;bottom:9%;z-index:5;background:#fff;color:var(--ink);border-left:5px solid var(--c);padding:3px 4px;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.35cqw,10px);text-transform:uppercase;line-height:1.1;box-shadow:0 1px 3px rgba(0,0,0,.28);transform:rotate(var(--r));overflow:hidden}
 .ev i{font-style:normal;margin-right:3px}
 .ev.fb{background:var(--lime);border-left-color:var(--ink)}
+.ev.st{background:var(--red);color:var(--lime);border-left-color:var(--ink)}
+.ev.st + .ev{bottom:auto;top:34%}
 .ev.fb + .ev{bottom:auto;top:34%}
 .ev b{font-weight:700}
 @media (max-width:600px){.ev{left:4%;right:4%;bottom:6%;padding:1px 2px;border-left-width:3px;font-size:6px;letter-spacing:-.02em}.ev span,.ev i{display:none}}
 .ev.demo{background:var(--red);color:var(--lime);border-left-color:var(--ink);bottom:auto;top:38%}
+.start{position:absolute;z-index:6;right:-6%;top:-14%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--red);color:var(--lime);padding:2px 5px;transform:rotate(8deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
 .badge{position:absolute;z-index:6;left:-4%;bottom:-10%;font-family:var(--mono);font-weight:700;font-size:clamp(6px,1.5cqw,10px);text-transform:uppercase;background:var(--lime);color:var(--ink);padding:2px 5px;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.3);white-space:nowrap}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -26px;padding:10px 26px;margin-top:14px;border-top:1.5px solid var(--ink);font-family:var(--mono);font-size:11px;text-transform:uppercase}
 .pfoot b{color:var(--red)}
@@ -254,6 +257,13 @@ body.open .sheet{transform:none}
 .bgrid .chip.todo{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c)}
 .bgrid .chip.todo small{color:var(--grey)}
 .bgrid .chip:hover{transform:rotate(0) scale(1.06)}
+.chipw{display:inline-flex;align-items:stretch;margin:0 8px 9px 0;transform:rotate(var(--r));border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--c),0 2px 0 rgba(0,0,0,.18);background:var(--paper);transition:transform .15s}
+.chipw:hover{transform:rotate(0) scale(1.05)}
+.chipw .chip{margin:0!important;transform:none!important;box-shadow:none!important;background:transparent!important;padding-left:8px!important}
+.chipw .cplay{width:30px;margin:4px 0 4px 5px;border-radius:50%;background:var(--c);color:var(--on);font-size:11px;display:grid;place-items:center;padding-left:2px;flex:none;cursor:pointer}
+.chipw .cplay.on{background:var(--ink);color:var(--paper)}
+.chipw.playing{background:#fff}
+.board p.s a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- feedback sessions ---------- */
 .fbk{display:flex;gap:10px;align-items:center;margin:2px 0 2px 6px;padding:7px 10px;background:var(--lime);color:var(--ink);font-weight:800;font-size:13px;transform:rotate(-.8deg);box-shadow:0 2px 4px rgba(0,0,0,.2)}
@@ -322,7 +332,7 @@ body.open .sheet{transform:none}
 
   <section class="board grainy" id="sounds">
     <h2>Sounds you'll <em>make</em></h2>
-    <p class="s">Every lesson adds sounds to your collection. Marked L01: you build it in that lesson. Marked after L11: it unlocks then, because you know every knob it needs. Finish a lesson and its sounds are yours.</p>
+    <p class="s">Every lesson adds sounds to your collection. Marked L01: you build it in that lesson. Marked after L11: it unlocks then, because you know every knob it needs. Finish a lesson and its sounds are yours. Press ▶︎ to hear a real example from the <a href="https://midee.me/" target="_blank" rel="noopener">midee library</a>, tap the name to see what's inside.</p>
     <div class="cnt" id="bcnt"></div>
     <div class="bgrid" id="board"></div>
   </section>
@@ -339,8 +349,9 @@ body.open .sheet{transform:none}
 
 <script>
 /* ---------- data (same lessons as v1/v2 and course-roadmap-v3) ---------- */
-const START = new Date(2026,11,4);           // start: the free demo lesson, Dec 4, 2026
-const FIRST = new Date(2026,11,8);           // lessons come out every Tuesday, from Dec 8 (send by Friday, feedback on Monday every 2 weeks)
+const DEMO = new Date(2026,11,1);           // lesson 1 opens in advance on Tue Dec 1 (an early start, not a free demo)
+const START = new Date(2026,11,4);           // the course starts on Fri Dec 4: a start sticker, no lesson
+const FIRST = new Date(2026,11,8);           // from lesson 2 a new lesson every Tuesday, from Dec 8 (send by Friday, feedback on Monday every 2 weeks)
 const REVIEW_URL = 'https://t.me/c/5906400635/12'; // the Inbox topic of the course Telegram group (opens for group members only)
 const SHOT = s => `assets/devices/shots/${s}.webp`;
 // where the sticker crops each screenshot (background-position at 250% zoom): the first knobs of the device
@@ -447,7 +458,7 @@ const S2=['drift','wavetable','operator','meld','simpler','sampler','drum-sample
 const S3=['roar','saturator','pedal','erosion','redux','drum-buss','auto-filter','phaser-flanger','chorus-ensemble','shifter','echo','delay','grain-delay','hybrid-reverb','spectral-time','beat-repeat','corpus','resonators','spectral-resonator','vocoder'];
 const road=(s,used)=>[used.length?'Stage 1 · Lesson'+(used.length>1?'s ':' ')+used.join(', '):'',S2.includes(s)?'Stage 2 · in depth':S3.includes(s)?'Stage 3 · in depth':used.length?'':'Later on the road'].filter(Boolean).join(' · ');
 const lessons = L.map(([t,shots,dev,k,v,learn,st],i)=>{
-  const date = new Date(FIRST); date.setDate(date.getDate()+7*i);
+  const date = new Date(i?FIRST:DEMO); if(i) date.setDate(date.getDate()+7*(i-1));
   return {n:i+1,t,shots,dev,k,v,learn,st:st||shots[0],date,block:Math.floor(i/5)};
 });
 const MONTHS=[...Array(6)].map((_,m)=>new Date(2026,11+m,1));
@@ -477,8 +488,8 @@ function renderHead(){
   const done=lessons.filter(l=>isDone(l.n)).length, nx=nextLesson();
   $('cnt').textContent=pad(done); $('cnts').textContent=`lesson${done==1?'':'s'} done · ${Math.round(done/25*100)}%`;
   $('dots').innerHTML=lessons.map(l=>`<i class="dot ${isDone(l.n)?'done':''} ${nx&&nx.n==l.n?'now':''} ${l.n>1&&l.n%5==1?'gap':''}"></i>`).join('');
-  const days=Math.round((START-today)/864e5);
-  $('nowtxt').innerHTML = days>0?`Starts in <b>${days} day${days==1?'':'s'}</b>`:(today<FIRST?'<b>Free demo week</b>':`<b>Week ${Math.min(25,Math.floor((today-FIRST)/864e5/7)+1)}</b> of 25`);
+  const days=Math.round((DEMO-today)/864e5);
+  $('nowtxt').innerHTML = days>0?`Lesson 1 in <b>${days} day${days==1?'':'s'}</b>`:(today<FIRST?'<b>Week 1</b> · lesson 1 is open':`<b>Week ${Math.min(25,Math.floor((today-FIRST)/864e5/7)+2)}</b> of 25`);
   $('nexttxt').innerHTML = nx?`Next: <b>${pad(nx.n)} ${nx.t}</b> · ${fmt(nx.date,{weekday:'short',day:'numeric',month:'short'})}`:'<b>Stage 1 complete</b>';
   $('tabs').innerHTML=MONTHS.map((d,i)=>{const ls=inMonthOf(i),all=ls.length&&ls.every(l=>isDone(l.n));
     return `<button role="tab" aria-selected="${i==M}" data-m="${i}">${fmt(d,{month:'short'}).toUpperCase()}<small>${ls.length} lessons</small>${all?'<i class="ok" title="all done"></i>':''}</button>`}).join('');
@@ -487,7 +498,7 @@ function renderHead(){
 const plus=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
 const BONUS=plus(lessons[24].date,5); // the secret bonus: the Sunday after lesson 25
 // the week flow as small stickers: send the project on Friday, feedback on Monday after every 2nd lesson
-function evs(dt){let o=same(dt,START)?'<span class="start">Start ✦</span><span class="ev demo" style="--r:-3deg"><i>🎁</i><b>Free demo</b><span> lesson</span></span>':'';lessons.forEach(l=>{const b=B(l);
+function evs(dt){let o=same(dt,START)?'<span class="ev st" style="--r:-2deg"><i>🚩</i><b>Start</b><span> of the course</span></span>':'';lessons.forEach(l=>{const b=B(l);
   if(same(dt,plus(l.date,3))) o+=`<span class="ev" style="--c:${b.c};--r:${rot(l.n)/3}deg"><i>📤</i><b>Send</b><span> L${pad(l.n)}</span></span>`;
   if(fbAfter(l.n)&&same(dt,plus(l.date,6))) o+=`<span class="ev fb" style="--r:${-rot(l.n)/3}deg"><i>🎧</i><b>Feedback</b><span> ${l.n==25?'L25':`L${pad(l.n-1)}–${pad(l.n)}`}</span></span>`;});
   return o}
@@ -505,7 +516,7 @@ function renderPage(){
         <span class="n">${d}</span>
         <span class="stk"><span class="tape"></span><span class="im" style="background-image:url(${SHOT(l.st)})"></span><span class="cap">L${pad(l.n)} · ${l.k}</span></span>
         ${ok?'<span class="stamp">DONE</span>':''}${HOLIDAY[l.n]?'<span class="snow" aria-hidden="true">❄</span>':''}
-        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}</button>`;
+        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}${l.n==1?'<span class="start">Early start ✦</span>':''}</button>`;
     } else if(same(dt,BONUS)) cells+=`<div class="${cls.join(' ')} bon" aria-label="Secret bonus lesson after lesson 25"><span class="n">${d}</span><b>?</b><small>Secret bonus</small></div>`;
     else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span>${evs(dt)}</div>`;
   }
@@ -548,7 +559,7 @@ function renderBoard(){
   const got=all.filter(x=>isDone(x.l.n)).length;
   $('bcnt').textContent=`${got} of ${all.length} collected`;
   $('board').innerHTML=all.map(({s,l})=>{const b=B(l),ok=isDone(l.n);
-    return `<button class="chip ${ok?'':'todo'}" data-n="${l.n}" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg">${ok?'✓ ':''}${s}<small>${tagOf(l.n)}</small></button>`}).join('');
+    return `<span class="chipw" style="--c:${b.c};--on:${b.on};--r:${rot(l.n+s.length)/2.5}deg"><button class="cplay" data-play="${s}" aria-label="Play a ${s} example"><svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg></button><button class="chip ${ok?'':'todo'}" data-n="${l.n}" data-snd="${s}">${ok?'✓ ':''}${s}<small>${tagOf(l.n)}</small></button></span>`}).join('');
 }
 function render(){renderHead();renderPage();renderBoard();}
 
@@ -597,6 +608,8 @@ function close(){document.body.classList.remove('open');cur=null;render();}
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const tab=e.target.closest('[data-m]'); if(tab){go(+tab.dataset.m);return}
+  const pb=e.target.closest('[data-play]'); if(pb&&window.mideePlay){mideePlay(pb.dataset.play,pb);return}
+  const sc=e.target.closest('[data-snd]'); if(sc&&window.mideeOpen){mideeOpen(sc.dataset.snd).then(ok=>{if(!ok)open(+sc.dataset.n)});return}
   const t=e.target.closest('[data-n]'); if(t&&!t.closest('.sheet')){open(+t.dataset.n);return}
   const tool=e.target.closest('.tool'); if(tool){const z=$('zoom');z.querySelector('img').src=SHOT(tool.dataset.shot);z.querySelector('p').textContent=tool.dataset.name;z.classList.add('on');return}
   if(e.target.closest('#zoom')) $('zoom').classList.remove('on');
@@ -608,6 +621,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')go(M+1); if(e.key==='ArrowLeft')go(M-1);
 });
 render(); renderTools();
+document.addEventListener('midee-lesson',e=>open(e.detail));
 </script>
+<script src="assets/midee-player.js?v=20261128c" defer></script>
 </body>
 </html>

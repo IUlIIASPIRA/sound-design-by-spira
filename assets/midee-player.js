@@ -119,6 +119,7 @@ const CSS=`/* window */
 .steps3 div+div{border-left:1.5px solid var(--ink)}
 .steps3 i{display:block;font-style:normal;font-family:var(--mono);font-size:10px;font-weight:400;text-transform:uppercase;color:var(--red);margin-bottom:3px}
 .plug .say{font-size:17px;line-height:1.4;margin:18px 0 16px;max-width:560px;color:#e9e5dc}
+.plug .pk{grid-column:1/-1;justify-self:start;font-family:var(--mono);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;background:var(--lime);color:var(--ink);padding:4px 9px;transform:rotate(-1.5deg);margin-bottom:-20px}
 .plug .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:900;text-transform:uppercase;font-size:16px;padding:14px 18px;background:var(--lime);color:var(--ink);text-decoration:none;box-shadow:0 3px 0 var(--red)}
 .btn.sec{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--paper)}
@@ -140,9 +141,10 @@ const WIN=`<div class="scrim" id="scrim"></div>
 </div>
 <audio id="au" loop preload="none"></audio>`;
 const PLUG=`<section class="plug grainy" id="midee-plugin">
+    <span class="pk">Part of the course</span>
     <h2>All these sounds. <em>in Ableton,</em> right now.</h2>
     <div class="knobw">
-      <svg class="knob" id="knob" viewBox="0 0 300 300" role="slider" tabindex="0" aria-label="Sound type" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0">
+      <svg class="knob" id="knob" viewBox="0 0 300 300" role="slider" tabindex="0" aria-label="Sound type" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0">
         <g id="ticks"></g>
         <path id="arcBg" fill="none" stroke="#3a373b" stroke-width="12" stroke-linecap="round"/>
         <path id="arc" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round"/>
@@ -162,12 +164,12 @@ const PLUG=`<section class="plug grainy" id="midee-plugin">
         <div class="steps3"><div><i>1 · find</i>Search a sound in the midee plugin</div><div><i>2 · drag</i>Drop it on an empty MIDI track</div><div><i>3 · look inside</i>Notes, instrument, FX: all open</div></div>
       </div>
       <p class="say">midee is a plugin that lives inside Ableton, with 7,000 sounds made from Ableton's own devices. Most sounds from this course have dozens or hundreds of examples there. Drag one in, open it, and see how it's made.</p>
-      <div class="btns"><a class="btn" href="https://midee.me/" target="_blank" rel="noopener">Get the midee plugin →</a><a class="btn sec" href="https://youtu.be/p1Ogt9wYXO8" target="_blank" rel="noopener"><svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:inline-block;vertical-align:-.12em"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg> How to install</a></div>
+      <div class="btns"><a class="btn" href="#price">Learn to make them: grab a seat →</a><a class="btn sec" href="https://midee.me/" target="_blank" rel="noopener">What is midee →</a></div>
     </div>
   </section>`;
 
 let D=null, loading=null, pr=null;
-const load=()=>loading||(loading=fetch('assets/midee-sounds.json').then(r=>r.json()).then(j=>D=j));
+const load=()=>loading||(loading=fetch('assets/midee-sounds.json?v=20261128c').then(r=>r.json()).then(j=>D=j));
 
 // ---------- window ----------
 const wh=document.createElement('div'); wh.id='midee-win-host';
@@ -245,7 +247,7 @@ function close(){ stop(); $('w').classList.remove('open'); document.documentElem
 $('lib').onclick=e=>{const b=e.target.closest('.item'); if(b) pick(+b.dataset.j)};
 $('wx').onclick=close; $('scrim').onclick=close;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('w').classList.contains('open'))close()});
-$('toplug').onclick=e=>{e.preventDefault();close();const h=document.getElementById('midee-plug-host');if(h)h.scrollIntoView({behavior:'smooth'})};
+$('toplug').onclick=e=>{e.preventDefault();close();const h=document.getElementById('midee-plug-host');if(h)h.scrollIntoView({behavior:'smooth'});else window.open('https://midee.me/','_blank','noopener')};
 
 // ---------- quick play from the board ----------
 const qa=new Audio(); let qbtn=null;
