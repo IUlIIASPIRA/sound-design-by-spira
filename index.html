@@ -447,6 +447,18 @@ body.open .sheet{transform:none}
 
 
 /* arrangement: 4 steps as an Ableton arrangement */
+.arr .loc a{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--ink);background:var(--lime);padding:5px 8px;border-left:2px solid var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 70%);text-decoration:none}
+.arr .loc a:hover{background:var(--cream)}
+.arr .cap a{color:var(--lime);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.arr a.ln{text-decoration:none}
+.arr .lane b a{color:inherit;text-decoration:none} .arr .lane b a:hover{text-decoration:underline}
+.arr button.clip,.arr a.clip{display:block;text-align:left;cursor:pointer;text-decoration:none;font:inherit;font-family:var(--mono);font-size:10.5px;text-transform:uppercase}
+.arr button.clip:hover,.arr a.clip:hover{filter:brightness(1.35);outline:1px solid var(--lc)}
+.arr button.clip.lay .pi{position:absolute;right:6px;top:7px;width:14px;height:14px;color:var(--lc);z-index:1}
+.arr button.clip.lay.playing,.arr button.clip.lay:has(.pi.on){outline:2px solid var(--lc)}
+.arr button.clip.dev span::after{content:" ↗"}
+.arr a.ref{display:block;text-decoration:none} .arr a.ref:hover{border-top-color:var(--lime)}
+
 .arr{margin-top:24px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(241,238,230,.2);background:#18171a}
 .arr-in{min-width:880px;position:relative}
 .arr .loc,.arr .cap,.arr .lane{display:grid;grid-template-columns:96px repeat(4,1fr)}
@@ -543,13 +555,13 @@ button.act:hover,a.act:hover,button.act.on{color:var(--c);text-shadow:2px 2px 0 
     <p class="lead">You sent me the tracks with the sounds you want to make. Here they are, as one line-up. In the course we take these tracks apart layer by layer, from the low end up, and rebuild the sounds with Ableton's own synths and effects. Tap a name to listen.</p>
     <div class="arr" id="garr" aria-label="How a track becomes your own loop, in 4 steps">
       <div class="arr-in">
-        <div class="loc"><span></span><span>01 · Pick a track</span><span>02 · Hear the layers</span><span>03 · Rebuild in Ableton</span><span>04 · Your working loop</span></div>
+        <div class="loc"><span></span><a href="#lineup">01 · Pick a track ↓</a><a href="#sounds">02 · Hear the layers ↓</a><a href="#toolbox">03 · Rebuild in Ableton ↓</a><a href="#calendar">04 · Your working loop ↓</a></div>
         <div class="lanes" id="glanes"><i class="ph" aria-hidden="true"></i></div>
-        <div class="cap"><span></span><span>One reference from the line-up below.</span><span>Split it in your head: kick, sub, bass, stabs, hats, texture.</span><span>Find the knob behind each layer. Build it with stock devices.</span><span>Put the layers together so they talk. Then grow it into a track.</span></div>
+        <div class="cap"><span></span><span>One reference from the line-up. <a href="#lineup">See the line-up ↓</a></span><span>Split it in your head: kick, sub, bass, stabs, hats, texture. Tap a layer to hear an example.</span><span>Find the knob behind each layer. Tap a device to see it in Live 12.</span><span>Put the layers together so they talk, then grow it into a track. <a href="#calendar">See the lessons ↓</a></span></div>
       </div>
     </div>
     <div class="arr-hint">Swipe the arrangement →</div>
-    <div class="poster grainy">
+    <div class="poster grainy" id="lineup">
       <div class="top"><span>Ableton Sound Design by Spira</span><span>vol.1 · from Dec 4, 2026</span><span>Live 12 Suite</span></div>
       <div class="ttl">Sound design <em>goals</em></div>
       <div class="sub">Line-up picked by the first group</div>
@@ -1095,19 +1107,24 @@ host.addEventListener('click',e=>{const b=e.target.closest('button[data-k]'); if
 </script>
 <script>
 (()=>{
-const L=[['Kick','var(--red)','Operator · pitch env','kick'],['Sub','var(--orange)','Analog · sine','sub'],['Bass','var(--lime)','Analog · filter','bass'],
- ['Stabs','var(--blue)','Wavetable · envelope','stab'],['Hats','var(--cream)','Operator · noise','hat'],['Texture','#9b8fd6','Meld · Echo','tex']];
+const L=[['Kick','var(--red)','Operator · pitch env','kick','Pitch-drop hit','Operator'],['Sub','var(--orange)','Analog · sine','sub','Sub bass','Analog'],['Bass','var(--lime)','Analog · filter','bass','Moving bass','Analog'],
+ ['Stabs','var(--blue)','Wavetable · envelope','stab','Stab','Wavetable'],['Hats','var(--cream)','Operator · noise','hat','Hats','Operator'],['Texture','#9b8fd6','Meld · Echo','tex','Evolving pad','Meld']];
 const host=document.getElementById('glanes'); if(!host) return;
 const pat={kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],sub:[0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1],bass:[0,1,0,1,0,1,1,0,0,1,0,1,0,1,1,0],
  stab:[0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0],hat:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],tex:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]};
 const steps=k=>{const p=pat[k];return `<svg viewBox="0 0 160 20" preserveAspectRatio="none" aria-hidden="true">${p.map((v,i)=>v?`<rect x="${i*10+1}" y="${k==='tex'?8+Math.sin(i)*4:3}" width="${k==='tex'?10:7}" height="${k==='tex'?6:14}" fill="currentColor"/>`:'').join('')}</svg>`};
 let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
 const wave=`<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:100},(_,i)=>{const h=(i%8<1?44:12+rnd()*26)*(0.75+0.25*Math.sin(i/9));return `<rect x="${i*2}" y="${50-h}" width="1.2" height="${h*2}" fill="#f1eee6" opacity=".55"/>`}).join('')}</svg>`;
-host.insertAdjacentHTML('beforeend',L.map(([n,c,d,k],i)=>`<div class="lane" style="--lc:${c}"><b>${n}</b><span></span>`+
- `<div class="clip" style="color:var(--cream)">${steps(k)}<span style="color:var(--cream)">${n}</span></div>`+
- `<div class="clip"><span>${d}</span></div>`+
- `<div class="clip loop" style="color:var(--cream)">${steps(k)}<span style="color:var(--cream)">⟲ 4 bars</span></div></div>`).join('')+
- `<div class="ref">${wave}<span>Reference track</span></div>`);
+host.insertAdjacentHTML('beforeend',L.map(([n,c,d,k,snd,dev],i)=>`<div class="lane" style="--lc:${c}"><b><a href="#sounds">${n}</a></b><span></span>`+
+ `<button type="button" class="clip lay" style="color:var(--cream)" data-lay="${snd}" aria-label="Play a ${snd} example">${steps(k)}<span style="color:var(--cream)">${n}</span><i class="pi"><svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg></i></button>`+
+ `<button type="button" class="clip dev" data-dev="${dev}" aria-label="See ${dev} in Live 12"><span>${d}</span></button>`+
+ `<a class="clip loop" href="#calendar" style="color:var(--cream)">${steps(k)}<span style="color:var(--cream)">⟲ 4 bars</span></a></div>`).join('')+
+ `<a class="ref" href="#lineup" aria-label="Pick a reference track from the line-up">${wave}<span>Reference track ↓</span></a>`);
+host.addEventListener('click',e=>{const l=e.target.closest('[data-lay]'); if(l){e.stopPropagation(); if(window.mideePlay) mideePlay(l.dataset.lay,l.querySelector('.pi')); return;}
+ const b=e.target.closest('[data-dev]'); if(!b) return; e.stopPropagation();
+ const find=()=>[...document.querySelectorAll('#tools .tool')].find(t=>t.dataset.name===b.dataset.dev);
+ let t=find(); if(!t){const tab=document.querySelector('#toolbox [data-kind="i"]'); tab&&tab.click(); t=find();}
+ document.getElementById('toolbox').scrollIntoView({behavior:'smooth'}); if(t) setTimeout(()=>t.click(),450);});
 })();
 </script>
 <script src="assets/midee-player.js?v=20261128c" defer></script>
