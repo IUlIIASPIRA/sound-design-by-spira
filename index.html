@@ -445,6 +445,30 @@ body.open .sheet{transform:none}
 @media (max-width:520px){.road{grid-template-columns:repeat(2,1fr)}.stage{min-height:128px}}
 
 
+
+/* arrangement: 4 steps as an Ableton arrangement */
+.arr{margin-top:24px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(241,238,230,.2);background:#18171a}
+.arr-in{min-width:880px;position:relative}
+.arr .loc,.arr .cap,.arr .lane{display:grid;grid-template-columns:96px repeat(4,1fr)}
+.arr .loc span{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--ink);background:var(--lime);padding:5px 8px;border-left:2px solid var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 70%)}
+.arr .loc span:first-child,.arr .cap span:first-child{background:none;border:0;clip-path:none}
+.arr .lanes{position:relative;padding:6px 0}
+.arr .lane{height:34px;align-items:center}
+.arr .lane b{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--lc);padding-left:10px;display:flex;align-items:center;gap:6px}
+.arr .lane b::before{content:"";width:8px;height:8px;background:var(--lc);display:block}
+.arr .clip{height:28px;margin:0 3px;background:color-mix(in srgb,var(--lc) 28%,#18171a);border-top:4px solid var(--lc);position:relative;overflow:hidden;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--cream);padding:3px 6px;white-space:nowrap}
+.arr .clip svg{position:absolute;inset:4px 0 0;width:100%;height:calc(100% - 4px);opacity:.5}
+.arr-hint{display:none;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--lime);margin-top:8px}
+@media (max-width:900px){.arr-hint{display:block}}
+.arr .clip span{position:relative;z-index:1}
+.arr .ref{position:absolute;left:calc(96px + 3px);width:calc((100% - 96px)/4 - 6px);top:6px;bottom:6px;background:#26252a;border-top:4px solid var(--cream);overflow:hidden}
+.arr .ref svg{position:absolute;inset:0;width:100%;height:100%}
+.arr .ref span{position:absolute;left:6px;top:3px;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--cream);z-index:1}
+.arr .clip.loop{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--lc) 34%,#18171a) 0 24.6%,#18171a 24.6% 25%)}
+.arr .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--lime);left:96px;z-index:3;box-shadow:0 0 8px var(--lime);animation:ph 9s linear infinite}
+@keyframes ph{from{left:96px}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.arr .ph{animation:none;display:none}}
+.arr .cap span{font-size:13px;line-height:1.35;font-weight:600;color:var(--cream);padding:8px 10px 12px;border-left:1px solid rgba(241,238,230,.15)}
 /* ---------- sound design goals: line-up poster ---------- */
 .goals{background:var(--black);color:var(--cream);padding:30px 26px 32px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
 .goals .h2{color:var(--lime)} .goals .h2 em{color:var(--blue)}
@@ -517,12 +541,14 @@ button.act:hover,a.act:hover,button.act.on{color:var(--c);text-shadow:2px 2px 0 
     <div class="kick" style="color:var(--lime)">Built from the tracks you sent me</div>
     <h2 class="h2" style="margin-top:8px">Our Ableton sound design <em>goals</em></h2>
     <p class="lead">You sent me the tracks with the sounds you want to make. Here they are, as one line-up. In the course we take these tracks apart layer by layer, from the low end up, and rebuild the sounds with Ableton's own synths and effects. Tap a name to listen.</p>
-    <div class="how">
-      <div>Pick a track from the line-up.</div>
-      <div>Hear what's inside, layer by layer: kick, sub, bass, stabs, hats, texture.</div>
-      <div>Learn the knob behind each layer and rebuild it in Ableton Live 12 Suite.</div>
-      <div>Put your sounds together into a working loop, then grow it into a track.</div>
+    <div class="arr" id="garr" aria-label="How a track becomes your own loop, in 4 steps">
+      <div class="arr-in">
+        <div class="loc"><span></span><span>01 · Pick a track</span><span>02 · Hear the layers</span><span>03 · Rebuild in Ableton</span><span>04 · Your working loop</span></div>
+        <div class="lanes" id="glanes"><i class="ph" aria-hidden="true"></i></div>
+        <div class="cap"><span></span><span>One reference from the line-up below.</span><span>Split it in your head: kick, sub, bass, stabs, hats, texture.</span><span>Find the knob behind each layer. Build it with stock devices.</span><span>Put the layers together so they talk. Then grow it into a track.</span></div>
+      </div>
     </div>
+    <div class="arr-hint">Swipe the arrangement →</div>
     <div class="poster grainy">
       <div class="top"><span>Ableton Sound Design by Spira</span><span>vol.1 · from Dec 4, 2026</span><span>Live 12 Suite</span></div>
       <div class="ttl">Sound design <em>goals</em></div>
@@ -1065,6 +1091,23 @@ host.addEventListener('click',e=>{const b=e.target.closest('button[data-k]'); if
  np.textContent='Now playing · '+b.dataset.t;
  pl.innerHTML=`<iframe src="${u}" height="${h}" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" title="${esc(b.dataset.t)}"></iframe>`;
  now.classList.add('on'); now.scrollIntoView({behavior:'smooth',block:'nearest'});});
+})();
+</script>
+<script>
+(()=>{
+const L=[['Kick','var(--red)','Operator · pitch env','kick'],['Sub','var(--orange)','Analog · sine','sub'],['Bass','var(--lime)','Analog · filter','bass'],
+ ['Stabs','var(--blue)','Wavetable · envelope','stab'],['Hats','var(--cream)','Operator · noise','hat'],['Texture','#9b8fd6','Meld · Echo','tex']];
+const host=document.getElementById('glanes'); if(!host) return;
+const pat={kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],sub:[0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1],bass:[0,1,0,1,0,1,1,0,0,1,0,1,0,1,1,0],
+ stab:[0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0],hat:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],tex:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]};
+const steps=k=>{const p=pat[k];return `<svg viewBox="0 0 160 20" preserveAspectRatio="none" aria-hidden="true">${p.map((v,i)=>v?`<rect x="${i*10+1}" y="${k==='tex'?8+Math.sin(i)*4:3}" width="${k==='tex'?10:7}" height="${k==='tex'?6:14}" fill="currentColor"/>`:'').join('')}</svg>`};
+let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const wave=`<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:100},(_,i)=>{const h=(i%8<1?44:12+rnd()*26)*(0.75+0.25*Math.sin(i/9));return `<rect x="${i*2}" y="${50-h}" width="1.2" height="${h*2}" fill="#f1eee6" opacity=".55"/>`}).join('')}</svg>`;
+host.insertAdjacentHTML('beforeend',L.map(([n,c,d,k],i)=>`<div class="lane" style="--lc:${c}"><b>${n}</b><span></span>`+
+ `<div class="clip" style="color:var(--cream)">${steps(k)}<span style="color:var(--cream)">${n}</span></div>`+
+ `<div class="clip"><span>${d}</span></div>`+
+ `<div class="clip loop" style="color:var(--cream)">${steps(k)}<span style="color:var(--cream)">⟲ 4 bars</span></div></div>`).join('')+
+ `<div class="ref">${wave}<span>Reference track</span></div>`);
 })();
 </script>
 <script src="assets/midee-player.js?v=20261128c" defer></script>
