@@ -557,7 +557,7 @@ button.act:hover,a.act:hover,button.act.on{color:var(--c);text-shadow:2px 2px 0 
       <div class="arr-in">
         <div class="loc"><span></span><a href="#lineup">01 · Pick a track ↓</a><a href="#sounds">02 · Hear the layers ↓</a><a href="#toolbox">03 · Explore in Ableton ↓</a><a href="#calendar">04 · Your working loop ↓</a></div>
         <div class="lanes" id="glanes"><i class="ph" aria-hidden="true"></i></div>
-        <div class="cap"><span></span><span>One reference from the line-up. <a href="#lineup">See the line-up ↓</a></span><span>Split it in your head: kick, sub, bass, stabs, hats, texture. Tap a layer to hear an example.</span><span>Find the technique behind each layer in Ableton's devices. Tap one to see it in Live 12.</span><span>Put the layers together so they talk, then grow it into a track. <a href="#calendar">See the lessons ↓</a></span></div>
+        <div class="cap"><span></span><span>One reference from the line-up. <a href="#lineup">See the line-up ↓</a></span><span>Split it in your head: kick, sub, bass, stabs, hats, texture.</span><span>Find the technique behind each layer in Ableton's devices.</span><span>Put the layers together so they talk, then grow it into a track. <a href="#calendar">See the lessons ↓</a></span></div>
       </div>
     </div>
     <div class="arr-hint">Swipe the arrangement →</div>
@@ -1115,16 +1115,11 @@ const pat={kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],sub:[0,0,1,1,0,0,1,1,0,0,1,1,0
 const steps=k=>{const p=pat[k];return `<svg viewBox="0 0 160 20" preserveAspectRatio="none" aria-hidden="true">${p.map((v,i)=>v?`<rect x="${i*10+1}" y="${k==='tex'?8+Math.sin(i)*4:3}" width="${k==='tex'?10:7}" height="${k==='tex'?6:14}" fill="currentColor"/>`:'').join('')}</svg>`};
 let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
 const wave=`<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:100},(_,i)=>{const h=(i%8<1?44:12+rnd()*26)*(0.75+0.25*Math.sin(i/9));return `<rect x="${i*2}" y="${50-h}" width="1.2" height="${h*2}" fill="#f1eee6" opacity=".55"/>`}).join('')}</svg>`;
-host.insertAdjacentHTML('beforeend',L.map(([n,c,d,k,snd,dev],i)=>`<div class="lane" style="--lc:${c}"><b><a href="#sounds">${n}</a></b><span></span>`+
- `<button type="button" class="clip lay" style="color:var(--cream)" data-lay="${snd}" aria-label="Play a ${snd} example">${steps(k)}<span style="color:var(--cream)">${n}</span><i class="pi"><svg width="1em" height="1em" viewBox="0 0 10 10" aria-hidden="true" style="display:block"><path d="M2.2 1.2v7.6L9 5z" fill="currentColor"/></svg></i></button>`+
- `<button type="button" class="clip dev" data-dev="${dev}" aria-label="See ${dev} in Live 12"><span>${d}</span></button>`+
- `<a class="clip loop" href="#calendar" style="color:var(--cream)">${steps(k)}<span style="color:var(--cream)">⟲ 4 bars</span></a></div>`).join('')+
- `<a class="ref" href="#lineup" aria-label="Pick a reference track from the line-up">${wave}<span>Reference track ↓</span></a>`);
-host.addEventListener('click',e=>{const l=e.target.closest('[data-lay]'); if(l){e.stopPropagation(); if(window.mideePlay) mideePlay(l.dataset.lay,l.querySelector('.pi')); return;}
- const b=e.target.closest('[data-dev]'); if(!b) return; e.stopPropagation();
- const find=()=>[...document.querySelectorAll('#tools .tool')].find(t=>t.dataset.name===b.dataset.dev);
- let t=find(); if(!t){const tab=document.querySelector('#toolbox [data-kind="i"]'); tab&&tab.click(); t=find();}
- document.getElementById('toolbox').scrollIntoView({behavior:'smooth'}); if(t) setTimeout(()=>t.click(),450);});
+host.insertAdjacentHTML('beforeend',L.map(([n,c,d,k])=>`<div class="lane" style="--lc:${c}"><b>${n}</b><span></span>`+
+ `<div class="clip" style="color:var(--cream)">${steps(k)}<span style="color:var(--cream)">${n}</span></div>`+
+ `<div class="clip"><span>${d}</span></div>`+
+ `<div class="clip" style="color:var(--cream)">${steps(k)}<span style="color:var(--cream)">⟲ 4 bars</span></div></div>`).join('')+
+ `<div class="ref">${wave}<span>Reference track</span></div>`);
 })();
 </script>
 <script src="assets/midee-player.js?v=20261128c" defer></script>
