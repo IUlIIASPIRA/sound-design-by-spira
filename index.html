@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sound Design by Spira · starts December 4</title>
+<title>Sound Design by Spira · Ableton sound design course · starts December 4</title>
 <meta name="description" content="Sound Design by Spira. 25 weekly lessons in Ableton Live 12 Suite, one knob at a time. Starts December 4, 2026.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sound Design by Spira · starts December 4">
@@ -444,22 +444,48 @@ body.open .sheet{transform:none}
 @media (max-width:900px){.road{grid-template-columns:repeat(3,1fr)}.roadwrap::before{display:none}.rdetail{grid-template-columns:1fr}.rdetail>div+div{border-left:0;border-top:1.5px solid var(--ink)}}
 @media (max-width:520px){.road{grid-template-columns:repeat(2,1fr)}.stage{min-height:128px}}
 
+
+/* ---------- sound design goals ---------- */
+.goals{background:var(--black);color:var(--cream);padding:28px 26px 30px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+.goals .h2{color:var(--lime)} .goals .h2 em{color:var(--blue)}
+.goals .lead{color:var(--cream)}
+.goals .how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;counter-reset:st}
+.goals .how div{border:1px solid rgba(241,238,230,.25);padding:12px 12px 14px;font-size:15px;line-height:1.35;font-weight:600}
+.goals .how div::before{counter-increment:st;content:"0" counter(st);display:block;font-family:var(--mono);font-size:12px;color:var(--lime);margin-bottom:6px}
+.goals .clusters{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.goals .cl{background:#1b1a1d;padding:16px 16px 18px;border-top:4px solid var(--c)}
+.goals .cl h3{font-weight:900;text-transform:uppercase;font-size:20px;letter-spacing:-.02em;color:var(--c)}
+.goals .cl p.gd{font-family:var(--mono);font-size:11px;text-transform:uppercase;opacity:.75;margin-top:4px;line-height:1.4}
+.goals .tr{display:flex;align-items:center;gap:10px;margin-top:10px}
+.goals .tr button,.goals .tr a.go{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:var(--ink);font-size:13px;display:grid;place-items:center;text-decoration:none;font-weight:900}
+.goals .tr button:hover,.goals .tr a.go:hover{background:var(--cream)}
+.goals .tr.on button{background:var(--cream);box-shadow:0 0 0 3px var(--c)}
+.goals .tr .nm{font-weight:700;font-size:15px;line-height:1.2}
+.goals .tr .nm small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;opacity:.7;margin-top:2px}
+.goals .chips{margin-top:12px;font-family:var(--mono);font-size:11px;text-transform:uppercase;opacity:.85;line-height:1.6}
+.goals .labels{margin-top:24px;font-family:var(--mono);font-size:12px;text-transform:uppercase;line-height:1.7}
+.goals .labels b{color:var(--lime);font-weight:700}
+.goals .player{margin-top:18px;min-height:0}
+.goals .player iframe{width:100%;border:0;display:block;background:#000}
+.goals .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.goals .acts .btn.ghost{color:var(--cream)}
+@media (max-width:820px){.goals .how{grid-template-columns:1fr 1fr}.goals .clusters{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="bar"><div class="in">
   <b>Sound design <em>by spira</em></b>
-  <nav><a href="#calendar">Calendar</a><a href="#roadmap">Map</a><a href="#toolbox">Toolbox</a><a href="#midee">midee</a><a href="#price">Price</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#goals">Goals</a><a href="#calendar">Calendar</a><a href="#roadmap">Map</a><a href="#toolbox">Toolbox</a><a href="#midee">midee</a><a href="#price">Price</a><a href="#faq">FAQ</a></nav>
   <a class="btn" href="#price">Grab a seat →</a>
 </div></div>
 
 <div class="wrap">
   <header class="hero grainy">
     <div>
-      <div class="kick">Ableton Live 12 Suite · Stage 1 · Foundations · vol.1</div>
+      <div class="kick">Ableton sound design course · Live 12 Suite · Stage 1 · Foundations · vol.1</div>
       <h1>Sound design <em>by spira</em></h1>
       <p class="say">Make any sound by ear. With your own hands.</p>
-      <p class="sub">25 weekly lessons, one knob at a time. Learn Ableton's synths and effects, then take that skill to any synth you touch.</p>
+      <p class="sub">An Ableton sound design course built around the tracks you love. 25 weekly lessons, one knob at a time. Learn Ableton's synths and effects, then take that skill to any synth you touch.</p>
       <div class="acts"><a class="btn" href="#price">Grab a seat →</a><a class="btn ghost" href="#calendar">See the calendar</a></div>
     </div>
     <div class="right">
@@ -469,6 +495,23 @@ body.open .sheet{transform:none}
     </div>
     <div class="strip"><span id="nowtxt">Lesson 1 in advance <b>December 1</b> · starts <b>December 4</b></span><span>Plan about 2 hours a week</span><span>(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></div>
   </header>
+
+
+  <section class="goals grainy" id="goals">
+    <div class="kick" style="color:var(--lime)">Built from the tracks you sent me</div>
+    <h2 class="h2" style="margin-top:8px">Our Ableton sound design <em>goals</em></h2>
+    <p class="lead">You sent me the tracks with the sounds you want to make. This is our map. In the course we take these tracks apart layer by layer, from the low end up, and rebuild the sounds with Ableton's own synths and effects.</p>
+    <div class="how">
+      <div>Pick a track from the map.</div>
+      <div>Hear what's inside, layer by layer: kick, sub, bass, stabs, hats, texture.</div>
+      <div>Learn the knob behind each layer and rebuild it in Ableton Live 12 Suite.</div>
+      <div>Put your sounds together into a working loop, then grow it into a track.</div>
+    </div>
+    <div class="clusters" id="gclusters"></div>
+    <div class="player" id="gplayer" aria-live="polite"></div>
+    <p class="labels" id="glabels"></p>
+    <div class="acts"><a class="btn" href="#price">Grab a seat →</a><a class="btn ghost" href="https://ig.me/m/spiraaaaaa" target="_blank" rel="noopener">Send me your reference track</a></div>
+  </section>
 
   <section class="calsec" id="calendar">
     <div class="calhead">
@@ -945,6 +988,58 @@ const STAGES=[
 })();
 
 document.addEventListener('midee-lesson',e=>open(e.detail));
+</script>
+
+<script>
+(()=>{
+const G=[
+ {n:'Hypnotic, groove & dark',d:'The heart of the course: rolling low end, hypnotic loops, dark textures',c:'var(--lime)',
+  t:[['Gabriel Ananda','Doppelwhipper','Truesoul','yt','5FXYxtMplFg'],
+     ['Coyu','Crea','Suara','link','https://youtu.be/_6ZLPk2oC-Y'],
+     ['LPV','Segnali di Via','Monnom Black','sc','https://soundcloud.com/monnom-black/lpv-segnali-di-via-monnom'],
+     ['Disguised','Crusher Wheels','DifferentSound premiere','sc','https://soundcloud.com/differentsoundofficial/ds-premiere-disguised-crusher'],
+     ['DDAT','Escape (Swamp-Step Remix)','Flouka Records','sc','https://soundcloud.com/radioflouka/6-b-e-n-n-escape-ddat-swamp-step-remix-6'],
+     ['Toru Katsuta','Securing The Trajectory','Modwerks','bc','3191318193'],
+     ['AeFe','No Gravity','Newrhythmic Records','bc','2720534303'],
+     ['Singular Anomalies','Infinite Probabilities','EP','bc','963179054'],
+     ['Subsist 282d','Existence Gateway','Subsist','link','https://subsist.bandcamp.com/album/subsist-282d-existence-gateway']],
+  x:'Also on our list: DJ Dextro, Fenimore'},
+ {n:'Hard side: hardgroove & schranz',d:'Fast, punchy, percussive: drums and distortion do the talking',c:'var(--red)',
+  t:[['Maurer','Corporate Smile','Molekül','yt','X7AUcDP8bcc'],
+     ['Blame The Mono','East Senders','HATE','yt','wzOKBTBa1qI'],
+     ['Kashpitzky','Determined','Be As One','sp','3kdrKF0YCGqaBhCe4k0Lky'],
+     ['VRT','Tension Digital','','sc','https://soundcloud.com/maxime-vouriot/vrt-tension-digital'],
+     ['VIVI909','With You','','sc','https://soundcloud.com/vivi909/with-you-extended-mix-1']]},
+ {n:'Deep side: minimal, dub & Detroit',d:'Swing, dub chords and deep organic bass',c:'var(--blue)',
+  t:[['Satoshi Tomiie','Phase Space (Andrey Pushkarev remix)','Abstract Architecture','bc','494222043'],
+     ['Malin Genie','Sense Of Swing','Oscillat Music','yt','VBeABfWR75U'],
+     ['MK.06','Handlung003','Wandlung','bc','706084822'],
+     ['Surface Access','59BEL005','59 Bel Records','bc','384260134']]},
+ {n:'Edges: psy, prog & melodic',d:'Where techno meets trance, psytrance and melodic sounds',c:'var(--orange)',
+  t:[['Atim','Familiar Insanity','','sc','https://soundcloud.com/atim_zt/familiar-insanity']],
+  x:'Also on our list: Azzecca, Bliss Inc, Guy Contact, Matchbox, Simone Zino, Elemential'}
+];
+const LABELS='Suara · Truesoul · Molekül · HATE · Monnom Black · Be As One · Abstract Architecture · Subsist · Modwerks · BCCO';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const src=(k,v)=>k==='yt'?['https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1',200]
+ :k==='sc'?['https://w.soundcloud.com/player/?url='+encodeURIComponent(v)+'&auto_play=true&visual=false&color=%23e3121b',166]
+ :k==='sp'?['https://open.spotify.com/embed/album/'+v,152]
+ :['https://bandcamp.com/EmbeddedPlayer/album='+v+'/size=large/bgcol=111012/linkcol=c8fa7c/tracklist=false/artwork=small/transparent=true/',120];
+const host=document.getElementById('gclusters'); if(!host) return;
+let i=0;
+host.innerHTML=G.map(g=>`<div class="cl" style="--c:${g.c}"><h3>${esc(g.n)}</h3><p class="gd">${esc(g.d)}</p>`+
+ g.t.map(t=>{const id='g'+(i++);const nm=`<div class="nm">${esc(t[0])} — ${esc(t[1])}${t[2]?`<small>${esc(t[2])}</small>`:''}</div>`;
+  return t[3]==='link'?`<div class="tr"><a class="go" href="${t[4]}" target="_blank" rel="noopener" aria-label="Listen to ${esc(t[0])} — ${esc(t[1])} (opens in a new tab)">↗</a>${nm}</div>`
+   :`<div class="tr" id="${id}"><button type="button" data-k="${t[3]}" data-v="${esc(t[4])}" data-t="${esc(t[0]+' — '+t[1])}" aria-label="Play ${esc(t[0]+' — '+t[1])}">▶</button>${nm}</div>`}).join('')+
+ (g.x?`<p class="chips">${esc(g.x)}</p>`:'')+`</div>`).join('');
+document.getElementById('glabels').innerHTML='<b>Labels on our map:</b> '+esc(LABELS);
+const pl=document.getElementById('gplayer');
+host.addEventListener('click',e=>{const b=e.target.closest('button[data-k]'); if(!b) return;
+ host.querySelectorAll('.tr.on').forEach(x=>x.classList.remove('on')); b.parentNode.classList.add('on');
+ const [u,h]=src(b.dataset.k,b.dataset.v);
+ pl.innerHTML=`<iframe src="${u}" height="${h}" allow="autoplay; encrypted-media; picture-in-picture" loading="lazy" title="${b.dataset.t}"></iframe>`;
+ pl.scrollIntoView({behavior:'smooth',block:'nearest'});});
+})();
 </script>
 <script src="assets/midee-player.js?v=20261128c" defer></script>
 </body>
