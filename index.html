@@ -721,7 +721,7 @@ const BLOCKS = [
   {name:'Playing the sound', c:'var(--lime)', on:'var(--black)', res:'Sounds that react to how you play, and a full sound rebuilt from a real track.'}
 ];
 const L = [
- ['Basic sound',['analog'],'Analog','Wave',.35,'Hear saw, square and sine, and pick the right wave for a bass or a lead.'],
+ ['Basic sound',['analog'],'Analog','Wave',.35,'Raw sound is the core: the low end and the sub bass start here. Hear saw, square and sine, and pick the right wave for a bass or a lead.'],
  ['Sound over time',['analog','delay'],'Analog + Delay','Envelope',.55,'Shape attack, decay, sustain and release: one wave becomes a pluck, a pad or a stab. Then add echoes with Delay.'],
  ['Thickness and low end',['analog'],'Analog','Osc 2',.5,'Add a second oscillator for weight in the low end.'],
  ['Movement and resonance',['analog'],'Analog','Resonance',.7,'Make the filter move and sing.'],
@@ -848,11 +848,12 @@ function renderTabs(){
 }
 const plus=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
 const sendDay=d=>{let x=plus(d,2);while(x.getDay()!=1)x=plus(x,1);return x}; // send by Monday
+const sendOf=l=>sendDay(l.n==1?lessons[1].date:l.date); // L01 is the core: its project goes in with L02
 const BONUS=plus(lessons[24].date,4); // the secret bonus: the Sunday after lesson 25
 // the week flow as small stickers: send the project by Monday, feedback on Thursday after every 2nd lesson
 function evs(dt){let o=same(dt,START)?'<span class="ev st" style="--r:-2deg"><i>🚩</i><b>Start</b><span> of the course</span></span>':'';lessons.forEach(l=>{const b=B(l);
-  const sends=lessons.filter(x=>same(sendDay(x.date),dt)); if(sends.length&&sends[sends.length-1].n==l.n) o+=`<span class="ev" style="--c:${b.c};--r:${rot(l.n)/3}deg"><i>📤</i><b>Send</b><span> ${sends.length>1?`L${pad(sends[0].n)}–${pad(l.n)}`:`L${pad(l.n)}`}</span></span>`;
-  if(fbAfter(l.n)&&same(dt,plus(sendDay(l.date),3))) o+=`<span class="ev fb" style="--r:${-rot(l.n)/3}deg"><i>🎧</i><b>Feedback</b><span> ${l.n==25?'L25':`L${pad(l.n-1)}–${pad(l.n)}`}</span></span>`;});
+  const sends=lessons.filter(x=>same(sendOf(x),dt)); if(sends.length&&sends[sends.length-1].n==l.n) o+=`<span class="ev" style="--c:${b.c};--r:${rot(l.n)/3}deg"><i>📤</i><b>Send</b><span> ${sends.length>1?`L${pad(sends[0].n)}–${pad(l.n)}`:`L${pad(l.n)}`}</span></span>`;
+  if(fbAfter(l.n)&&same(dt,plus(sendOf(l),3))) o+=`<span class="ev fb" style="--r:${-rot(l.n)/3}deg"><i>🎧</i><b>Feedback</b><span> ${l.n==25?'L25':`L${pad(l.n-1)}–${pad(l.n)}`}</span></span>`;});
   return o}
 function renderPage(){
   const first=MONTHS[M], y=first.getFullYear(), mo=first.getMonth(), ls=inMonthOf(M);
@@ -868,7 +869,7 @@ function renderPage(){
         <span class="n">${d}</span>
         <span class="stk"><span class="tape"></span><span class="im" style="background-image:url(${SHOT(l.st)})"></span><span class="cap">L${pad(l.n)} · ${l.k}</span></span>
         ${HOLIDAY[l.n]?'<span class="snow" aria-hidden="true">❄</span>':''}
-        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}${l.n==1?'<span class="start">Start ✦</span>':''}</button>`;
+        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}${l.n==1?'<span class="start">The core ✦</span>':''}</button>`;
     } else if(same(dt,BONUS)) cells+=`<div class="${cls.join(' ')} bon" aria-label="Secret bonus lesson after lesson 25"><span class="n">${d}</span><b>?</b><small>Secret bonus</small></div>`;
     else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span>${evs(dt)}</div>`;
   }
@@ -891,7 +892,7 @@ function renderPage(){
 function renderFlow(ls){
   const b0=BLOCKS[ls[ls.length-1].block];
   $('flow').innerHTML=`<h3>${fmt(MONTHS[M],{month:'long'})}'s <em>flow</em></h3>
-    <p class="s">One sticker a week. Tap it to see the lesson.</p>
+    <p class="s">One sticker a week. Sound design is gradual: each lesson builds on the one before. Tap a sticker to see the lesson.</p>
     <div class="chain">${ls.map((l,i)=>{const b=B(l);return (i?arrow(i):'')+
       `<button class="card" data-n="${l.n}" style="--c:${b.c};--r:${rot(l.n)}deg;--pos:${POS[l.st]||'6% 30%'}">
         <span class="sk"><span class="tape"></span><i style="background-image:url(${SHOT(l.st)})"></i></span>
