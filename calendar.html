@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sound Design by Spira · the calendar</title>
-<meta name="description" content="Six months on the wall: a new lesson every week, a real Ableton device and new sounds each week. Starts December 4.">
+<meta name="description" content="Six months on the wall: a new lesson every week, a real Ableton device and new sounds each week. Lesson 1 came out December 4, then a new lesson every Wednesday.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sound Design by Spira · the calendar">
-<meta property="og:description" content="Six months on the wall: a new lesson every week, a real Ableton device and new sounds each week. Starts December 4.">
+<meta property="og:description" content="Six months on the wall: a new lesson every week, a real Ableton device and new sounds each week. Lesson 1 came out December 4, then a new lesson every Wednesday.">
 <meta property="og:url" content="https://sounddesign.midee.me/calendar.html">
 <meta property="og:image" content="https://sounddesign.midee.me/assets/og-calendar.jpg">
 <meta property="og:image:width" content="1200">
@@ -365,9 +365,9 @@ body.open .sheet{transform:none}
 
 <script>
 /* ---------- data (same lessons as v1/v2 and course-roadmap-v3) ---------- */
-const DEMO = new Date(2026,11,1);           // lesson 1 opens in advance on Tue Dec 1 (an early start, not a free demo)
+const DEMO = new Date(2026,11,4);           // lesson 1 came out on Fri Dec 4, the day the course started
 const START = new Date(2026,11,4);           // the course starts on Fri Dec 4: a start sticker, no lesson
-const FIRST = new Date(2026,11,8);           // from lesson 2 a new lesson every Tuesday, from Dec 8 (send by Friday, feedback on Monday every 2 weeks)
+const FIRST = new Date(2026,11,9);           // from lesson 2 a new lesson every Wednesday, from Dec 9 (send by Monday, feedback on Thursday every 2 weeks)
 const REVIEW_URL = 'https://t.me/c/5906400635/12'; // the Inbox topic of the course Telegram group (opens for group members only)
 const SHOT = s => `assets/devices/shots/${s}.webp`;
 // where the sticker crops each screenshot (background-position at 250% zoom): the first knobs of the device
@@ -427,7 +427,7 @@ const tagOf = n => isBuilt(n) ? `L${pad(n)}` : `after L${pad(n)}`;
 // feedback: a session every 2 weeks, in groups of up to 10 people; one session for every two lessons
 const fbAfter = n => n%2==0 || n==25;
 const fbBox = n => `<div class="fbk" aria-label="Feedback session">🎧<span>Feedback session<small>${n==25?'Lesson 25':`Lessons ${n-1}–${n}`} · groups of up to 10</small></span></div>`;
-const HOLIDAY = {3:'Christmas', 4:'New Year'};
+const HOLIDAY = {4:'Christmas', 5:'New Year'}; // L04 Wed Dec 23, L05 Wed Dec 30
 // [slug, name, kind i/e, one line]
 const TOOLS = [
  ['analog','Analog','i','Two oscillators, two filters. The classic analog synth sound.'],
@@ -512,11 +512,12 @@ function renderHead(){
 }
 
 const plus=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
-const BONUS=plus(lessons[24].date,5); // the secret bonus: the Sunday after lesson 25
-// the week flow as small stickers: send the project on Friday, feedback on Monday after every 2nd lesson
+const sendDay=d=>{let x=plus(d,2);while(x.getDay()!=1)x=plus(x,1);return x}; // send by Monday
+const BONUS=plus(lessons[24].date,4); // the secret bonus: the Sunday after lesson 25
+// the week flow as small stickers: send the project by Monday, feedback on Thursday after every 2nd lesson
 function evs(dt){let o=same(dt,START)?'<span class="ev st" style="--r:-2deg"><i>🚩</i><b>Start</b><span> of the course</span></span>':'';lessons.forEach(l=>{const b=B(l);
-  if(same(dt,plus(l.date,3))) o+=`<span class="ev" style="--c:${b.c};--r:${rot(l.n)/3}deg"><i>📤</i><b>Send</b><span> L${pad(l.n)}</span></span>`;
-  if(fbAfter(l.n)&&same(dt,plus(l.date,6))) o+=`<span class="ev fb" style="--r:${-rot(l.n)/3}deg"><i>🎧</i><b>Feedback</b><span> ${l.n==25?'L25':`L${pad(l.n-1)}–${pad(l.n)}`}</span></span>`;});
+  const sends=lessons.filter(x=>same(sendDay(x.date),dt)); if(sends.length&&sends[sends.length-1].n==l.n) o+=`<span class="ev" style="--c:${b.c};--r:${rot(l.n)/3}deg"><i>📤</i><b>Send</b><span> ${sends.length>1?`L${pad(sends[0].n)}–${pad(l.n)}`:`L${pad(l.n)}`}</span></span>`;
+  if(fbAfter(l.n)&&same(dt,plus(sendDay(l.date),3))) o+=`<span class="ev fb" style="--r:${-rot(l.n)/3}deg"><i>🎧</i><b>Feedback</b><span> ${l.n==25?'L25':`L${pad(l.n-1)}–${pad(l.n)}`}</span></span>`;});
   return o}
 function renderPage(){
   const first=MONTHS[M], y=first.getFullYear(), mo=first.getMonth(), ls=inMonthOf(M);
@@ -532,7 +533,7 @@ function renderPage(){
         <span class="n">${d}</span>
         <span class="stk"><span class="tape"></span><span class="im" style="background-image:url(${SHOT(l.st)})"></span><span class="cap">L${pad(l.n)} · ${l.k}</span></span>
         ${ok?'<span class="stamp">DONE</span>':''}${HOLIDAY[l.n]?'<span class="snow" aria-hidden="true">❄</span>':''}
-        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}${l.n==1?'<span class="start">Early start ✦</span>':''}</button>`;
+        ${first5?`<span class="badge">Block ${l.block+1} ✧</span>`:''}${l.n==1?'<span class="start">Start ✦</span>':''}</button>`;
     } else if(same(dt,BONUS)) cells+=`<div class="${cls.join(' ')} bon" aria-label="Secret bonus lesson after lesson 25"><span class="n">${d}</span><b>?</b><small>Secret bonus</small></div>`;
     else cells+=`<div class="${cls.join(' ')}"><span class="n">${d}</span>${evs(dt)}</div>`;
   }
